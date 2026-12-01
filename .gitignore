@@ -22,6 +22,10 @@ models/*
 # Output evaluasi mentah (metrik & gambar tetap di-commit)
 reports/eval/output_*.jsonl
 
+# Dokumen panduan asli dari dosen: hanya disimpan lokal, jangan di-push.
+# Kurung siku di-escape karena di .gitignore berarti kumpulan karakter.
+docs/\[CAK4KBB3 2026-1\] Panduan Proyek 2 - Local LLM.docx
+
 # Rahasia & editor
 .env
 *.key
