@@ -15,10 +15,10 @@ dan didemokan dalam tampilan **sebelum vs sesudah fine-tuning**.
 
 | Anggota | Peran | Jobdesc |
 |---|---|---|
-| [Nama 1] | Data Engineer & Prep Specialist | [docs/team/anggota1_data_engineer.md](docs/team/anggota1_data_engineer.md) |
-| [Nama 2] | ML / Fine-Tuning Engineer | [docs/team/anggota2_finetuning_engineer.md](docs/team/anggota2_finetuning_engineer.md) |
-| [Nama 3] | Deployment & Integration Specialist | [docs/team/anggota3_deployment.md](docs/team/anggota3_deployment.md) |
-| [Nama 4] | Technical Writer & QA Engineer | [docs/team/anggota4_qa_writer.md](docs/team/anggota4_qa_writer.md) |
+| Taura Muhammad Sanubari (103012330280) | Data Engineer & Prep Specialist | [docs/team/anggota1_data_engineer.md](docs/team/anggota1_data_engineer.md) |
+| Muhammad Fajri | ML / Fine-Tuning Engineer | [docs/team/anggota2_finetuning_engineer.md](docs/team/anggota2_finetuning_engineer.md) |
+| Alif Italiano | Deployment & Integration Specialist | [docs/team/anggota3_deployment.md](docs/team/anggota3_deployment.md) |
+| Muchammad Izza Haikal | Technical Writer & QA Engineer | [docs/team/anggota4_qa_writer.md](docs/team/anggota4_qa_writer.md) |
 
 ## Alur singkat
 
