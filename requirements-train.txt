@@ -1,0 +1,6 @@
+# Untuk Colab / mesin GPU (training & ekspor GGUF).
+# Unsloth otomatis memasang versi torch, transformers, trl, peft, dan datasets yang cocok.
+# Jika instalasi gagal, ikuti petunjuk terbaru di https://docs.unsloth.ai/get-started/installing-+-updating
+unsloth
+pyyaml>=6.0
+matplotlib>=3.8

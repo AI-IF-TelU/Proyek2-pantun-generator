@@ -1,0 +1,29 @@
+# Config evaluasi dan demo. Pemilik: Anggota 4 (evaluasi) & Anggota 3 (nama model Ollama).
+
+ollama:
+  host: http://localhost:11434            # bisa ditimpa env OLLAMA_HOST
+  timeout_detik: 120
+
+# Model yang dibandingkan. Kunci (base/ft) dipakai di nama file output.
+models:
+  base: llama3.2:3b                       # model dasar SEBELUM fine-tuning (ollama pull llama3.2:3b)
+  ft: pantun-llama32                      # model SESUDAH fine-tuning (dibuat dari deploy/Modelfile)
+
+generasi:
+  temperature: 0.8
+  top_p: 0.9
+  num_predict: 120
+  seed: 42
+
+file_prompt: data/eval/prompts_uji.jsonl
+folder_output: reports/eval
+file_train: data/processed/train.jsonl    # untuk cek orisinalitas (anti-hafalan)
+
+modelfile:
+  # Template chat Ollama, harus sama keluarga dengan model dasar: llama3 | gemma2 | chatml
+  template: llama3
+  file_output: deploy/Modelfile
+  parameter:
+    temperature: 0.8
+    top_p: 0.9
+    num_ctx: 512

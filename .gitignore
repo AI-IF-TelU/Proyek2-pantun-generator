@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data mentah & sementara (dibuat ulang lewat `make data`)
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+# data/processed/ dan data/eval/ SENGAJA di-commit agar Colab bisa langsung training.
+
+# Model (terlalu besar untuk Git; simpan di Google Drive / Hugging Face)
+models/*
+!models/.gitkeep
+
+# Output evaluasi mentah (metrik & gambar tetap di-commit)
+reports/eval/output_*.jsonl
+
+# Rahasia & editor
+.env
+*.key
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json

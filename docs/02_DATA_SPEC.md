@@ -1,0 +1,67 @@
+# 02 — Spesifikasi Data
+
+Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
+
+## data/raw/sampiran.txt (sumber, jangan diubah)
+
+```
+<BOS> baris1 <CLS> baris2 <CONTENT> baris3 <CLS> baris4 <EOS>
+```
+Huruf kecil, tanpa tanda baca, kata ulang tanpa tanda hubung ("hatihati"). 7.880 baris.
+
+## data/interim/pantun_bersih.jsonl (output clean.py)
+
+```json
+{"id": "smp-00012", "baris": ["Lebah sembunyi di dalam sarang,", "...", "...", "..."],
+ "rima": ["ang", "a", "ang", "a"], "suku_kata": [10, 9, 11, 10]}
+```
+- `id` = `smp-` + nomor baris di file raw (bisa ditelusuri balik).
+- `baris` sudah diformat: huruf kapital di awal, `,` di akhir baris 1–3, `.` di baris 4.
+
+## data/interim/pantun_bertema.jsonl (output label_tema.py)
+
+Sama seperti di atas, ditambah:
+```json
+{"tema": "cinta", "tema_sumber": "kata_kunci"}
+```
+Tema yang valid = kunci `label_tema.kata_kunci` di `configs/data.yaml` + `umum`.
+
+## data/processed/{train,val,test}.jsonl (output build_jsonl.py, input training)
+
+```json
+{"messages": [
+   {"role": "system", "content": "<SYSTEM_PROMPT>"},
+   {"role": "user", "content": "Buatkan satu pantun bertema cinta."},
+   {"role": "assistant", "content": "baris1\nbaris2\nbaris3\nbaris4"}],
+ "meta": {"id": "smp-00012", "tema": "cinta", "mode": "tema"}}
+```
+Mode `sampiran`: user = instruksi + 2 baris sampiran, assistant = 2 baris isi.
+Setiap pantun menghasilkan 1 contoh per mode. Split dilakukan per `id`, jadi tidak ada kebocoran.
+
+## data/eval/prompts_uji.jsonl (input evaluasi)
+
+```json
+{"id": "uji-tema-007", "mode": "tema", "tema": "lingkungan", "tema_di_luar_data": true}
+{"id": "uji-smp-003", "mode": "sampiran", "sampiran": ["...", "..."], "referensi_isi": ["...", "..."], "sumber_id": "smp-01234"}
+```
+50 prompt tema (termasuk tema di luar data untuk uji generalisasi) + 50 prompt sampiran dari test set.
+
+## reports/eval/output_{base,ft}.jsonl (output generate.py)
+
+Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
+
+## Angka baseline (saat kerangka repo dibuat, label kata kunci)
+
+| Tahap | Jumlah |
+|---|---|
+| Baris raw | 7.880 |
+| Dibuang: duplikat persis | 1.442 |
+| Dibuang: duplikat isi | 413 |
+| Dibuang: suku kata di luar 8–12 | 630 |
+| Dibuang: rima bukan a-b-a-b | 232 |
+| Dibuang: gagal parse | 1 |
+| **Lolos** | **5.162** |
+| Contoh train / val / test | 8.258 / 1.032 / 1.034 |
+
+Distribusi tema (kata kunci): umum 35%, cinta 22%, nasihat 16%, pendidikan 11%, persahabatan 6%, agama 5%,
+jenaka 2%, ramadan_lebaran 1%, perpisahan 1%. Angka ini akan berubah setelah Anggota 1 memperbaiki pelabelan.

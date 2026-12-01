@@ -1,0 +1,6 @@
+# Untuk laptop: pipeline data, evaluasi, dan demo. TIDAK butuh GPU.
+pyyaml>=6.0
+requests>=2.31
+matplotlib>=3.8
+gradio>=4.40
+pytest>=8.0

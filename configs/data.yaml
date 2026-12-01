@@ -1,0 +1,53 @@
+# Config pipeline data. Pemilik: Anggota 1 (Data Engineer).
+# Ubah angka di sini, bukan di kode.
+
+sumber:
+  nama: sampiran
+  url: https://raw.githubusercontent.com/ir-nlp-csui/sampiran/main/sampiran.txt
+  file_raw: data/raw/sampiran.txt
+  lisensi: AGPL-3.0
+
+pembersihan:
+  file_output: data/interim/pantun_bersih.jsonl
+  laporan: reports/metrics/laporan_pembersihan.json
+  # "dekatdekat" -> "dekat-dekat". Panjang minimal kata dasar = 3 agar
+  # "kuku", "gigi", "pipi" tidak ikut diubah.
+  perbaiki_kata_ulang: true
+  kata_ulang_min_dasar: 3
+  kata_ulang_kecuali: []          # tambahkan kata yang tidak boleh diubah
+  wajib_rima_abab: true
+  wajib_suku_kata: true           # 8-12 suku kata per baris (lihat rules.py)
+  hapus_duplikat_isi: true        # pantun dengan baris 3-4 sama dianggap duplikat
+  format_tanda_baca: true         # Kapital di awal baris, koma/titik di akhir
+
+label_tema:
+  file_output: data/interim/pantun_bertema.jsonl
+  metode: kata_kunci              # kata_kunci | llm
+  llm_model_ollama: qwen2.5:7b    # dipakai jika metode = llm
+  tema_cadangan: umum
+  # Kata kunci dicocokkan ke baris ISI (3-4). Silakan perluas daftarnya.
+  kata_kunci:
+    cinta: [cinta, sayang, rindu, kangen, hati, kekasih, pacar, jatuh, ayang, menikah, jodoh, kasih]
+    nasihat: [jangan, harus, hendaklah, ingat, sabar, jujur, rajin, hemat, nasihat, sopan, hormat]
+    agama: [allah, tuhan, doa, sholat, salat, iman, dosa, pahala, ibadah, surga, ngaji, berdoa]
+    pendidikan: [belajar, sekolah, guru, ilmu, buku, pintar, kuliah, ujian, membaca, pelajaran]
+    persahabatan: [teman, sahabat, kawan, bersama, setia, persahabatan, saudara]
+    perpisahan: [pisah, berpisah, pergi, selamat tinggal, jumpa, kenangan, tinggal]
+    ramadan_lebaran: [puasa, ramadhan, ramadan, lebaran, idul, fitri, mudik, maaf, takjil, bukber, sahur]
+    jenaka: [ketawa, tertawa, lucu, kocak, ngakak, bingung, malu, kentut, jomblo, ompong]
+
+dataset:
+  seed: 42
+  rasio_split: {train: 0.8, val: 0.1, test: 0.1}
+  mode: [tema, sampiran]          # tiap pantun jadi 1 contoh per mode
+  folder_output: data/processed
+  prompt_uji:
+    file_output: data/eval/prompts_uji.jsonl
+    n_tema: 50
+    n_sampiran: 50
+    # Tema di luar label dataset, untuk menguji generalisasi
+    tema_tambahan: [lingkungan, teknologi, olahraga, kesehatan, kemerdekaan]
+
+analisis:
+  folder_gambar: reports/figures
+  file_statistik: reports/metrics/statistik_data.json

@@ -1,0 +1,123 @@
+# Tutorial: Membuat Generator Pantun dengan Fine-Tuning Local LLM
+
+> Dari dataset mentah sampai model pantun yang jalan di laptop sendiri.
+
+**Kelompok:** [nama kelompok] · **Anggota:** [Nama 1], [Nama 2], [Nama 3], [Nama 4]
+**Repo:** [link GitHub] · **Video demo:** [link, jika ada]
+
+<!--
+PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
+- Gaya: santai tapi ringkas. Pembaca adalah mahasiswa lain yang ingin mengulang proyek ini.
+- Setiap langkah: perintah yang bisa disalin → output yang diharapkan → screenshot.
+- Simpan gambar di tutorial/images/ dengan nama berawalan nomor bab: 3_kurva_loss.png
+- Tandai bagian yang belum selesai dengan TODO agar mudah dicari (grep TODO).
+- Pemilik tiap bab tertulis di judulnya; Anggota 4 menyunting keseluruhan.
+-->
+
+## Daftar Isi
+0. [Hasil Akhir](#0-hasil-akhir)
+1. [Pendahuluan & Arsitektur](#1-pendahuluan--arsitektur)
+2. [Persiapan Dataset](#2-persiapan-dataset)
+3. [Fine-Tuning dengan QLoRA](#3-fine-tuning-dengan-qlora)
+4. [Deployment Lokal dengan Ollama](#4-deployment-lokal-dengan-ollama)
+5. [Demo: Sebelum vs Sesudah](#5-demo-sebelum-vs-sesudah)
+6. [Evaluasi](#6-evaluasi)
+7. [Troubleshooting](#7-troubleshooting)
+8. [Pembagian Peran](#8-pembagian-peran)
+9. [Referensi](#9-referensi)
+
+---
+
+## 0. Hasil Akhir
+TODO (Anggota 4): satu screenshot UI + satu contoh pantun sebelum vs sesudah + tabel metrik singkat.
+Tujuannya agar pembaca langsung tahu apa yang akan mereka buat.
+
+## 1. Pendahuluan & Arsitektur
+*Pemilik: Anggota 4*
+- 1.1 Apa itu pantun dan aturannya (4 baris, a-b-a-b, sampiran–isi, 8–12 suku kata)
+- 1.2 Kenapa LLM biasa kesulitan membuat pantun → tampilkan contoh output model dasar
+- 1.3 Apa itu fine-tuning, LoRA, QLoRA (penjelasan singkat + diagram)
+- 1.4 Arsitektur sistem → diagram dari `docs/01_ARCHITECTURE.md`
+- 1.5 Kebutuhan: akun Google (Colab), laptop dengan RAM ≥ 8 GB, Python 3.10+, Git, Ollama
+
+TODO
+
+## 2. Persiapan Dataset
+*Pemilik: Anggota 1*
+- 2.1 Instalasi lingkungan lokal (venv, `pip install`, `pytest`)
+- 2.2 Mengunduh dataset Sampiran + lisensi
+- 2.3 Pembersihan: kata ulang, tanda baca, filter rima & suku kata, deduplikasi → tabel jumlah per tahap
+- 2.4 Pelabelan tema → metode + akurasi cek manual
+- 2.5 Format JSONL chat + split train/val/test
+- 2.6 Analisis data → grafik dari `reports/figures/`
+
+TODO
+
+## 3. Fine-Tuning dengan QLoRA
+*Pemilik: Anggota 2*
+- 3.1 Menyiapkan Google Colab (GPU T4) → screenshot
+- 3.2 Menjalankan notebook langkah demi langkah
+- 3.3 Penjelasan hyperparameter (`configs/train.yaml`)
+- 3.4 Kurva loss dan cara membacanya → `reports/figures/kurva_loss.png`
+- 3.5 Eksperimen dan perbandingan → tabel dari `docs/03_DECISIONS.md`
+- 3.6 Mencoba model di Colab
+- 3.7 Ekspor ke GGUF (ukuran file sebelum vs sesudah kuantisasi)
+
+TODO
+
+## 4. Deployment Lokal dengan Ollama
+*Pemilik: Anggota 3*
+- 4.1 Instalasi Ollama
+- 4.2 Membuat Modelfile (penjelasan tiap baris)
+- 4.3 `ollama create` dan `ollama run`
+- 4.4 Menjalankan UI Gradio
+
+TODO
+
+## 5. Demo: Sebelum vs Sesudah
+*Pemilik: Anggota 3*
+- Screenshot UI berdampingan untuk 3 tema dan 2 sampiran
+- Spesifikasi laptop uji dan waktu respons
+
+TODO
+
+## 6. Evaluasi
+*Pemilik: Anggota 4*
+- 6.1 Metode: 100 prompt uji, metrik otomatis (`rules.py`), penilaian manual 4 anggota
+- 6.2 Hasil: tabel dari `reports/metrics/perbandingan.md`
+- 6.3 Penilaian manual: rata-rata skor tema & makna
+- 6.4 Contoh terbaik dan contoh gagal, beserta analisisnya
+- 6.5 Perbandingan dengan penelitian sebelumnya
+- 6.6 Keterbatasan (rima berbasis ejaan, bahasa gaul di data, label tema)
+
+TODO
+
+## 7. Troubleshooting
+*Pemilik: Anggota 4, isi dari semua anggota*
+
+| # | Tahap | Gejala / pesan error | Penyebab | Solusi |
+|---|---|---|---|---|
+| 1 | Data | TODO | | |
+| 2 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
+| 3 | Training | TODO | | |
+| 4 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |
+| 5 | Deploy | TODO | | |
+| 6 | Evaluasi | TODO | | |
+| 7 | | | | |
+| 8 | | | | |
+
+## 8. Pembagian Peran
+
+| Anggota | Peran | Kontribusi utama | Bab yang ditulis |
+|---|---|---|---|
+| [Nama 1] | Data Engineer | TODO | 2 |
+| [Nama 2] | Fine-Tuning Engineer | TODO | 3 |
+| [Nama 3] | Deployment Specialist | TODO | 4, 5 |
+| [Nama 4] | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
+
+## 9. Referensi
+- Siallagan, E. A., & Alfina, I. (2023). Poetry Generation for Indonesian Pantun: Comparison Between SeqGAN and GPT-2. *JIKI*, 16(1), 59–67. https://doi.org/10.21609/jiki.v16i1.1113
+- Dataset Sampiran: https://github.com/ir-nlp-csui/sampiran
+- Unsloth: https://github.com/unslothai/unsloth
+- Ollama: https://ollama.com
+- TODO: tambahkan referensi lain
