@@ -22,7 +22,7 @@ Perubahan pada `rules.py` atau `prompts.py` (milik bersama) harus disetujui Angg
 
 ## Checklist
 **Minggu 1**
-- [ ] Jalankan pipeline baseline (`download → clean → label_tema → build_jsonl → analyze`), commit `data/processed/` dan `data/eval/`
+- [x] Jalankan pipeline baseline (`download → clean → label_tema → build_jsonl → analyze`), commit `data/processed/` dan `data/eval/`
 - [ ] Baca 50 pantun acak dari `pantun_bersih.jsonl`: catat masalah yang masih ada (typo, bahasa gaul, rima yang lolos padahal salah)
 
 **Minggu 2**

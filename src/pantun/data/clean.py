@@ -46,7 +46,8 @@ def format_tanda_baca(baris: list[str]) -> list[str]:
 
 
 def kunci(baris: list[str]) -> str:
-    return " ".join(re.sub(r"[^a-z ]", "", b.lower()) for b in baris).strip()
+    """Kunci pembanding duplikat: huruf saja, jadi "si bunga" = "sibunga" = "si-bunga"."""
+    return re.sub(r"[^a-z]", "", "".join(baris).lower())
 
 
 def main() -> None:

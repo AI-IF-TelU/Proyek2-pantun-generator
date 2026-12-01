@@ -36,7 +36,9 @@ Tema yang valid = kunci `label_tema.kata_kunci` di `configs/data.yaml` + `umum`.
  "meta": {"id": "smp-00012", "tema": "cinta", "mode": "tema"}}
 ```
 Mode `sampiran`: user = instruksi + 2 baris sampiran, assistant = 2 baris isi.
-Setiap pantun menghasilkan 1 contoh per mode. Split dilakukan per `id`, jadi tidak ada kebocoran.
+Setiap pantun menghasilkan 1 contoh per mode. Split dilakukan per `id`, jadi satu pantun tidak muncul di dua split.
+Duplikat dibandingkan dari hurufnya saja (spasi, tanda hubung, dan tanda baca diabaikan), baik untuk pantun utuh
+maupun baris isi. Sampiran yang sama dengan isi berbeda **masih dipertahankan**, jadi bisa muncul di lebih dari satu split.
 
 ## data/eval/prompts_uji.jsonl (input evaluasi)
 
@@ -50,18 +52,18 @@ Setiap pantun menghasilkan 1 contoh per mode. Split dilakukan per `id`, jadi tid
 
 Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
 
-## Angka baseline (saat kerangka repo dibuat, label kata kunci)
+## Angka baseline (2026-12-01, label kata kunci)
 
 | Tahap | Jumlah |
 |---|---|
 | Baris raw | 7.880 |
-| Dibuang: duplikat persis | 1.442 |
-| Dibuang: duplikat isi | 413 |
+| Dibuang: duplikat persis | 1.590 |
+| Dibuang: duplikat isi | 338 |
 | Dibuang: suku kata di luar 8–12 | 630 |
 | Dibuang: rima bukan a-b-a-b | 232 |
 | Dibuang: gagal parse | 1 |
-| **Lolos** | **5.162** |
-| Contoh train / val / test | 8.258 / 1.032 / 1.034 |
+| **Lolos** | **5.089** |
+| Contoh train / val / test | 8.142 / 1.016 / 1.020 |
 
 Distribusi tema (kata kunci): umum 35%, cinta 22%, nasihat 16%, pendidikan 11%, persahabatan 6%, agama 5%,
 jenaka 2%, ramadan_lebaran 1%, perpisahan 1%. Angka ini akan berubah setelah Anggota 1 memperbaiki pelabelan.

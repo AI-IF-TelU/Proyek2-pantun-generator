@@ -1,5 +1,5 @@
 from pantun.data.build_jsonl import contoh_dari_pantun, split_data
-from pantun.data.clean import format_tanda_baca, parse_baris_raw, perbaiki_kata_ulang
+from pantun.data.clean import format_tanda_baca, kunci, parse_baris_raw, perbaiki_kata_ulang
 from pantun.data.label_tema import label_kata_kunci
 
 
@@ -19,6 +19,14 @@ def test_format_tanda_baca():
     assert format_tanda_baca(["a b", "c d", "e f", "g h"]) == ["A b,", "C d,", "E f,", "G h."]
     # tanda baca bawaan data mentah tidak boleh jadi ganda
     assert format_tanda_baca(["a b.", "c d,", "e f", "g h!"]) == ["A b,", "C d,", "E f,", "G h."]
+
+
+def test_kunci_duplikat_mengabaikan_spasi_dan_tanda_baca():
+    assert kunci(["adakah sibunga merasa nyaman"]) == kunci(["Adakah si bunga merasa nyaman,"])
+    assert kunci(["belajar lah sungguh sungguh"]) == kunci(["belajarlah sungguh-sungguh."])
+    assert kunci(["janganlah dililitlilit juga"]) == kunci(["janganlah dililit lilit juga"])
+    # kata yang memang berbeda tetap dianggap berbeda
+    assert kunci(["adat dunia memang begitu"]) != kunci(["ada dunia memang begitu"])
 
 
 def test_label_kata_kunci():

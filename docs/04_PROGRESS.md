@@ -10,7 +10,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Kerangka repo, config, tes dasar — tim — 2026-12-01
 - [x] Pipeline data baseline teruji (5.162 pantun lolos) — tim — 2026-12-01
 - [ ] Semua anggota clone repo, `pytest` lolos di laptop masing-masing — semua
-- [ ] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1
+- [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
 - [ ] Isi nama anggota di README.md dan tutorial — Anggota 4
 - [ ] Notebook Colab jalan sampai uji coba 30 langkah — Anggota 2
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
@@ -36,4 +36,6 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Pengumpulan — Anggota 4
 
 ## Masalah terbuka
-- (catat di sini: masalah yang belum terpecahkan, siapa yang menangani)
+- Kata ulang berimbuhan belum diberi tanda hubung ("berlarilari", "rajinrajinlah") — Anggota 1
+- Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
+- Label tema kata kunci masih keliru pada sebagian pantun (mis. "Hati-hati" terbaca cinta) — Anggota 1
