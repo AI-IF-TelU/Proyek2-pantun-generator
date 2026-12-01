@@ -1,0 +1,47 @@
+{
+  "jumlah_pantun": 5089,
+  "contoh_per_split": {
+    "train": 8142,
+    "val": 1016,
+    "test": 1020
+  },
+  "distribusi_tema": {
+    "umum": 1796,
+    "cinta": 1129,
+    "nasihat": 826,
+    "pendidikan": 579,
+    "persahabatan": 295,
+    "agama": 245,
+    "jenaka": 98,
+    "ramadan_lebaran": 63,
+    "perpisahan": 58
+  },
+  "rata_suku_kata_per_baris": 9.7,
+  "kosakata_unik": 9972,
+  "pola_rima_terbanyak": {
+    "a/a": 503,
+    "i/i": 236,
+    "an/an": 197,
+    "u/u": 190,
+    "i/a": 121,
+    "an/a": 115,
+    "a/i": 111,
+    "u/a": 105,
+    "a/u": 100,
+    "ah/a": 94
+  },
+  "pembersihan": {
+    "jumlah": {
+      "baris_raw": 7880,
+      "baris_kata_ulang_diperbaiki": 1077,
+      "lolos": 5089
+    },
+    "dibuang": {
+      "suku_kata_di_luar_8_12": 630,
+      "duplikat_isi": 338,
+      "rima_tidak_abab": 232,
+      "duplikat_persis": 1590,
+      "gagal_parse": 1
+    }
+  }
+}
