@@ -1,6 +1,6 @@
 # Anggota 2 — ML / Fine-Tuning Engineer
 
-**Nama:** [isi] · **Bobot rubrik terkait:** Proses Fine-Tuning & Teknis AI (25%)
+**Nama:** Muhammad Fajri (103012300062) · **Bobot rubrik terkait:** Proses Fine-Tuning & Teknis AI (25%)
 
 ## Tanggung jawab
 Melatih model dengan QLoRA (Unsloth) di Colab, memantau loss, memilih hyperparameter dengan alasan yang jelas,

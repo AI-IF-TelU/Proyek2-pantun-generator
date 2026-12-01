@@ -11,7 +11,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Pipeline data baseline teruji (5.162 pantun lolos) — tim — 2026-12-01
 - [ ] Semua anggota clone repo, `pytest` lolos di laptop masing-masing — semua
 - [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
-- [ ] Isi nama anggota di README.md dan tutorial — Anggota 4
+- [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
 - [ ] Notebook Colab jalan sampai uji coba 30 langkah — Anggota 2
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4

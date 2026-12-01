@@ -1,6 +1,6 @@
 # Anggota 1 — Data Engineer & Prep Specialist
 
-**Nama:** [isi] · **Bobot rubrik terkait:** Persiapan & Preprocessing Dataset (20%)
+**Nama:** Taura Muhammad Sanubari (103012330280) · **Bobot rubrik terkait:** Persiapan & Preprocessing Dataset (20%)
 
 ## Tanggung jawab
 Menyediakan dataset pantun yang bersih, berlabel tema, dan berformat chat JSONL, beserta analisis datanya.
