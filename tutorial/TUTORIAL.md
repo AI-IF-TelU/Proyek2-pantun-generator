@@ -51,6 +51,10 @@ TODO
 - 2.5 Format JSONL chat + split train/val/test
 - 2.6 Analisis data → grafik dari `reports/figures/`
 
+**Catatan deduplikasi (bahan 2.3):** dua pantun bisa sama persis tetapi beda spasi, misalnya "sibunga" dan
+"si bunga". Karena itu duplikat dibandingkan dari hurufnya saja. Tanpa langkah ini, pantun yang sama bisa
+masuk ke data latih sekaligus data uji.
+
 TODO
 
 ## 3. Fine-Tuning dengan QLoRA
@@ -97,7 +101,7 @@ TODO
 
 | # | Tahap | Gejala / pesan error | Penyebab | Solusi |
 |---|---|---|---|---|
-| 1 | Data | TODO | | |
+| 1 | Data | Pantun yang sama muncul di data latih dan data validasi | Pembanding duplikat masih membedakan spasi ("sibunga" / "si bunga") | Bandingkan hurufnya saja (fungsi `kunci` di `clean.py`), lalu jalankan ulang pipeline mulai dari `clean` |
 | 2 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
 | 3 | Training | TODO | | |
 | 4 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |

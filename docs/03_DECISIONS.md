@@ -20,6 +20,16 @@ Untuk eksperimen training, tambahkan tabel:
 
 ---
 
+### [2026-12-01] Deduplikasi mengabaikan spasi dan tanda hubung — oleh Anggota 1
+Konteks: pantun yang hanya beda spasi ("sibunga" / "si bunga") lolos deduplikasi. Pada data 5.162 pantun ada
+22 kelompok pantun utuh dan 28 kelompok baris isi yang identik tetapi tersebar di split berbeda.
+Keputusan: kunci duplikat di `clean.py` hanya memakai huruf a–z. Yang dipertahankan adalah kemunculan pertama
+yang lolos filter.
+Alternatif yang ditolak: membuang juga sampiran yang sama dengan isi berbeda (isinya pantun yang berbeda;
+masih ada 53 kelompok yang tersebar lintas split, dicatat sebagai masalah terbuka).
+Dampak: pantun lolos 5.162 → 5.089, contoh train/val/test 8.142 / 1.016 / 1.020, split dan prompt uji berubah.
+Belum ada model yang dilatih, jadi tidak perlu training ulang.
+
 ### [2026-12-01] Kerangka repo awal — oleh tim
 Konteks: memulai proyek generator pantun.
 Keputusan:
