@@ -84,6 +84,27 @@ Usulan perbaikan:
 3. Tambah kata kunci untuk nasihat dan jenaka.
 4. Jika setelah itu label `umum` masih di atas ±20%, pakai `--metode llm`.
 
+## Sesudah perbaikan (Minggu 2, 2026-12-02)
+
+Rincian keputusan ada di `docs/03_DECISIONS.md`.
+
+| Masalah | Sebelum | Sesudah |
+|---|---|---|
+| Kata ulang tanpa tanda hubung | 304 pantun | 10 (sisa berawalan "ku-"/gaul, mis. "kutunggutunggu") |
+| Nama diri huruf kecil | 419 | 0 (untuk daftar `kapital_nama_diri`) |
+| Kata depan tergabung | 134 | 0 |
+| Singkatan | 29 | 1 ("dr", sengaja tidak diganti karena ambigu) |
+| Kata gaul | 224 | 224 (sengaja dibiarkan) |
+| Akurasi label, lembar uji buta `cek_label_tema.csv` | 50% | **66%** |
+| Akurasi label, lembar penyetelan (tabel di atas) | 56% | 82% (dipakai menyetel, jadi bias) |
+| Porsi `umum` | 35% | 25% |
+
+Pedoman pelabelan manual yang dipakai untuk kedua lembar:
+- Label ditentukan dari makna **isi** (baris 3–4).
+- Pantun teka-teki, pembuka/penutup acara, dan ucapan terima kasih masuk `umum`.
+- Pantun yang menyebut Tuhan, ibadah, atau pahala masuk `agama`, meskipun bernada nasihat.
+- Kasus ambigu diberi catatan di kolom `catatan`.
+
 ## Keputusan
 
 - **Kata gaul dibiarkan.** Kata gaul adalah bagian dari gaya pantun modern di dataset, dan membuangnya

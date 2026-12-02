@@ -25,6 +25,8 @@ Sama seperti di atas, ditambah:
 {"tema": "cinta", "tema_sumber": "kata_kunci"}
 ```
 Tema yang valid = kunci `label_tema.kata_kunci` di `configs/data.yaml` + `umum`.
+Lembar uji label buta: `reports/eval/cek_label_tema.csv` (kolom `no, id, baris_1..4, tema_seharusnya, catatan`).
+Akurasi terhadap kedua lembar ditulis `audit.py` ke `audit_data.json` → `akurasi_label`.
 
 ## data/processed/{train,val,test}.jsonl (output build_jsonl.py, input training)
 
@@ -66,6 +68,23 @@ Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, 
 ## reports/eval/output_{base,ft}.jsonl (output generate.py)
 
 Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
+
+## Angka data v2 (2026-12-02, perbaikan ejaan + label kata kunci v2)
+
+| Tahap | Jumlah |
+|---|---|
+| Baris raw | 7.880 |
+| Baris diperbaiki: kata ulang / singkatan / kata depan / nama diri | 1.570 / 58 / 299 / 434 |
+| Dibuang: duplikat persis | 1.591 |
+| Dibuang: duplikat isi | 338 |
+| Dibuang: suku kata di luar 8–12 | 626 |
+| Dibuang: rima bukan a-b-a-b | 232 |
+| Dibuang: gagal parse | 1 |
+| **Lolos** | **5.092** |
+| Contoh train / val / test | 8.146 / 1.018 / 1.020 |
+
+Distribusi tema: umum 25%, cinta 17%, nasihat 17%, pendidikan 17%, agama 12%, persahabatan 5%, jenaka 3%,
+ramadan_lebaran 2%, perpisahan 2%. Akurasi label pada lembar uji buta adalah 66% (`reports/metrics/audit_data.json`).
 
 ## Angka baseline (2026-12-01, label kata kunci)
 

@@ -59,7 +59,7 @@ def test_contoh_per_mode():
 
 _CFG_AUDIT = {
     "kata_ulang_min_dasar": 4,
-    "bukan_kata_ulang": ["melanglang"],
+    "kata_ulang_kecuali": ["melanglang"],
     "kata_gaul": ["nggak", "pake"],
     "singkatan": ["jgn"],
     "kata_depan_digabung": ["disini", "kemana"],
@@ -100,3 +100,54 @@ def test_ringkas_dan_sampel_tetap():
     # seed sama -> sampel sama (supaya cek manual bisa direplikasi)
     assert ambil_sampel(data, 3, 42) == ambil_sampel(data, 3, 42)
     assert len(ambil_sampel(data, 99, 42)) == 10
+
+
+# --- perbaikan ejaan & label tema (Minggu 2) ---------------------------------------
+
+_IMBUHAN = {"awalan": ["ber", "be", "ter", "me", "men", "di", "ke"], "akhiran": ["i", "an", "kan"],
+            "partikel": ["nya", "ku", "mu", "lah"]}
+
+
+def test_kata_ulang_berimbuhan():
+    ulang = lambda t: perbaiki_kata_ulang(t, 3, {"melanglang"}, _IMBUHAN)  # noqa: E731
+    assert ulang("berlarilari lalu terbatukbatuk") == "berlari-lari lalu terbatuk-batuk"
+    assert ulang("rajinrajinlah belajar") == "rajin-rajinlah belajar"
+    assert ulang("berenangrenang ke tepian") == "berenang-renang ke tepian"
+    assert ulang("citacitaku tinggi") == "cita-citaku tinggi"
+    # dasar 3 huruf berimbuhan tidak diubah: terlalu banyak salah ubah
+    assert ulang("pegangan dan tuntunan") == "pegangan dan tuntunan"
+    assert ulang("melanglang buana") == "melanglang buana"
+    # tanpa imbuhan perilakunya tetap sama seperti sebelumnya
+    assert perbaiki_kata_ulang("berlarilari") == "berlarilari"
+
+
+def test_singkatan_kata_depan_nama_diri():
+    from pantun.data.clean import ganti_singkatan, kapitalkan_nama_diri, pisah_kata_depan
+
+    assert ganti_singkatan("jgn lupa yg penting", {"jgn": "jangan", "yg": "yang"}) == "jangan lupa yang penting"
+    assert ganti_singkatan("dengan senang", {"dgn": "dengan"}) == "dengan senang"
+    assert pisah_kata_depan("kemana saja dimana-mana", ["kemana", "dimana"]) == "ke mana saja di mana-mana"
+    assert pisah_kata_depan("keluar rumah", ["kemana"]) == "keluar rumah"
+    assert kapitalkan_nama_diri("Semoga allah memberkahi,", ["allah"]) == "Semoga Allah memberkahi,"
+
+
+def test_label_kata_kunci_dengan_imbuhan():
+    kk = {"persahabatan": ["teman"], "cinta": ["rindu", "setia", "jatuh hati", "kasih"],
+          "nasihat": ["rendah hati"]}
+    lab = lambda t: label_kata_kunci(t, kk, "umum", _IMBUHAN, ["terima kasih"])  # noqa: E731
+    assert lab("aku merindukanmu setiap malam") == "cinta"          # me-rindu-kan-mu
+    assert lab("sapu kamar setiap hari") == "umum"                  # "setia" tidak cocok "setiap"
+    assert lab("terima kasih atas bantuannya") == "umum"            # frasa diabaikan
+    assert lab("jadilah orang yang rendah hati") == "nasihat"       # frasa
+    assert lab("teman yang setia") == "persahabatan"                # seri -> tema yang ditulis lebih dulu
+
+
+def test_akurasi_label():
+    from pantun.data.audit import akurasi_label
+
+    data = [{"id": "a", "tema": "cinta"}, {"id": "b", "tema": "umum"}, {"id": "c", "tema": "agama"}]
+    lembar = [{"id": "a", "tema_seharusnya": "cinta"}, {"id": "b", "tema_seharusnya": "nasihat"},
+              {"id": "c", "tema_seharusnya": ""}, {"id": "hilang", "tema_seharusnya": "cinta"}]
+    hasil = akurasi_label(lembar, data)
+    assert (hasil["dinilai"], hasil["benar"], hasil["persen"]) == (2, 1, 50.0)
+    assert hasil["salah_label_mesin_ke_manual"] == {"umum -> nasihat": 1}

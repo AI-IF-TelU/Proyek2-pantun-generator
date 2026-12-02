@@ -61,6 +61,17 @@ hampir selalu benar, tetapi masih ada nama diri huruf kecil (8,2%), kata ulang b
 (6,0%), dan kata depan tergabung seperti "kemana" (2,6%). Label tema kata kunci baru benar 28 dari 50 (56%).
 Rincian: `reports/metrics/cek_manual_data.md`.
 
+**Perbaikan (bahan 2.3):** `clean.py` sekarang juga memperbaiki kata ulang berimbuhan ("berlarilari" →
+"berlari-lari"), mengganti singkatan ("jgn" → "jangan"), memisah kata depan ("kemana" → "ke mana"), dan
+mengkapitalkan nama diri ("allah" → "Allah"). Pelajaran yang didapat: kata ulang dengan kata dasar 3 huruf
+menghasilkan salah ubah ("pegangan" → "pegan-gan"), jadi batasnya dinaikkan ke 4 huruf. Hasil setiap perbaikan
+harus dicek, bukan hanya dihitung.
+
+**Pelabelan tema (bahan 2.4):** kata kunci dicocokkan sebagai kata dasar + imbuhan, sehingga `rindu` cocok dengan
+"merindukanmu" tetapi `setia` tidak cocok dengan "setiap". Akurasi diukur di 50 pantun **baru** yang dilabel
+manual tanpa melihat label mesin, karena 50 pantun pertama sudah dipakai untuk menyetel kata kunci.
+Hasilnya: 50% → 66%, dan porsi `umum` 35% → 25%.
+
 TODO
 
 ## 3. Fine-Tuning dengan QLoRA

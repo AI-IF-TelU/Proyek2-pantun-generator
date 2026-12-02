@@ -7,6 +7,13 @@ sumber:
   file_raw: data/raw/sampiran.txt
   lisensi: AGPL-3.0
 
+# Imbuhan bahasa Indonesia yang dikenali. Dipakai bersama oleh clean.py (kata ulang berimbuhan)
+# dan label_tema.py (kata kunci + imbuhan).
+imbuhan:
+  awalan: [ber, be, ter, me, mem, men, meng, meny, di, ke, se, per, pe, pen, pem, peng, memper, diper]
+  akhiran: [i, an, kan]
+  partikel: [nya, ku, mu, lah, kah, pun]
+
 pembersihan:
   file_output: data/interim/pantun_bersih.jsonl
   laporan: reports/metrics/laporan_pembersihan.json
@@ -14,7 +21,22 @@ pembersihan:
   # "kuku", "gigi", "pipi" tidak ikut diubah.
   perbaiki_kata_ulang: true
   kata_ulang_min_dasar: 3
-  kata_ulang_kecuali: []          # tambahkan kata yang tidak boleh diubah
+  # Kata ulang berimbuhan: "berlarilari" -> "berlari-lari", "rajinrajinlah" -> "rajin-rajinlah".
+  kata_ulang_berimbuhan: true
+  kata_ulang_berimbuhan_min_dasar: 4   # dasar 3 huruf salah ubah: "pegangan" -> "pegan-gan"
+  # Kata yang terlihat seperti kata ulang tetapi bukan. Tulis bentuk utuhnya (dengan imbuhan).
+  kata_ulang_kecuali: [cincin, rangrang, bulbul, gonggong, menggonggong, melanglang, kedongdong, seganggang]
+  # Singkatan diganti bentuk penuh SEBELUM cek suku kata ("jgn" dihitung 0 suku kata).
+  # "dr" dan "sm" tidak dimasukkan karena maknanya ambigu.
+  ganti_singkatan: {yg: yang, jgn: jangan, dgn: dengan, tdk: tidak, krn: karena, skrg: sekarang,
+                    lgsg: langsung, bgt: banget, utk: untuk, tlah: telah, sy: saya}
+  # Kata depan dipisah sesuai ejaan baku: "disini" -> "di sini", "kemana" -> "ke mana".
+  pisah_kata_depan: [disini, disana, disitu, dimana, kemana, kesana, kesini, kesitu, diatas, dibawah,
+                     didalam, diluar, didepan, dibelakang, disamping, ditengah]
+  # Nama diri dikapitalkan (data mentah huruf kecil semua). "minggu" tidak dimasukkan karena bisa
+  # berarti pekan; "nabi" tidak karena "para nabi" ditulis kecil.
+  kapital_nama_diri: [allah, tuhan, muhammad, indonesia, jakarta, jawa, bandung, bali, sumatera,
+                      senin, selasa, rabu, kamis, jumat, sabtu]
   wajib_rima_abab: true
   wajib_suku_kata: true           # 8-12 suku kata per baris (lihat rules.py)
   hapus_duplikat_isi: true        # pantun dengan baris 3-4 sama dianggap duplikat
@@ -25,16 +47,39 @@ label_tema:
   metode: kata_kunci              # kata_kunci | llm
   llm_model_ollama: qwen2.5:7b    # dipakai jika metode = llm
   tema_cadangan: umum
-  # Kata kunci dicocokkan ke baris ISI (3-4). Silakan perluas daftarnya.
+  # Kata kunci dicocokkan ke baris ISI (3-4). Satu kata = kata dasar + imbuhan di bawah
+  # ("rindu" cocok "merindukan", "rinduku"; "setia" TIDAK cocok "setiap"). Frasa (ada spasi) dicocokkan utuh.
+  # Skor = jumlah kata kunci yang muncul. Jika seri, tema yang ditulis LEBIH DULU menang,
+  # jadi tema yang spesifik diletakkan di atas dan tema yang luas (cinta, nasihat) di bawah.
+  # Riwayat perubahan & akurasi: docs/03_DECISIONS.md, reports/metrics/cek_manual_data.md.
+  # Imbuhan yang dikenali ada di bagian `imbuhan` di atas.
+  # Dibuang dari teks sebelum dicocokkan (mis. "terima kasih" bukan tema cinta).
+  abaikan_frasa: [terima kasih, terimakasih, trimakasih, makasih]
   kata_kunci:
-    cinta: [cinta, sayang, rindu, kangen, hati, kekasih, pacar, jatuh, ayang, menikah, jodoh, kasih]
-    nasihat: [jangan, harus, hendaklah, ingat, sabar, jujur, rajin, hemat, nasihat, sopan, hormat]
-    agama: [allah, tuhan, doa, sholat, salat, iman, dosa, pahala, ibadah, surga, ngaji, berdoa]
-    pendidikan: [belajar, sekolah, guru, ilmu, buku, pintar, kuliah, ujian, membaca, pelajaran]
-    persahabatan: [teman, sahabat, kawan, bersama, setia, persahabatan, saudara]
-    perpisahan: [pisah, berpisah, pergi, selamat tinggal, jumpa, kenangan, tinggal]
-    ramadan_lebaran: [puasa, ramadhan, ramadan, lebaran, idul, fitri, mudik, maaf, takjil, bukber, sahur]
-    jenaka: [ketawa, tertawa, lucu, kocak, ngakak, bingung, malu, kentut, jomblo, ompong]
+    ramadan_lebaran: [puasa, ramadhan, ramadan, lebaran, idul, fitri, idulfitri, mudik, takjil, bukber, sahur,
+                      berbuka, ketupat, opor, tarawih, taraweh, fitrah, mohon maaf, lahir batin, lahir dan batin,
+                      hari raya, bulan suci, bulan yang mulia]
+    agama: [allah, tuhan, doa, sholat, salat, shalat, solat, iman, dosa, pahala, ibadah, ibadat, surga, syurga,
+            neraka, ngaji, mengaji, quran, alquran, akhirat, kubur, nabi, rasul, rasulullah, sedekah, zakat, amal,
+            masjid, mushola, takwa, taqwa, insyaallah, insya allah, rahmat, hidayah, syukur, taubat, tobat, dzikir,
+            zikir, haji, islam, muslim, iblis, setan, syaitan, halal, haram, sunah, sunnah, subuh, dzuhur, ashar,
+            maghrib, isya, sujud, wudhu, berkah, diberkahi, mukmin, ilahi, tawakal]
+    pendidikan: [belajar, sekolah, guru, ilmu, buku, pintar, kuliah, ujian, baca, pelajaran, pelajar,
+                 ajar, murid, siswa, mahasiswa, kampus, dosen, skripsi, rapor, sarjana, wisuda, pendidikan, didik,
+                 kelas, pramuka, tekun, pengetahuan, tulis, bodoh, cita-cita, citacita, prestasi]
+    perpisahan: [pisah, perpisahan, selamat tinggal, selamat jalan, sampai jumpa, jumpa lagi, kenangan, kenang,
+                 mengenang, merantau, rantau, melepas]
+    persahabatan: [teman, sahabat, kawan, persahabatan, saudara, karib, sohib, sobat, rekan]
+    jenaka: [ketawa, tertawa, tawa, lucu, kocak, ngakak, kentut, jomblo, ompong, botak, jelek, gendut, panu,
+             kudis, ketek, ngorok, dengkur, bolong, kebelet, ngiler, ketombe, upil, bego, konyol, badut]
+    cinta: [cinta, sayang, rindu, kangen, kekasih, pacar, ayang, nikah, jodoh, kasih, asmara, mesra, nona,
+            rupawan, cantik, tampan, ganteng, dinda, adinda, kanda, kakanda, pujaan, mantan, lamar, pinang,
+            jatuh hati, patah hati, sakit hati, tambatan hati, pujaan hati, hatiku, hatimu, senyummu, wajahmu,
+            parasmu, kencan, setia]
+    nasihat: [jangan, harus, hendaklah, ingatlah, sabar, jujur, hemat, nasihat, nasehat, sopan, hormat, santun,
+              malas, budi, jadilah, jaga, sehat, bersih, sampah, rokok, narkoba, bohong, dusta, sombong,
+              rendah hati, baik hati, hati-hati, hatihati, usaha, semangat, menyerah, kerja, utang, hutang, boros,
+              orang tua, berbakti, patuh, tolong, gotong royong, rajin, menabung, tabungan, rapi]
 
 dataset:
   seed: 42
@@ -59,13 +104,16 @@ audit:
   seed: 42
   file_sampel: reports/eval/cek_manual_data.csv     # lembar cek manual, diisi manusia lalu di-commit
   file_laporan: reports/metrics/audit_data.json
+  # Lembar uji label tema: sampel BARU (seed berbeda) yang dilabel manual tanpa melihat label mesin.
+  # Lembar `file_sampel` di atas dipakai untuk menyetel kata kunci, jadi akurasi yang dilaporkan
+  # diambil dari lembar ini supaya tidak bias.
+  uji_label:
+    n_sampel: 50
+    seed: 2026
+    file: reports/eval/cek_label_tema.csv
   # Kata dasar kata ulang (tanpa tanda hubung) minimal sepanjang ini, mis. "berlarilari" -> "lari".
   kata_ulang_min_dasar: 4
-  # Kata yang terlihat seperti kata ulang tetapi bukan (false positive deteksi).
-  bukan_kata_ulang: [melanglang, menggonggong, gonggong]
   kata_gaul: [nggak, ngga, gak, ga, aja, banget, gue, gua, gw, lu, loe, tau, pake, gini, gitu, kayak, udah, mulu, doang, ketemu]
-  singkatan: [yg, jgn, dgn, tdk, krn, skrg, lgsg, bgt, sy, tlah, utk, sm, dr]
-  # Ejaan baku: "di sini", "ke mana" (kata depan dipisah), bukan "disini", "kemana".
-  kata_depan_digabung: [disini, disana, disitu, dimana, kemana, kesana, kesini, kesitu, diatas, dibawah, didalam, diluar, didepan, dibelakang, disamping, ditengah]
-  # Nama diri yang seharusnya berhuruf kapital (data mentah huruf kecil semua).
-  nama_diri: [allah, tuhan, nabi, muhammad, indonesia, jakarta, jawa, bandung, bali, sumatera, senin, selasa, rabu, kamis, jumat, sabtu]  # "minggu" tidak dimasukkan karena bisa berarti pekan
+  # Daftar lain diambil dari `pembersihan` supaya sama dengan yang diperbaiki clean.py:
+  #   kata_ulang_kecuali, ganti_singkatan (ditambah singkatan ambigu di bawah), pisah_kata_depan, kapital_nama_diri.
+  singkatan_tambahan: [dr, sm]

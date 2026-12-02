@@ -1,38 +1,6 @@
 {
-  "jumlah_pantun": 5089,
+  "jumlah_pantun": 5092,
   "masalah": {
-    "nama_diri_huruf_kecil": {
-      "pantun": 419,
-      "persen": 8.2,
-      "contoh_terbanyak": {
-        "tuhan": 84,
-        "allah": 66,
-        "selasa": 45,
-        "jakarta": 42,
-        "jawa": 35,
-        "indonesia": 26,
-        "sabtu": 26,
-        "rabu": 25,
-        "jumat": 22,
-        "senin": 22
-      }
-    },
-    "kata_ulang_tanpa_hubung": {
-      "pantun": 304,
-      "persen": 6.0,
-      "contoh_terbanyak": {
-        "berenangrenang": 13,
-        "berakitrakit": 12,
-        "bersamasama": 12,
-        "rajinrajinlah": 11,
-        "bersenangsenang": 7,
-        "berlarilari": 7,
-        "beriburibu": 7,
-        "citacitaku": 6,
-        "berputarputar": 6,
-        "dimanamana": 5
-      }
-    },
     "kata_gaul": {
       "pantun": 224,
       "persen": 4.4,
@@ -49,33 +17,59 @@
         "gini": 12
       }
     },
-    "kata_depan_digabung": {
-      "pantun": 134,
-      "persen": 2.6,
+    "kata_ulang_tanpa_hubung": {
+      "pantun": 10,
+      "persen": 0.2,
       "contoh_terbanyak": {
-        "kemana": 29,
-        "disini": 24,
-        "disana": 23,
-        "diatas": 21,
-        "ditengah": 14,
-        "didalam": 11,
-        "dimana": 10,
-        "kesana": 8,
-        "diluar": 5,
-        "disamping": 4
+        "kutunggutunggu": 3,
+        "kucobacoba": 2,
+        "kunantinanti": 2,
+        "dibaikbaikin": 1,
+        "ngapangapain": 1,
+        "jelekjelekin": 1,
+        "sigamagama": 1,
+        "teburuburu": 1
       }
     },
     "singkatan": {
-      "pantun": 29,
-      "persen": 0.6,
+      "pantun": 1,
+      "persen": 0.0,
       "contoh_terbanyak": {
-        "yg": 16,
-        "jgn": 6,
-        "tlah": 3,
-        "lgsg": 2,
-        "skrg": 2,
-        "dgn": 2,
         "dr": 1
+      }
+    }
+  },
+  "akurasi_label": {
+    "cek_manual_data.csv": {
+      "dinilai": 50,
+      "benar": 41,
+      "persen": 82.0,
+      "salah_label_mesin_ke_manual": {
+        "umum -> jenaka": 3,
+        "umum -> cinta": 1,
+        "persahabatan -> umum": 1,
+        "pendidikan -> jenaka": 1,
+        "cinta -> umum": 1,
+        "pendidikan -> agama": 1,
+        "pendidikan -> nasihat": 1
+      }
+    },
+    "cek_label_tema.csv": {
+      "dinilai": 50,
+      "benar": 33,
+      "persen": 66.0,
+      "salah_label_mesin_ke_manual": {
+        "umum -> cinta": 4,
+        "cinta -> nasihat": 2,
+        "nasihat -> umum": 2,
+        "cinta -> jenaka": 2,
+        "umum -> nasihat": 1,
+        "umum -> jenaka": 1,
+        "pendidikan -> perpisahan": 1,
+        "persahabatan -> cinta": 1,
+        "persahabatan -> umum": 1,
+        "umum -> agama": 1,
+        "perpisahan -> umum": 1
       }
     }
   }

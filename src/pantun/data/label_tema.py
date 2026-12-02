@@ -21,15 +21,54 @@ from collections import Counter
 from pantun.paths import INTERIM, load_config, read_jsonl, write_jsonl
 
 
-def label_kata_kunci(isi: str, kata_kunci: dict[str, list[str]], cadangan: str) -> str:
+def _alt(daftar: list[str]) -> str:
+    # Yang panjang dicoba dulu, supaya "meng" tidak kalah oleh "me".
+    return "|".join(re.escape(x) for x in sorted(daftar, key=len, reverse=True))
+
+
+def pola_kata_kunci(kw: str, imbuhan: dict | None = None) -> re.Pattern:
+    """Regex untuk satu kata kunci.
+
+    - Frasa (mengandung spasi) dicocokkan utuh: "jatuh hati".
+    - Satu kata dicocokkan sebagai kata dasar + imbuhan yang diizinkan, bukan awalan bebas.
+      Dengan imbuhan default: "rindu" cocok dengan "merindukan" dan "rinduku", tetapi "setia" TIDAK
+      cocok dengan "setiap".
+    """
+    if " " in kw or not imbuhan:
+        return re.compile(rf"\b{re.escape(kw)}\b")
+    awal = _alt(imbuhan.get("awalan", []))
+    akhir = _alt(imbuhan.get("akhiran", []))
+    partikel = _alt(imbuhan.get("partikel", []))
+    return re.compile(rf"\b(?:{awal})?{re.escape(kw)}(?:{akhir})?(?:{partikel})?\b")
+
+
+def label_kata_kunci(
+    isi: str,
+    kata_kunci: dict[str, list[str]],
+    cadangan: str,
+    imbuhan: dict | None = None,
+    abaikan: list[str] | None = None,
+) -> str:
+    """Tema dengan kata kunci terbanyak di baris isi. Jika seri, tema yang ditulis lebih dulu menang."""
     teks = isi.lower()
-    skor = Counter()
+    for frasa in abaikan or []:
+        teks = re.sub(rf"\b{re.escape(frasa)}\b", " ", teks)
+    terbaik, skor_terbaik = cadangan, 0
     for tema, daftar in kata_kunci.items():
-        for kw in daftar:
-            skor[tema] += len(re.findall(rf"\b{re.escape(kw)}\w*", teks))
-    if not skor or skor.most_common(1)[0][1] == 0:
-        return cadangan
-    return skor.most_common(1)[0][0]
+        skor = sum(len(_pola(kw, imbuhan).findall(teks)) for kw in daftar)
+        if skor > skor_terbaik:
+            terbaik, skor_terbaik = tema, skor
+    return terbaik
+
+
+_CACHE_POLA: dict[tuple, re.Pattern] = {}
+
+
+def _pola(kw: str, imbuhan: dict | None) -> re.Pattern:
+    kunci = (kw, repr(imbuhan))
+    if kunci not in _CACHE_POLA:
+        _CACHE_POLA[kunci] = pola_kata_kunci(kw, imbuhan)
+    return _CACHE_POLA[kunci]
 
 
 def label_llm(pantun: str, daftar_tema: list[str], model: str, cadangan: str) -> str:
@@ -62,7 +101,8 @@ def main() -> None:
 
     for n, row in enumerate(data, 1):
         if args.metode == "kata_kunci":
-            row["tema"] = label_kata_kunci(" ".join(row["baris"][2:]), kk, cadangan)
+            row["tema"] = label_kata_kunci(" ".join(row["baris"][2:]), kk, cadangan,
+                                           cfg_all.get("imbuhan"), cfg.get("abaikan_frasa"))
         else:
             if row["id"] not in cache:
                 cache[row["id"]] = label_llm("\n".join(row["baris"]), list(kk), cfg["llm_model_ollama"], cadangan)

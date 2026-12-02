@@ -26,12 +26,12 @@ Perubahan pada `rules.py` atau `prompts.py` (milik bersama) harus disetujui Angg
 - [x] Baca 50 pantun acak dari `pantun_bersih.jsonl`: catat masalah yang masih ada (typo, bahasa gaul, rima yang lolos padahal salah) → `reports/metrics/cek_manual_data.md`
 
 **Minggu 2**
-- [ ] Perbaiki pelabelan tema. Saat ini ±35% jatuh ke "umum". Pilih salah satu:
+- [x] Perbaiki pelabelan tema. Saat ini ±35% jatuh ke "umum". Pilih salah satu: → kata kunci v2 (umum 25%)
   - perluas `kata_kunci` di `configs/data.yaml`, atau
   - `python -m pantun.data.label_tema --metode llm` (butuh Ollama + `qwen2.5:7b`; bisa memakan beberapa jam, hasil di-cache)
-- [ ] Ambil 50 sampel acak, cek label secara manual, hitung akurasinya → masukkan ke tutorial
+- [x] Ambil 50 sampel acak, cek label secara manual, hitung akurasinya → masukkan ke tutorial (uji buta: 50% → 66%)
 - [ ] (Opsional) Seimbangkan tema: batasi jumlah per tema atau tambah data untuk tema kecil
-- [ ] Jalankan ulang `build_jsonl` + `analyze`, commit hasil final, catat di `docs/03_DECISIONS.md`
+- [x] Jalankan ulang `build_jsonl` + `analyze`, commit hasil final, catat di `docs/03_DECISIONS.md`
 
 **Minggu 3–4**
 - [ ] Tulis bab **2. Persiapan Dataset** di `tutorial/TUTORIAL.md` (lihat isi wajib di bawah)
