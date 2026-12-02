@@ -78,6 +78,21 @@ def main() -> None:
     ax.set_title("10 pasangan rima (a/b) terbanyak")
     _simpan(fig, folder / "rima_terbanyak.png")
 
+    seimbang = cfg_all["dataset"].get("seimbang_tema") or {}
+    path_seimbang = resolve(seimbang["laporan"]) if seimbang.get("laporan") else None
+    if path_seimbang and path_seimbang.exists():
+        lap = json.loads(path_seimbang.read_text(encoding="utf-8"))["per_split"].get("train", {})
+        urut = sorted(lap, key=lambda t: lap[t]["sebelum"])
+        y = range(len(urut))
+        fig, ax = plt.subplots(figsize=(7, 4))
+        ax.barh([i + 0.2 for i in y], [lap[t]["sebelum"] for t in urut], height=0.4, color="#BBBBBB", label="sebelum")
+        ax.barh([i - 0.2 for i in y], [lap[t]["sesudah"] for t in urut], height=0.4, color="#4C72B0", label="sesudah")
+        ax.set_yticks(list(y), urut)
+        ax.set_title("Contoh mode tema di train: sebelum vs sesudah penyeimbangan")
+        ax.set_xlabel("Jumlah contoh")
+        ax.legend()
+        _simpan(fig, folder / "seimbang_tema.png")
+
     print(json.dumps({k: v for k, v in statistik.items() if k != "pembersihan"}, ensure_ascii=False, indent=2))
 
 

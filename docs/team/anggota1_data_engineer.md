@@ -30,7 +30,7 @@ Perubahan pada `rules.py` atau `prompts.py` (milik bersama) harus disetujui Angg
   - perluas `kata_kunci` di `configs/data.yaml`, atau
   - `python -m pantun.data.label_tema --metode llm` (butuh Ollama + `qwen2.5:7b`; bisa memakan beberapa jam, hasil di-cache)
 - [x] Ambil 50 sampel acak, cek label secara manual, hitung akurasinya → masukkan ke tutorial (uji buta: 50% → 66%)
-- [ ] (Opsional) Seimbangkan tema: batasi jumlah per tema atau tambah data untuk tema kecil
+- [x] (Opsional) Seimbangkan tema: batasi jumlah per tema atau tambah data untuk tema kecil → batasi + gandakan di train
 - [x] Jalankan ulang `build_jsonl` + `analyze`, commit hasil final, catat di `docs/03_DECISIONS.md`
 
 **Minggu 3–4**

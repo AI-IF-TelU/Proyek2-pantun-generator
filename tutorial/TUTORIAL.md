@@ -46,7 +46,7 @@ TODO
 *Pemilik: Anggota 1 (Taura Muhammad Sanubari)*
 
 Bab ini mengubah 7.880 pantun mentah menjadi **5.092 pantun bersih berlabel tema**. Hasil akhirnya adalah
-**10.184 contoh latih** dalam format chat JSONL dan **100 prompt uji** untuk evaluasi. Semua langkah berjalan di
+**9.188 contoh** (train/val/test) dalam format chat JSONL dan **100 prompt uji** untuk evaluasi. Semua langkah berjalan di
 laptop tanpa GPU, dengan total waktu sekitar 20 detik.
 
 Semua angka di bab ini bisa dibuat ulang. Kami sudah menguji kelima perintah di bawah pada clone repo yang bersih
@@ -60,9 +60,9 @@ data/interim/pantun_bersih.jsonl         5.092 pantun
    │  label_tema.py  kata kunci + imbuhan pada baris isi
    ▼
 data/interim/pantun_bertema.jsonl        5.092 pantun + tema
-   │  build_jsonl.py split per pantun 80/10/10 → 2 contoh chat per pantun
+   │  build_jsonl.py split per pantun 80/10/10 → 2 contoh chat per pantun → seimbangkan tema (train)
    ▼
-data/processed/{train,val,test}.jsonl    8.146 / 1.018 / 1.020 contoh  ← input training (Bab 3)
+data/processed/{train,val,test}.jsonl    7.150 / 1.018 / 1.020 contoh  ← input training (Bab 3)
 data/eval/prompts_uji.jsonl              100 prompt                    ← input evaluasi (Bab 6)
    │  analyze.py, audit.py
    ▼
@@ -259,15 +259,15 @@ python -m pantun.data.label_tema
 
 ```
 [ok] 5092 pantun dilabel (kata_kunci) -> data/interim/pantun_bertema.jsonl
-     umum              1284  (25.2%)
-     cinta              882  (17.3%)
-     nasihat            872  (17.1%)
-     pendidikan         851  (16.7%)
+     umum              1307  (25.7%)
+     cinta              898  (17.6%)
+     nasihat            882  (17.3%)
+     pendidikan         857  (16.8%)
      agama              600  (11.8%)
-     persahabatan       260  (5.1%)
+     persahabatan       265  (5.2%)
      jenaka             149  (2.9%)
      ramadan_lebaran    102  (2.0%)
-     perpisahan          92  (1.8%)
+     perpisahan          32  (0.6%)
 ```
 
 **Metode: kata kunci pada baris isi.** Hanya baris 3–4 yang dicocokkan, karena sampiran biasanya hanya
@@ -293,7 +293,8 @@ Kata kunci dicocokkan sebagai **kata dasar + imbuhan** (daftar `imbuhan` di conf
 | Versi labeler | Akurasi lembar uji | Porsi `umum` |
 |---|---|---|
 | v1: awalan bebas, ±10 kata kunci per tema | 25/50 (**50%**) | 35% |
-| v2: kata dasar + imbuhan, kata kunci diperluas | 33/50 (**66%**) | 25% |
+| v2: kata dasar + imbuhan, kata kunci diperluas | 33/50 (66%) | 25% |
+| v3: kata kunci perpisahan dipersempit (lihat 2.5) | 34/50 (**68%**) | 26% |
 
 Akurasi dihitung otomatis oleh `python -m pantun.data.audit` (lihat `akurasi_label` di
 `reports/metrics/audit_data.json`).
@@ -308,7 +309,7 @@ Pedoman pelabelan manual yang kami pakai:
 ```
 "Aduhai manisnya kamu punya wajah, / Bolehkan abang mengenal dirimu."     mesin: umum    seharusnya: cinta
 "Kalau mencintaimu itu dosa, / Mending aku balikan ama mantan."          mesin: cinta   seharusnya: jenaka
-"Jaga pancasila sebagai pedoman, / Takkan terpisah dengan ancaman."      mesin: perpisahan (ter- + pisah)
+"Malam minggu pergi nonton, / Nonton film ditemani kamu."               mesin: persahabatan (di- + teman + -i)
 ```
 
 Alternatifnya adalah melabeli dengan LLM: `python -m pantun.data.label_tema --metode llm`. Cara ini butuh
@@ -328,19 +329,51 @@ python -m pantun.data.build_jsonl
 ```
 
 ```
-[ok] train:  4073 pantun ->  8146 contoh {'sampiran': 4073, 'tema': 4073}
+     train mode tema  umum              1026 ->   500
+     train mode tema  cinta              725 ->   500
+     train mode tema  nasihat            711 ->   500
+     train mode tema  pendidikan         686 ->   500
+     train mode tema  agama              486 ->   486
+     train mode tema  persahabatan       213 ->   213
+     train mode tema  jenaka             119 ->   150
+     train mode tema  ramadan_lebaran     81 ->   150
+     train mode tema  perpisahan          26 ->    78
+[ok] train:  4073 pantun ->  7150 contoh {'tema': 3077, 'sampiran': 4073}
 [ok] val  :   509 pantun ->  1018 contoh {'tema': 509, 'sampiran': 509}
 [ok] test :   510 pantun ->  1020 contoh {'tema': 510, 'sampiran': 510}
 [ok] 100 prompt uji -> data/eval/prompts_uji.jsonl
 ```
 
-Langkahnya ada dua:
+Langkahnya ada tiga:
 1. Pantun di-split **per pantun** dengan rasio 80/10/10 dan `seed: 42`.
 2. Setiap pantun dijadikan **dua contoh**: satu untuk mode `tema`, satu untuk mode `sampiran`.
+3. Contoh mode `tema` di **train** diseimbangkan (penjelasan di bawah).
 
 **Kenapa split per pantun, bukan per contoh?** Kalau contoh diacak langsung, satu pantun bisa masuk train sebagai
 contoh mode `tema` dan masuk test sebagai contoh mode `sampiran`. Artinya model sudah pernah melihat jawaban
 soal ujiannya.
+
+**Penyeimbangan tema.** Sebelum diseimbangkan, contoh `umum` di train 39 kali lebih banyak daripada
+`perpisahan` (1.026 vs 26). Model yang dilatih dengan data seperti ini cenderung mengabaikan tema kecil.
+Pengaturannya ada di `configs/data.yaml` → `dataset.seimbang_tema`:
+
+| Pengaturan | Nilai | Efek |
+|---|---|---|
+| `maks_per_tema` | 500 | Tema besar diambil acak 500 contoh, tanpa pengulangan |
+| `min_per_tema` | 150 | Tema kecil diulang sampai 150 contoh |
+| `maks_pengulangan` | 3 | Tetapi satu pantun paling banyak muncul 3 kali, supaya tidak dihafal model |
+
+![Penyeimbangan tema](../reports/figures/seimbang_tema.png)
+
+Selisih tema terbesar dan terkecil turun dari 39 kali menjadi sekitar 6 kali. Perpisahan hanya mencapai 78
+contoh karena dibatasi `maks_pengulangan`. Ada tiga hal yang perlu dicatat:
+- Penyeimbangan **hanya** untuk contoh mode `tema` di train. Contoh mode `sampiran` tetap memakai **semua**
+  4.073 pantun train, jadi tidak ada pantun yang hilang dari bahan belajar bentuk pantun.
+- Val, test, dan prompt uji tidak diseimbangkan, supaya evaluasi tetap mencerminkan data asli.
+- **Periksa label sebelum menggandakan.** Saat kami membaca 20 pantun acak berlabel perpisahan, hanya sekitar 8
+  yang benar. Contoh yang salah: "terpisah jarak" (cinta jarak jauh), "dikenang", "anak rantau". Kalau langsung
+  digandakan, kesalahannya ikut berlipat tiga. Kata kunci perpisahan kami persempit dulu (`berpisah`,
+  `selamat jalan`, …), sehingga labelnya benar sekitar 17/20. Konsekuensinya, jumlahnya turun dari 92 ke 32 pantun.
 
 Satu baris `train.jsonl` (mode tema), dirapikan supaya mudah dibaca:
 
@@ -381,23 +414,24 @@ dan sesudah fine-tuning:
 python -m pantun.data.analyze
 ```
 
-Perintah ini menulis `reports/metrics/statistik_data.json` dan tiga grafik di `reports/figures/`.
+Perintah ini menulis `reports/metrics/statistik_data.json` dan grafik di `reports/figures/` (termasuk `seimbang_tema.png` di 2.5).
 
 | Statistik | Nilai |
 |---|---|
 | Jumlah pantun | 5.092 |
-| Contoh train / val / test | 8.146 / 1.018 / 1.020 |
+| Contoh train / val / test | 7.150 / 1.018 / 1.020 (train sudah diseimbangkan) |
 | Rata-rata suku kata per baris | 9,7 |
 | Kosakata unik | 9.956 kata |
 
 ![Distribusi tema](../reports/figures/distribusi_tema.png)
 
 **Distribusi tema.**
-- Tiga tema besar (cinta, nasihat, pendidikan) masing-masing sekitar 17%, dan `umum` 25%.
-- Tema kecil seperti perpisahan dan ramadan_lebaran hanya sekitar 2% (90–100 pantun). Model kemungkinan lebih
-  lemah di tema-tema ini.
-- Data tidak kami seimbangkan. Memotong tema besar sampai setara tema terkecil berarti membuang lebih dari 80%
-  data, padahal bentuk pantun dari semua tema tetap berguna untuk dipelajari model.
+- Tiga tema besar (cinta, nasihat, pendidikan) masing-masing sekitar 17%, dan `umum` 26%.
+- Tema kecil sangat sedikit: ramadan_lebaran 102 pantun (2%), dan perpisahan hanya 32 pantun (0,6%).
+  Model kemungkinan lebih lemah di tema-tema ini.
+- Grafik ini menghitung **pantun**, sebelum penyeimbangan. Distribusi contoh latih sesudah penyeimbangan ada di
+  2.5. Kami tidak memotong data sampai semua tema setara, karena itu berarti membuang lebih dari 90% contoh
+  mode tema.
 
 ![Sebaran suku kata](../reports/figures/sebaran_suku_kata.png)
 
@@ -417,7 +451,7 @@ Perintah ini menulis `reports/metrics/statistik_data.json` dan tiga grafik di `r
 - **Rima dihitung dari ejaan, bukan bunyi.** `rules.py` mengambil vokal terakhir beserta konsonan sesudahnya.
   Untuk kata berakhiran vokal, yang dibandingkan hanya satu huruf. Jumlah suku kata juga perkiraan: "main"
   dihitung 1 suku kata karena "ai" dianggap diftong, padahal ma-in = 2.
-- **Label tema benar 66%** (lihat 2.4).
+- **Label tema benar 68%** (lihat 2.4).
 - **Sampiran yang sama dengan isi berbeda** masih tersebar di split yang berbeda (59 kelompok). Isinya berbeda,
   jadi ini bukan duplikat. Namun model mungkin sudah pernah melihat sampiran dari prompt uji mode sampiran.
 - **Nama diri hanya dikapitalkan dari daftar** (Allah, Tuhan, nama hari, beberapa nama tempat). Nama lain seperti
@@ -432,7 +466,7 @@ Perintah ini menulis `reports/metrics/statistik_data.json` dan tiga grafik di `r
 | `python -m pantun.data.download` | `data/raw/sampiran.txt` | ±2 detik |
 | `python -m pantun.data.clean` | `data/interim/pantun_bersih.jsonl`, `laporan_pembersihan.json` | ±6 detik |
 | `python -m pantun.data.label_tema` | `data/interim/pantun_bertema.jsonl` | ±8 detik |
-| `python -m pantun.data.build_jsonl` | `data/processed/*.jsonl`, `data/eval/prompts_uji.jsonl` | ±1 detik |
+| `python -m pantun.data.build_jsonl` | `data/processed/*.jsonl`, `data/eval/prompts_uji.jsonl`, `seimbang_tema.json` | ±1 detik |
 | `python -m pantun.data.analyze` | `reports/figures/*.png`, `statistik_data.json` | ±2 detik |
 | `python -m pantun.data.audit` (opsional) | `audit_data.json`, lembar cek manual | ±1 detik |
 

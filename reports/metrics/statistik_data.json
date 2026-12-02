@@ -1,20 +1,20 @@
 {
   "jumlah_pantun": 5092,
   "contoh_per_split": {
-    "train": 8146,
+    "train": 7150,
     "val": 1018,
     "test": 1020
   },
   "distribusi_tema": {
-    "umum": 1284,
-    "cinta": 882,
-    "nasihat": 872,
-    "pendidikan": 851,
+    "umum": 1307,
+    "cinta": 898,
+    "nasihat": 882,
+    "pendidikan": 857,
     "agama": 600,
-    "persahabatan": 260,
+    "persahabatan": 265,
     "jenaka": 149,
     "ramadan_lebaran": 102,
-    "perpisahan": 92
+    "perpisahan": 32
   },
   "rata_suku_kata_per_baris": 9.7,
   "kosakata_unik": 9956,
