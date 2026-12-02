@@ -23,7 +23,7 @@ Perubahan pada `rules.py` atau `prompts.py` (milik bersama) harus disetujui Angg
 ## Checklist
 **Minggu 1**
 - [x] Jalankan pipeline baseline (`download → clean → label_tema → build_jsonl → analyze`), commit `data/processed/` dan `data/eval/`
-- [ ] Baca 50 pantun acak dari `pantun_bersih.jsonl`: catat masalah yang masih ada (typo, bahasa gaul, rima yang lolos padahal salah)
+- [x] Baca 50 pantun acak dari `pantun_bersih.jsonl`: catat masalah yang masih ada (typo, bahasa gaul, rima yang lolos padahal salah) → `reports/metrics/cek_manual_data.md`
 
 **Minggu 2**
 - [ ] Perbaiki pelabelan tema. Saat ini ±35% jatuh ke "umum". Pilih salah satu:

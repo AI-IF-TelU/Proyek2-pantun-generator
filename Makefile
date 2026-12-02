@@ -1,7 +1,7 @@
 # Pintasan perintah. Pengguna Windows tanpa `make`: salin perintah di kanan ke terminal.
 PY ?= python
 
-.PHONY: setup data test eval-base eval-ft score modelfile ollama-create app loss
+.PHONY: setup data audit test eval-base eval-ft score modelfile ollama-create app loss
 
 setup:            ## pasang dependensi laptop + paket pantun
 	$(PY) -m pip install -r requirements.txt && $(PY) -m pip install -e .
@@ -12,6 +12,9 @@ data:             ## pipeline data lengkap (Anggota 1)
 	$(PY) -m pantun.data.label_tema
 	$(PY) -m pantun.data.build_jsonl
 	$(PY) -m pantun.data.analyze
+
+audit:            ## audit kualitas data + lembar cek manual 50 pantun (Anggota 1)
+	$(PY) -m pantun.data.audit
 
 test:             ## jalankan semua tes (wajib sebelum commit)
 	$(PY) -m pytest -q

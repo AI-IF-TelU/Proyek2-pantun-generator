@@ -55,6 +55,12 @@ TODO
 "si bunga". Karena itu duplikat dibandingkan dari hurufnya saja. Tanpa langkah ini, pantun yang sama bisa
 masuk ke data latih sekaligus data uji.
 
+**Catatan cek manual (bahan 2.3 dan 2.4):** `python -m pantun.data.audit` menghitung masalah yang tersisa
+sesudah pembersihan dan mengambil 50 sampel acak untuk dibaca manusia. Hasil baseline: rima dan suku kata
+hampir selalu benar, tetapi masih ada nama diri huruf kecil (8,2%), kata ulang berimbuhan tanpa tanda hubung
+(6,0%), dan kata depan tergabung seperti "kemana" (2,6%). Label tema kata kunci baru benar 28 dari 50 (56%).
+Rincian: `reports/metrics/cek_manual_data.md`.
+
 TODO
 
 ## 3. Fine-Tuning dengan QLoRA

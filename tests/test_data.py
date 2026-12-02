@@ -53,3 +53,50 @@ def test_contoh_per_mode():
     assert c[0]["messages"][-1]["content"].count("\n") == 3   # 4 baris
     assert c[1]["messages"][-1]["content"].count("\n") == 1   # 2 baris isi
     assert all(x["messages"][0]["role"] == "system" for x in c)
+
+
+# --- audit kualitas data -------------------------------------------------------
+
+_CFG_AUDIT = {
+    "kata_ulang_min_dasar": 4,
+    "bukan_kata_ulang": ["melanglang"],
+    "kata_gaul": ["nggak", "pake"],
+    "singkatan": ["jgn"],
+    "kata_depan_digabung": ["disini", "kemana"],
+    "nama_diri": ["allah", "jumat"],
+}
+
+
+def test_cari_kata_ulang_berimbuhan():
+    from pantun.data.audit import cari_kata_ulang
+
+    assert cari_kata_ulang("berlarilari lalu terbatukbatuk") == ["berlarilari", "terbatukbatuk"]
+    assert cari_kata_ulang("rajinrajinlah belajar") == ["rajinrajinlah"]
+    # sudah bertanda hubung, kata dasar pendek, atau dikecualikan -> tidak dihitung
+    assert cari_kata_ulang("berlari-lari ke pipi") == []
+    assert cari_kata_ulang("melanglang buana", kecuali={"melanglang"}) == []
+
+
+def test_temuan_otomatis():
+    from pantun.data.audit import temuan_otomatis
+
+    baris = ["Hari jumat pake baju,", "Pergi kemana saja,", "Jgn lupa berdoa,", "Allah maha esa allah."]
+    hasil = temuan_otomatis(baris, _CFG_AUDIT)
+    assert hasil["kata_gaul"] == ["pake"]
+    assert hasil["kata_depan_digabung"] == ["kemana"]
+    assert hasil["singkatan"] == ["jgn"]
+    # "Allah" di awal baris sudah kapital -> hanya yang huruf kecil yang dihitung
+    assert hasil["nama_diri_huruf_kecil"] == ["jumat", "allah"]
+    assert "kata_ulang_tanpa_hubung" not in hasil
+
+
+def test_ringkas_dan_sampel_tetap():
+    from pantun.data.audit import ambil_sampel, ringkas
+
+    data = [{"id": f"p{i}", "baris": ["a nggak", "b", "c", "d"] if i % 2 else ["a", "b", "c", "d"]}
+            for i in range(10)]
+    lap = ringkas(data, _CFG_AUDIT)
+    assert lap["masalah"]["kata_gaul"] == {"pantun": 5, "persen": 50.0, "contoh_terbanyak": {"nggak": 5}}
+    # seed sama -> sampel sama (supaya cek manual bisa direplikasi)
+    assert ambil_sampel(data, 3, 42) == ambil_sampel(data, 3, 42)
+    assert len(ambil_sampel(data, 99, 42)) == 10

@@ -1,0 +1,82 @@
+{
+  "jumlah_pantun": 5089,
+  "masalah": {
+    "nama_diri_huruf_kecil": {
+      "pantun": 419,
+      "persen": 8.2,
+      "contoh_terbanyak": {
+        "tuhan": 84,
+        "allah": 66,
+        "selasa": 45,
+        "jakarta": 42,
+        "jawa": 35,
+        "indonesia": 26,
+        "sabtu": 26,
+        "rabu": 25,
+        "jumat": 22,
+        "senin": 22
+      }
+    },
+    "kata_ulang_tanpa_hubung": {
+      "pantun": 304,
+      "persen": 6.0,
+      "contoh_terbanyak": {
+        "berenangrenang": 13,
+        "berakitrakit": 12,
+        "bersamasama": 12,
+        "rajinrajinlah": 11,
+        "bersenangsenang": 7,
+        "berlarilari": 7,
+        "beriburibu": 7,
+        "citacitaku": 6,
+        "berputarputar": 6,
+        "dimanamana": 5
+      }
+    },
+    "kata_gaul": {
+      "pantun": 224,
+      "persen": 4.4,
+      "contoh_terbanyak": {
+        "udah": 52,
+        "aja": 31,
+        "ketemu": 29,
+        "banget": 24,
+        "nggak": 23,
+        "gak": 23,
+        "tau": 22,
+        "pake": 20,
+        "kayak": 15,
+        "gini": 12
+      }
+    },
+    "kata_depan_digabung": {
+      "pantun": 134,
+      "persen": 2.6,
+      "contoh_terbanyak": {
+        "kemana": 29,
+        "disini": 24,
+        "disana": 23,
+        "diatas": 21,
+        "ditengah": 14,
+        "didalam": 11,
+        "dimana": 10,
+        "kesana": 8,
+        "diluar": 5,
+        "disamping": 4
+      }
+    },
+    "singkatan": {
+      "pantun": 29,
+      "persen": 0.6,
+      "contoh_terbanyak": {
+        "yg": 16,
+        "jgn": 6,
+        "tlah": 3,
+        "lgsg": 2,
+        "skrg": 2,
+        "dgn": 2,
+        "dr": 1
+      }
+    }
+  }
+}

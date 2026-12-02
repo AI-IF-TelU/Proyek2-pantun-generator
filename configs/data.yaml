@@ -51,3 +51,21 @@ dataset:
 analisis:
   folder_gambar: reports/figures
   file_statistik: reports/metrics/statistik_data.json
+
+# Audit kualitas data sesudah pembersihan (python -m pantun.data.audit).
+# Tidak mengubah data, hanya menghitung masalah yang tersisa dan menyiapkan sampel untuk dicek manual.
+audit:
+  n_sampel: 50
+  seed: 42
+  file_sampel: reports/eval/cek_manual_data.csv     # lembar cek manual, diisi manusia lalu di-commit
+  file_laporan: reports/metrics/audit_data.json
+  # Kata dasar kata ulang (tanpa tanda hubung) minimal sepanjang ini, mis. "berlarilari" -> "lari".
+  kata_ulang_min_dasar: 4
+  # Kata yang terlihat seperti kata ulang tetapi bukan (false positive deteksi).
+  bukan_kata_ulang: [melanglang, menggonggong, gonggong]
+  kata_gaul: [nggak, ngga, gak, ga, aja, banget, gue, gua, gw, lu, loe, tau, pake, gini, gitu, kayak, udah, mulu, doang, ketemu]
+  singkatan: [yg, jgn, dgn, tdk, krn, skrg, lgsg, bgt, sy, tlah, utk, sm, dr]
+  # Ejaan baku: "di sini", "ke mana" (kata depan dipisah), bukan "disini", "kemana".
+  kata_depan_digabung: [disini, disana, disitu, dimana, kemana, kesana, kesini, kesitu, diatas, dibawah, didalam, diluar, didepan, dibelakang, disamping, ditengah]
+  # Nama diri yang seharusnya berhuruf kapital (data mentah huruf kecil semua).
+  nama_diri: [allah, tuhan, nabi, muhammad, indonesia, jakarta, jawa, bandung, bali, sumatera, senin, selasa, rabu, kamis, jumat, sabtu]  # "minggu" tidak dimasukkan karena bisa berarti pekan
