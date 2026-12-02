@@ -28,6 +28,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Eksperimen #2 (mis. r=32 atau epoch berbeda), pilih model terbaik — Anggota 2
 - [ ] Ekspor GGUF, `ollama create pantun-llama32`, UI memakai model ft — Anggota 3
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
+- [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
 
 ## Minggu 4 — Finalisasi
