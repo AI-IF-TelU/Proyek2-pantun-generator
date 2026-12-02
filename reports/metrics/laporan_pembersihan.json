@@ -1,14 +1,17 @@
 {
   "jumlah": {
     "baris_raw": 7880,
-    "baris_kata_ulang_diperbaiki": 1077,
-    "lolos": 5089
+    "baris_kata_ulang_diperbaiki": 1570,
+    "baris_singkatan_diganti": 58,
+    "baris_kata_depan_dipisah": 299,
+    "baris_nama_diri_dikapitalkan": 434,
+    "lolos": 5092
   },
   "dibuang": {
-    "suku_kata_di_luar_8_12": 630,
+    "suku_kata_di_luar_8_12": 626,
     "duplikat_isi": 338,
     "rima_tidak_abab": 232,
-    "duplikat_persis": 1590,
+    "duplikat_persis": 1591,
     "gagal_parse": 1
   }
 }

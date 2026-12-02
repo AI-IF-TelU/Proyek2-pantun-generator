@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status sekarang:** Minggu 1, kerangka repo siap dan pipeline data baseline sudah teruji.
+**Status sekarang:** Minggu 2, data v2 (ejaan diperbaiki, label tema v2) siap untuk training.
 **Tenggat:** `[isi tanggal pengumpulan]` · **Presentasi:** `[isi tanggal]`
 
 ## Minggu 1 — Fondasi
@@ -18,8 +18,8 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 
 ## Minggu 2 — Data final & training pertama
-- [ ] Perbaikan label tema (LLM atau kata kunci diperluas) + cek manual 50 sampel — Anggota 1
-- [ ] Analisis data + grafik final, commit `data/processed/` — Anggota 1
+- [x] Perbaikan label tema (LLM atau kata kunci diperluas) + cek manual 50 sampel — Anggota 1 — 2026-12-02 — kata kunci v2, akurasi uji buta 50% → 66%
+- [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
 - [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
@@ -37,7 +37,5 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Pengumpulan — Anggota 4
 
 ## Masalah terbuka
-- Kata ulang berimbuhan belum diberi tanda hubung ("berlarilari", "rajinrajinlah"), 304 pantun (6,0%) — Anggota 1
-- Ejaan lain hasil audit: nama diri huruf kecil (8,2%), kata depan tergabung "kemana/disini" (2,6%), singkatan "yg/jgn" (0,6%) — Anggota 1
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
-- Label tema kata kunci baru benar 56% (cek manual 50 sampel): `hati` memicu cinta, `setia` cocok dengan "setiap", 12/19 label `umum` sebenarnya bertema — Anggota 1
+- Label tema kata kunci v2 benar 66% di lembar uji buta; `umum` masih 25%. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1

@@ -20,6 +20,48 @@ Untuk eksperimen training, tambahkan tabel:
 
 ---
 
+### [2026-12-02] Label tema kata kunci v2 (kata dasar + imbuhan) — oleh Anggota 1
+Konteks: cek manual 50 pantun menunjukkan label kata kunci baru benar 56%, dan 35% data jatuh ke `umum`.
+Penyebabnya: pencocokan awalan bebas (`setia` cocok "setiap", 41 pantun), `hati` memicu cinta ("rendah hati"),
+dan daftar kata kunci terlalu pendek.
+Keputusan:
+- Kata kunci dicocokkan sebagai kata dasar + imbuhan yang diizinkan (`imbuhan` di `configs/data.yaml`),
+  bukan awalan bebas. Frasa didukung (`jatuh hati`, `selamat tinggal`), dan ada `abaikan_frasa` (`terima kasih`).
+- Daftar kata kunci diperluas. `hati`, `ingat`, `pergi`, `tinggal`, `bersama`, `pandai`, `maaf` dihapus karena
+  terlalu umum. Jika skor seri, tema yang ditulis lebih dulu menang (tema spesifik di atas).
+- Akurasi diukur di **lembar uji buta** (50 pantun baru, seed 2026, dilabel tanpa melihat label mesin).
+  Lembar 50 pantun pertama dipakai untuk menyetel, jadi angkanya tidak dipakai sebagai hasil.
+
+| | Lama | Baru |
+|---|---|---|
+| Akurasi lembar uji buta (`cek_label_tema.csv`) | 25/50 (50%) | **33/50 (66%)** |
+| Akurasi lembar penyetelan (`cek_manual_data.csv`) | 28/50 (56%) | 41/50 (82%) |
+| Porsi `umum` | 35% | 25% |
+
+Alternatif yang ditolak (untuk sekarang): `--metode llm` dengan `qwen2.5:7b`. Laptop Anggota 1 tidak punya GPU
+dan model belum terunduh, sehingga melabel 5.092 pantun di CPU makan berjam-jam. Sisa kesalahan memang butuh
+pemahaman makna (rayuan tanpa kata "cinta", lelucon tanpa kata "lucu"), jadi LLM tetap menjadi opsi kalau ada
+waktu. Lembar uji buta bisa dipakai ulang untuk membandingkan kedua metode secara adil.
+Dampak: label di `data/processed/` berubah. Belum ada model yang dilatih, jadi tidak perlu training ulang.
+
+### [2026-12-02] Perbaikan ejaan di clean.py — oleh Anggota 1
+Konteks: audit Minggu 1 (`reports/metrics/cek_manual_data.md`) menemukan kata ulang berimbuhan tanpa tanda
+hubung (6,0% pantun), nama diri huruf kecil (8,2%), kata depan tergabung "kemana/disini" (2,6%), dan singkatan
+"yg/jgn" (0,6%). Singkatan juga membuat suku kata salah hitung ("jgn" = 0 suku kata).
+Keputusan:
+- Kata ulang berimbuhan diberi tanda hubung ("berlarilari" → "berlari-lari"), tetapi hanya jika kata dasarnya
+  ≥ 4 huruf. Dengan dasar 3 huruf terjadi salah ubah seperti "pegangan" → "pegan-gan" dan "tuntunan" → "tun-tunan".
+- Pengecualian kata ulang palsu: cincin, rangrang, gonggong, dan lain-lain. Pembersih lama ternyata mengubah
+  "cincin" → "cin-cin".
+- Singkatan diganti bentuk penuh dan kata depan dipisah **sebelum** cek aturan pantun, supaya suku kata dihitung
+  dari tulisan yang benar. Nama diri (Allah, Tuhan, nama hari, beberapa nama tempat) dikapitalkan.
+- Kata gaul **dibiarkan**, karena itu gaya pantun jenaka/modern di dataset.
+Hasil: kata ulang tanpa hubung 304 → 10 pantun, singkatan 29 → 1, nama diri huruf kecil dan kata depan
+tergabung → 0. Jumlah lolos 5.089 → 5.092 (beberapa pantun berubah jumlah suku katanya setelah singkatan
+ditulis penuh).
+Dampak: `data/processed/` dan `data/eval/prompts_uji.jsonl` dibuat ulang. Isi split berubah karena jumlah
+pantun berubah.
+
 ### [2026-12-01] Deduplikasi mengabaikan spasi dan tanda hubung — oleh Anggota 1
 Konteks: pantun yang hanya beda spasi ("sibunga" / "si bunga") lolos deduplikasi. Pada data 5.162 pantun ada
 22 kelompok pantun utuh dan 28 kelompok baris isi yang identik tetapi tersebar di split berbeda.

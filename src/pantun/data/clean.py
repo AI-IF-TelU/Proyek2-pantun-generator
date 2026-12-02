@@ -26,15 +26,59 @@ def parse_baris_raw(baris: str) -> list[str] | None:
     return [re.sub(r"\s+", " ", x).strip().lower() for x in m.groups()]
 
 
-def perbaiki_kata_ulang(teks: str, min_dasar: int = 3, kecuali: set[str] | None = None) -> str:
-    """'hatihati' -> 'hati-hati'. Kata dasar < min_dasar huruf tidak diubah (kuku, gigi)."""
+def _alt(daftar: list[str]) -> str:
+    # Yang panjang dicoba dulu, supaya "meng" tidak kalah oleh "me".
+    return "|".join(re.escape(x) for x in sorted(daftar, key=len, reverse=True))
+
+
+def perbaiki_kata_ulang(
+    teks: str,
+    min_dasar: int = 3,
+    kecuali: set[str] | None = None,
+    imbuhan: dict | None = None,
+    min_dasar_imbuhan: int = 4,
+) -> str:
+    """'hatihati' -> 'hati-hati'. Kata dasar < min_dasar huruf tidak diubah (kuku, gigi).
+
+    Jika `imbuhan` diberikan, kata ulang berimbuhan juga diperbaiki:
+    'berlarilari' -> 'berlari-lari', 'rajinrajinlah' -> 'rajin-rajinlah'.
+    Untuk kata berimbuhan, kata dasar minimal `min_dasar_imbuhan` huruf, karena dasar 3 huruf
+    memberi banyak salah ubah ('pegangan' -> 'pegan-gan', 'tuntunan' -> 'tun-tunan').
+    """
     kecuali = kecuali or set()
-    pola = re.compile(r"\b([a-z]{%d,})\1\b" % min_dasar)
 
     def ganti(m: re.Match) -> str:
-        return m.group(0) if m.group(0) in kecuali else f"{m.group(1)}-{m.group(1)}"
+        if m.group(0) in kecuali:
+            return m.group(0)
+        return f"{m.group(1)}{m.group(2)}-{m.group(2)}{m.group(3)}"
 
-    return pola.sub(ganti, teks)
+    teks = re.sub(rf"\b()([a-z]{{{min_dasar},}})\2()\b", ganti, teks)
+    if imbuhan:
+        awal = f"(?:{_alt(imbuhan.get('awalan', []))})?"
+        akhir = f"(?:{_alt(imbuhan.get('akhiran', []))})?(?:{_alt(imbuhan.get('partikel', []))})?"
+        teks = re.sub(rf"\b({awal})([a-z]{{{min_dasar_imbuhan},}})\2({akhir})\b", ganti, teks)
+    return teks
+
+
+def ganti_singkatan(teks: str, peta: dict[str, str]) -> str:
+    """'jgn lupa' -> 'jangan lupa'. Hanya kata utuh yang diganti."""
+    for singkat, penuh in (peta or {}).items():
+        teks = re.sub(rf"\b{re.escape(singkat)}\b", penuh, teks)
+    return teks
+
+
+def pisah_kata_depan(teks: str, daftar: list[str]) -> str:
+    """'kemana' -> 'ke mana', 'disini' -> 'di sini'. Daftar berisi bentuk gabungan yang diawali di/ke."""
+    for kata in daftar or []:
+        teks = re.sub(rf"\b{re.escape(kata)}\b", f"{kata[:2]} {kata[2:]}", teks)
+    return teks
+
+
+def kapitalkan_nama_diri(baris: str, daftar: list[str]) -> str:
+    """'ya allah' -> 'ya Allah'. Dijalankan sesudah format_tanda_baca."""
+    for nama in daftar or []:
+        baris = re.sub(rf"\b{re.escape(nama)}\b", nama.capitalize(), baris)
+    return baris
 
 
 def format_tanda_baca(baris: list[str]) -> list[str]:
@@ -58,6 +102,7 @@ def main() -> None:
     hitung: Counter = Counter(baris_raw=len(raw))
     alasan_buang: Counter = Counter()
     kecuali = set(cfg.get("kata_ulang_kecuali") or [])
+    imbuhan = cfg_all.get("imbuhan") if cfg.get("kata_ulang_berimbuhan") else None
     lihat_penuh: set[str] = set()
     lihat_isi: set[str] = set()
     hasil = []
@@ -67,10 +112,22 @@ def main() -> None:
         if baris is None or any(not b for b in baris):
             alasan_buang["gagal_parse"] += 1
             continue
-        if cfg["perbaiki_kata_ulang"]:
-            baru = [perbaiki_kata_ulang(b, cfg["kata_ulang_min_dasar"], kecuali) for b in baris]
-            hitung["baris_kata_ulang_diperbaiki"] += sum(a != b for a, b in zip(baris, baru))
-            baris = baru
+        # Perbaikan ejaan dilakukan SEBELUM deduplikasi dan cek aturan, supaya suku kata
+        # dihitung dari tulisan yang sudah benar.
+        perbaikan = [
+            ("baris_kata_ulang_diperbaiki", cfg["perbaiki_kata_ulang"],
+             lambda b: perbaiki_kata_ulang(b, cfg["kata_ulang_min_dasar"], kecuali, imbuhan,
+                                           cfg.get("kata_ulang_berimbuhan_min_dasar", 4))),
+            ("baris_singkatan_diganti", bool(cfg.get("ganti_singkatan")),
+             lambda b: ganti_singkatan(b, cfg["ganti_singkatan"])),
+            ("baris_kata_depan_dipisah", bool(cfg.get("pisah_kata_depan")),
+             lambda b: pisah_kata_depan(b, cfg["pisah_kata_depan"])),
+        ]
+        for nama, aktif, fungsi in perbaikan:
+            if aktif:
+                baru = [fungsi(b) for b in baris]
+                hitung[nama] += sum(a != b for a, b in zip(baris, baru))
+                baris = baru
 
         k_penuh, k_isi = kunci(baris), kunci(baris[2:])
         if k_penuh in lihat_penuh:
@@ -92,6 +149,10 @@ def main() -> None:
         lihat_isi.add(k_isi)
         if cfg["format_tanda_baca"]:
             baris = format_tanda_baca(baris)
+        if cfg.get("kapital_nama_diri"):
+            baru = [kapitalkan_nama_diri(b, cfg["kapital_nama_diri"]) for b in baris]
+            hitung["baris_nama_diri_dikapitalkan"] += sum(a != b for a, b in zip(baris, baru))
+            baris = baru
         hasil.append({"id": f"smp-{i:05d}", "baris": baris, "rima": cek.rima, "suku_kata": cek.suku_kata})
 
     hitung["lolos"] = len(hasil)
