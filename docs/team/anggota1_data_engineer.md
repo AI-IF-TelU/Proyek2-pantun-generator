@@ -34,7 +34,7 @@ Perubahan pada `rules.py` atau `prompts.py` (milik bersama) harus disetujui Angg
 - [x] Jalankan ulang `build_jsonl` + `analyze`, commit hasil final, catat di `docs/03_DECISIONS.md`
 
 **Minggu 3–4**
-- [ ] Tulis bab **2. Persiapan Dataset** di `tutorial/TUTORIAL.md` (lihat isi wajib di bawah)
+- [x] Tulis bab **2. Persiapan Dataset** di `tutorial/TUTORIAL.md` (lihat isi wajib di bawah)
 - [ ] Bantu Anggota 4 menganalisis output model yang gagal: apakah penyebabnya data?
 
 ## Isi wajib bab tutorial kamu

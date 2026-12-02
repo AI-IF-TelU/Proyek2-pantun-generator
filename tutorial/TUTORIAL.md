@@ -43,36 +43,404 @@ Tujuannya agar pembaca langsung tahu apa yang akan mereka buat.
 TODO
 
 ## 2. Persiapan Dataset
-*Pemilik: Anggota 1*
-- 2.1 Instalasi lingkungan lokal (venv, `pip install`, `pytest`)
-- 2.2 Mengunduh dataset Sampiran + lisensi
-- 2.3 Pembersihan: kata ulang, tanda baca, filter rima & suku kata, deduplikasi → tabel jumlah per tahap
-- 2.4 Pelabelan tema → metode + akurasi cek manual
-- 2.5 Format JSONL chat + split train/val/test
-- 2.6 Analisis data → grafik dari `reports/figures/`
+*Pemilik: Anggota 1 (Taura Muhammad Sanubari)*
 
-**Catatan deduplikasi (bahan 2.3):** dua pantun bisa sama persis tetapi beda spasi, misalnya "sibunga" dan
-"si bunga". Karena itu duplikat dibandingkan dari hurufnya saja. Tanpa langkah ini, pantun yang sama bisa
-masuk ke data latih sekaligus data uji.
+Bab ini mengubah 7.880 pantun mentah menjadi **5.092 pantun bersih berlabel tema**. Hasil akhirnya adalah
+**10.184 contoh latih** dalam format chat JSONL dan **100 prompt uji** untuk evaluasi. Semua langkah berjalan di
+laptop tanpa GPU, dengan total waktu sekitar 20 detik.
 
-**Catatan cek manual (bahan 2.3 dan 2.4):** `python -m pantun.data.audit` menghitung masalah yang tersisa
-sesudah pembersihan dan mengambil 50 sampel acak untuk dibaca manusia. Hasil baseline: rima dan suku kata
-hampir selalu benar, tetapi masih ada nama diri huruf kecil (8,2%), kata ulang berimbuhan tanpa tanda hubung
-(6,0%), dan kata depan tergabung seperti "kemana" (2,6%). Label tema kata kunci baru benar 28 dari 50 (56%).
-Rincian: `reports/metrics/cek_manual_data.md`.
+Semua angka di bab ini bisa dibuat ulang. Kami sudah menguji kelima perintah di bawah pada clone repo yang bersih
+dengan data yang diunduh ulang, dan semua file hasilnya identik dengan yang ada di repo.
 
-**Perbaikan (bahan 2.3):** `clean.py` sekarang juga memperbaiki kata ulang berimbuhan ("berlarilari" →
-"berlari-lari"), mengganti singkatan ("jgn" → "jangan"), memisah kata depan ("kemana" → "ke mana"), dan
-mengkapitalkan nama diri ("allah" → "Allah"). Pelajaran yang didapat: kata ulang dengan kata dasar 3 huruf
-menghasilkan salah ubah ("pegangan" → "pegan-gan"), jadi batasnya dinaikkan ke 4 huruf. Hasil setiap perbaikan
-harus dicek, bukan hanya dihitung.
+```
+data/raw/sampiran.txt                    7.880 baris, tidak pernah diedit
+   │  clean.py       perbaiki ejaan → buang duplikat → filter rima & suku kata → tanda baca
+   ▼
+data/interim/pantun_bersih.jsonl         5.092 pantun
+   │  label_tema.py  kata kunci + imbuhan pada baris isi
+   ▼
+data/interim/pantun_bertema.jsonl        5.092 pantun + tema
+   │  build_jsonl.py split per pantun 80/10/10 → 2 contoh chat per pantun
+   ▼
+data/processed/{train,val,test}.jsonl    8.146 / 1.018 / 1.020 contoh  ← input training (Bab 3)
+data/eval/prompts_uji.jsonl              100 prompt                    ← input evaluasi (Bab 6)
+   │  analyze.py, audit.py
+   ▼
+reports/figures/*.png, reports/metrics/*.json
+```
 
-**Pelabelan tema (bahan 2.4):** kata kunci dicocokkan sebagai kata dasar + imbuhan, sehingga `rindu` cocok dengan
-"merindukanmu" tetapi `setia` tidak cocok dengan "setiap". Akurasi diukur di 50 pantun **baru** yang dilabel
-manual tanpa melihat label mesin, karena 50 pantun pertama sudah dipakai untuk menyetel kata kunci.
-Hasilnya: 50% → 66%, dan porsi `umum` 35% → 25%.
+Semua aturan dan angka (daftar kata kunci, rasio split, seed) ada di `configs/data.yaml`, bukan di kode.
+Kalau ingin mengubah perilaku pipeline, ubah file itu lalu jalankan ulang perintahnya.
 
-TODO
+### 2.1 Instalasi lingkungan lokal
+
+Yang dibutuhkan: Python 3.10 atau lebih baru, dan Git. GPU tidak diperlukan.
+
+```bash
+git clone <url-repo>
+cd pantun-generator
+python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+# macOS / Linux       : source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+python -m pytest -q
+```
+
+Output yang diharapkan di baris terakhir:
+
+```
+24 passed in 0.12s
+```
+
+`pip install -e .` memasang folder `src/pantun` sebagai paket. Dengan begitu perintah seperti
+`python -m pantun.data.clean` bisa dijalankan dari root repo. Tes (`pytest`) tidak butuh GPU maupun internet,
+jadi harus lolos di laptop mana pun.
+
+> **Error yang kami temui:** `No module named pytest` padahal sudah `pip install`. Penyebabnya, laptop punya
+> beberapa versi Python dan perintah `python` mengarah ke Python di luar venv. Solusinya, aktifkan venv dulu,
+> atau panggil langsung `.venv\Scripts\python.exe -m pytest -q`. Di PowerShell, jika `Activate.ps1` ditolak,
+> jalankan sekali `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+### 2.2 Mengunduh dataset Sampiran
+
+Kami memakai dataset **Sampiran** (Siallagan & Alfina, 2023). Isinya sekitar 7,8 ribu pantun Indonesia yang
+dikumpulkan dari berbagai sumber online, dan baris sampiran sudah dipisahkan dari baris isi. Kami memilihnya
+karena dataset ini adalah kumpulan pantun Indonesia terbuka terbesar yang lisensinya jelas. Dataset pantun Melayu
+sengaja tidak dipakai supaya kosakatanya tidak tercampur (lihat `docs/03_DECISIONS.md`).
+
+**Lisensi: AGPL-3.0.** Data turunan kami (`data/processed/`) mengikuti lisensi yang sama, dan sumbernya
+wajib disitasi (lihat Bab 9 dan `data/README.md`).
+
+```bash
+python -m pantun.data.download
+```
+
+```
+Mengunduh https://raw.githubusercontent.com/ir-nlp-csui/sampiran/main/sampiran.txt ...
+[ok] 7880 baris disimpan ke ...\data\raw\sampiran.txt (lisensi AGPL-3.0)
+```
+
+Satu baris = satu pantun. `<CLS>` memisahkan baris, dan `<CONTENT>` memisahkan sampiran dari isi:
+
+```
+<BOS> di bawah pohon yang mati <CLS>  mereka asyik membaca buku <CONTENT> akan datang waktunya nanti <CLS>  kau akan menyesal tlah pergi dariku <EOS>
+```
+
+Ciri data mentah yang perlu ditangani:
+- semua huruf kecil
+- tanpa tanda baca
+- kata ulang tanpa tanda hubung ("berakitrakit")
+- singkatan ("jgn", "yg")
+- banyak pantun duplikat
+
+File `data/raw/sampiran.txt` **tidak pernah diedit**. Semua perbaikan dilakukan oleh `clean.py`, supaya siapa pun
+yang mengunduh ulang mendapat hasil yang sama.
+
+### 2.3 Pembersihan
+
+```bash
+python -m pantun.data.clean
+```
+
+```
+[ok] 5092 dari 7880 pantun lolos -> data/interim/pantun_bersih.jsonl
+     dibuang karena duplikat_persis: 1591
+     dibuang karena suku_kata_di_luar_8_12: 626
+     dibuang karena duplikat_isi: 338
+     dibuang karena rima_tidak_abab: 232
+     dibuang karena gagal_parse: 1
+```
+
+`clean.py` menjalankan langkah-langkah berikut **berurutan** pada setiap pantun:
+
+| # | Langkah | Contoh | Alasan |
+|---|---|---|---|
+| 1 | Parsing 4 baris | `<BOS> … <EOS>` → 4 string | Baris yang formatnya rusak dibuang |
+| 2 | Kata ulang diberi tanda hubung | "berlarilari" → "berlari-lari" | Model meniru ejaan data latih |
+| 3 | Singkatan ditulis penuh | "jgn" → "jangan" | Singkatan tidak baku, dan "jgn" terhitung 0 suku kata |
+| 4 | Kata depan dipisah | "kemana" → "ke mana" | Ejaan baku |
+| 5 | Buang duplikat persis | — | Lihat penjelasan di bawah |
+| 6 | Buang duplikat isi | isi sama, sampiran beda | Isi populer dipakai ulang dengan sampiran lain |
+| 7 | Wajib rima a-b-a-b | — | Model belajar dari contoh, jadi semua contoh harus berima benar |
+| 8 | Wajib 8–12 suku kata per baris | — | Aturan pantun |
+| 9 | Tanda baca + kapital awal baris | "akan datang" → "Akan datang," | Format keluaran yang rapi |
+| 10 | Kapital nama diri | "allah" → "Allah" | Data mentah huruf kecil semua |
+
+Urutan ini penting. Ejaan diperbaiki **sebelum** cek suku kata, supaya "jgn" (0 suku kata menurut pengecek)
+dihitung sebagai "jangan" (3 suku kata). Langkah 7 dan 8 memakai `src/pantun/rules.py`, pengecek yang sama
+dengan yang dipakai saat evaluasi (Bab 6). Jadi definisi "pantun yang benar" konsisten dari data sampai penilaian.
+
+**Jumlah data di setiap tahap** (dari `reports/metrics/laporan_pembersihan.json`):
+
+| Tahap | Jumlah pantun | % dari mentah |
+|---|---|---|
+| Data mentah | 7.880 | 100% |
+| Dibuang: duplikat persis | −1.591 | 20,2% |
+| Dibuang: duplikat isi | −338 | 4,3% |
+| Dibuang: suku kata di luar 8–12 | −626 | 7,9% |
+| Dibuang: rima bukan a-b-a-b | −232 | 2,9% |
+| Dibuang: gagal parsing | −1 | 0,0% |
+| **Lolos** | **5.092** | **64,6%** |
+
+Baris yang diperbaiki ejaannya: kata ulang 1.570, kata depan 299, nama diri 434, singkatan 58.
+
+**Kenapa deduplikasi penting?** Seperlima data adalah duplikat persis, karena pantun yang sama beredar di banyak
+situs. Kalau tidak dibuang, ada dua masalah:
+1. Model akan menghafal pantun yang sering muncul.
+2. Pantun yang sama bisa masuk ke data latih sekaligus data uji, sehingga hasil evaluasi terlihat lebih bagus
+   dari kenyataan.
+
+Duplikat dibandingkan dari **hurufnya saja**, karena data mentah sering hanya beda spasi ("sibunga" dan
+"si bunga"). Tanpa aturan ini, 22 kelompok pantun identik sempat lolos ke split yang berbeda.
+
+**Contoh sebelum → sesudah** (data asli):
+
+```
+mentah : berakitrakit ke hulu / berenangrenang ke tepian / katanya mau sendiri dulu / eh besoknya malah jadian
+bersih : Berakit-rakit ke hulu, / Berenang-renang ke tepian, / Katanya mau sendiri dulu, / Eh besoknya malah jadian.
+
+mentah : … / jgn malumalu panggil sayang / kita kan udah resmi jadian
+bersih : … / Jangan malu-malu panggil sayang, / Kita kan udah resmi jadian.
+
+mentah : … / jangan tanya tahun baruan kemana / namanya jomblo ya di rumah aja
+bersih : … / Jangan tanya tahun baruan ke mana, / Namanya jomblo ya di rumah aja.
+
+mentah : … / hidup mati di tangan tuhan / kepada allah kita bermohon
+bersih : … / Hidup mati di tangan Tuhan, / Kepada Allah kita bermohon.
+```
+
+**Pelajaran: periksa hasilnya, jangan hanya hitung jumlahnya.** Perbaikan kata ulang awalnya mengubah
+"cincin" → "cin-cin" dan "pegangan" → "pegan-gan". Kesalahan ini baru ketahuan setelah kami mendaftar semua
+kata yang diubah dan membacanya satu per satu. Solusinya:
+- Kata ulang berimbuhan hanya diperbaiki jika kata dasarnya minimal 4 huruf.
+- Kata yang hanya terlihat seperti kata ulang dimasukkan ke `kata_ulang_kecuali` di `configs/data.yaml`.
+
+**Audit sesudah pembersihan.** Perintah berikut menghitung masalah ejaan yang masih tersisa, lalu menyiapkan
+lembar sampel untuk dibaca manusia:
+
+```bash
+python -m pantun.data.audit
+```
+
+Hasil audit seluruh data, sebelum dan sesudah perbaikan ejaan:
+
+| Masalah (seluruh data) | Sebelum | Sesudah |
+|---|---|---|
+| Kata ulang tanpa tanda hubung | 304 pantun | 10 |
+| Nama diri huruf kecil | 419 | 0 |
+| Kata depan tergabung ("kemana") | 134 | 0 |
+| Singkatan ("yg", "jgn") | 29 | 1 |
+| Kata gaul ("udah", "aja", "nggak") | 224 | 224 (sengaja dibiarkan) |
+
+Kata gaul **tidak** dihapus. Kata gaul adalah bagian dari gaya pantun jenaka dan modern di dataset, dan
+membuangnya berarti kehilangan sekitar 4% data. Dari 50 pantun yang dibaca, rima dan jumlah suku kata hampir
+selalu benar. Masalah terbesar yang ditemukan adalah label tema (lihat 2.4). Rincian per pantun ada di
+`reports/eval/cek_manual_data.csv`, dan ringkasannya di `reports/metrics/cek_manual_data.md`.
+
+### 2.4 Pelabelan tema
+
+Mode `tema` butuh pasangan *tema → pantun*, sedangkan dataset Sampiran tidak punya label tema. Jadi kami
+melabelinya sendiri dengan 9 tema:
+
+- cinta
+- nasihat
+- agama
+- pendidikan
+- persahabatan
+- jenaka
+- ramadan_lebaran
+- perpisahan
+- umum (jika tidak ada tema yang cocok)
+
+```bash
+python -m pantun.data.label_tema
+```
+
+```
+[ok] 5092 pantun dilabel (kata_kunci) -> data/interim/pantun_bertema.jsonl
+     umum              1284  (25.2%)
+     cinta              882  (17.3%)
+     nasihat            872  (17.1%)
+     pendidikan         851  (16.7%)
+     agama              600  (11.8%)
+     persahabatan       260  (5.1%)
+     jenaka             149  (2.9%)
+     ramadan_lebaran    102  (2.0%)
+     perpisahan          92  (1.8%)
+```
+
+**Metode: kata kunci pada baris isi.** Hanya baris 3–4 yang dicocokkan, karena sampiran biasanya hanya
+menggambarkan alam ("Burung pelatuk di atas dahan") dan tidak berhubungan dengan tema. Tema dengan kata kunci
+terbanyak yang menang. Jika skor seri, yang menang tema yang ditulis lebih dulu di config, sehingga tema
+spesifik (ramadan_lebaran, agama) didahulukan daripada tema luas (cinta, nasihat).
+
+Kata kunci dicocokkan sebagai **kata dasar + imbuhan** (daftar `imbuhan` di config), bukan awalan bebas:
+
+| Teks di baris isi | Kata kunci | Cocok? | Keterangan |
+|---|---|---|---|
+| "aku merindukanmu" | `rindu` (cinta) | ✅ | me- + rindu + -kan + -mu |
+| "sapu kamar setiap hari" | `setia` (cinta) | ❌ | "-p" bukan imbuhan. Versi lama salah melabeli 41 pantun seperti ini sebagai persahabatan |
+| "jadilah orang yang rendah hati" | `rendah hati` (nasihat) | ✅ | frasa dicocokkan utuh |
+| "terima kasih atas bantuannya" | `kasih` (cinta) | ❌ | `terima kasih` ada di `abaikan_frasa` |
+
+**Akurasi.** Label otomatis harus dicek manual. Kami memakai dua lembar berisi masing-masing 50 pantun acak:
+- `cek_manual_data.csv` (seed 42) dipakai untuk **menyetel** daftar kata kunci, jadi akurasinya pasti
+  terlalu optimistis.
+- `cek_label_tema.csv` (seed 2026) adalah **lembar uji**. Pantunnya dilabel manual **tanpa melihat label mesin**
+  (kolom label sengaja disembunyikan), dan tidak dipakai untuk menyetel.
+
+| Versi labeler | Akurasi lembar uji | Porsi `umum` |
+|---|---|---|
+| v1: awalan bebas, ±10 kata kunci per tema | 25/50 (**50%**) | 35% |
+| v2: kata dasar + imbuhan, kata kunci diperluas | 33/50 (**66%**) | 25% |
+
+Akurasi dihitung otomatis oleh `python -m pantun.data.audit` (lihat `akurasi_label` di
+`reports/metrics/audit_data.json`).
+
+Pedoman pelabelan manual yang kami pakai:
+- Tema ditentukan dari makna isi.
+- Pantun teka-teki, pembuka/penutup acara, dan ucapan terima kasih masuk `umum`.
+- Pantun yang menyebut Tuhan atau ibadah masuk `agama`, meskipun bernada nasihat.
+
+**Sisa kesalahan butuh pemahaman makna**, sesuatu yang tidak bisa dilakukan kata kunci:
+
+```
+"Aduhai manisnya kamu punya wajah, / Bolehkan abang mengenal dirimu."     mesin: umum    seharusnya: cinta
+"Kalau mencintaimu itu dosa, / Mending aku balikan ama mantan."          mesin: cinta   seharusnya: jenaka
+"Jaga pancasila sebagai pedoman, / Takkan terpisah dengan ancaman."      mesin: perpisahan (ter- + pisah)
+```
+
+Alternatifnya adalah melabeli dengan LLM: `python -m pantun.data.label_tema --metode llm`. Cara ini butuh
+Ollama dengan model `qwen2.5:7b`, dan hasilnya di-cache. Kami belum memakainya, karena melabeli 5.092 pantun di
+laptop tanpa GPU makan berjam-jam. Jika kamu punya GPU, coba jalankan lalu ukur dengan lembar uji yang sama
+(`python -m pantun.data.audit`), supaya perbandingannya adil.
+
+**Apa dampaknya ke model?** Sekitar sepertiga label tema meleset. Akibatnya, prompt "bertema X" kadang
+dipasangkan dengan pantun bertema lain, sehingga kepatuhan tema model akan terbatas. Bentuk pantunnya (4 baris,
+rima, suku kata) tidak terpengaruh, karena semua data sudah lolos filter di 2.3. Kepatuhan tema diukur di
+penilaian manual Bab 6.
+
+### 2.5 Format JSONL chat dan split train/val/test
+
+```bash
+python -m pantun.data.build_jsonl
+```
+
+```
+[ok] train:  4073 pantun ->  8146 contoh {'sampiran': 4073, 'tema': 4073}
+[ok] val  :   509 pantun ->  1018 contoh {'tema': 509, 'sampiran': 509}
+[ok] test :   510 pantun ->  1020 contoh {'tema': 510, 'sampiran': 510}
+[ok] 100 prompt uji -> data/eval/prompts_uji.jsonl
+```
+
+Langkahnya ada dua:
+1. Pantun di-split **per pantun** dengan rasio 80/10/10 dan `seed: 42`.
+2. Setiap pantun dijadikan **dua contoh**: satu untuk mode `tema`, satu untuk mode `sampiran`.
+
+**Kenapa split per pantun, bukan per contoh?** Kalau contoh diacak langsung, satu pantun bisa masuk train sebagai
+contoh mode `tema` dan masuk test sebagai contoh mode `sampiran`. Artinya model sudah pernah melihat jawaban
+soal ujiannya.
+
+Satu baris `train.jsonl` (mode tema), dirapikan supaya mudah dibaca:
+
+```json
+{
+  "messages": [
+    {"role": "system",    "content": "Kamu adalah penyair pantun Indonesia. Pantun terdiri dari 4 baris dengan rima a-b-a-b dan 8-12 suku kata per baris. Baris 1-2 adalah sampiran, baris 3-4 adalah isi. Jawab hanya dengan baris pantun, tanpa judul, nomor, atau penjelasan."},
+    {"role": "user",      "content": "Buatkan satu pantun bertema ramadan lebaran."},
+    {"role": "assistant", "content": "Di halaman ada pohon jambu,\nDi taman depan ada melati,\nSelamat lebaran buat kamu,\nOrang yang selalu di dalam hati."}
+  ],
+  "meta": {"id": "smp-06552", "tema": "ramadan_lebaran", "mode": "tema"}
+}
+```
+
+| Field | Isi | Catatan |
+|---|---|---|
+| `messages[0]` system | aturan pantun | Diambil dari `src/pantun/prompts.py`. Teks yang **sama persis** dipakai saat training, evaluasi, demo, dan di Modelfile Ollama. Kalau berbeda, kualitas model turun. |
+| `messages[1]` user | permintaan | Mode tema: "Buatkan satu pantun bertema …" (tema `umum` menjadi "Buatkan satu pantun."). Mode sampiran: instruksi + 2 baris sampiran. |
+| `messages[2]` assistant | jawaban target | Mode tema: 4 baris. Mode sampiran: 2 baris isi. Baris dipisah `\n`. |
+| `meta.id` | `smp-06552` | Nomor baris di `sampiran.txt` (mulai dari 0), untuk melacak pantun ke data mentah. |
+| `meta.tema`, `meta.mode` | label & mode | Tidak dipakai training. Gunanya untuk analisis. |
+
+Format `messages` ini adalah format chat standar yang dibaca langsung oleh TRL/Unsloth di Bab 3.
+
+**Prompt uji** (`data/eval/prompts_uji.jsonl`) berisi 100 prompt yang dipakai untuk membandingkan model sebelum
+dan sesudah fine-tuning:
+- **50 prompt tema.** Isinya 9 tema dari data ditambah 5 tema yang **tidak ada** di data (lingkungan, teknologi,
+  olahraga, kesehatan, kemerdekaan), untuk menguji apakah model bisa menggeneralisasi.
+- **50 prompt sampiran**, diambil dari split test. Isi aslinya disimpan sebagai referensi.
+
+```json
+{"id": "uji-smp-002", "mode": "sampiran", "sampiran": ["Siapa orang melukis batik,", "Kainnya bagus dari pekalongan,"], "referensi_isi": ["Siapa yang bertanam budi baik,", "Kan dikenang sepanjang zaman."], "sumber_id": "smp-05313"}
+```
+
+### 2.6 Analisis data
+
+```bash
+python -m pantun.data.analyze
+```
+
+Perintah ini menulis `reports/metrics/statistik_data.json` dan tiga grafik di `reports/figures/`.
+
+| Statistik | Nilai |
+|---|---|
+| Jumlah pantun | 5.092 |
+| Contoh train / val / test | 8.146 / 1.018 / 1.020 |
+| Rata-rata suku kata per baris | 9,7 |
+| Kosakata unik | 9.956 kata |
+
+![Distribusi tema](../reports/figures/distribusi_tema.png)
+
+**Distribusi tema.**
+- Tiga tema besar (cinta, nasihat, pendidikan) masing-masing sekitar 17%, dan `umum` 25%.
+- Tema kecil seperti perpisahan dan ramadan_lebaran hanya sekitar 2% (90–100 pantun). Model kemungkinan lebih
+  lemah di tema-tema ini.
+- Data tidak kami seimbangkan. Memotong tema besar sampai setara tema terkecil berarti membuang lebih dari 80%
+  data, padahal bentuk pantun dari semua tema tetap berguna untuk dipelajari model.
+
+![Sebaran suku kata](../reports/figures/sebaran_suku_kata.png)
+
+**Sebaran suku kata.** Semua baris berada di 8–12 suku kata karena difilter di 2.3. Sebanyak 68% baris punya
+9–10 suku kata, sesuai dengan pantun pada umumnya.
+
+![Rima terbanyak](../reports/figures/rima_terbanyak.png)
+
+**Pola rima.**
+- Pasangan rima yang paling sering adalah `a/a`: baris 1 & 3 berakhiran "a", dan baris 2 & 4 juga "a".
+- 28% pantun berpola a-a-a-a (rima a sama dengan rima b). Pola ini tetap lolos aturan a-b-a-b.
+- Hampir separuh (47%) pantun punya baris 1 yang berakhir dengan vokal, sehingga rimanya hanya dibandingkan dari
+  satu huruf ("pancaroba/binasa" dianggap berima). Ini konsekuensi pengecek berbasis ejaan, dibahas di 2.7.
+
+### 2.7 Keterbatasan data
+
+- **Rima dihitung dari ejaan, bukan bunyi.** `rules.py` mengambil vokal terakhir beserta konsonan sesudahnya.
+  Untuk kata berakhiran vokal, yang dibandingkan hanya satu huruf. Jumlah suku kata juga perkiraan: "main"
+  dihitung 1 suku kata karena "ai" dianggap diftong, padahal ma-in = 2.
+- **Label tema benar 66%** (lihat 2.4).
+- **Sampiran yang sama dengan isi berbeda** masih tersebar di split yang berbeda (59 kelompok). Isinya berbeda,
+  jadi ini bukan duplikat. Namun model mungkin sudah pernah melihat sampiran dari prompt uji mode sampiran.
+- **Nama diri hanya dikapitalkan dari daftar** (Allah, Tuhan, nama hari, beberapa nama tempat). Nama lain seperti
+  "surabaya" tetap huruf kecil.
+- **Typo dari sumber tidak diperbaiki** ("Jiga" untuk "Jika", "berapirapi" untuk "berapi-api"), karena butuh
+  kamus dan jumlahnya kecil.
+
+### Ringkasan perintah
+
+| Perintah | Output | Waktu* |
+|---|---|---|
+| `python -m pantun.data.download` | `data/raw/sampiran.txt` | ±2 detik |
+| `python -m pantun.data.clean` | `data/interim/pantun_bersih.jsonl`, `laporan_pembersihan.json` | ±6 detik |
+| `python -m pantun.data.label_tema` | `data/interim/pantun_bertema.jsonl` | ±8 detik |
+| `python -m pantun.data.build_jsonl` | `data/processed/*.jsonl`, `data/eval/prompts_uji.jsonl` | ±1 detik |
+| `python -m pantun.data.analyze` | `reports/figures/*.png`, `statistik_data.json` | ±2 detik |
+| `python -m pantun.data.audit` (opsional) | `audit_data.json`, lembar cek manual | ±1 detik |
+
+\*Diukur di laptop Windows tanpa GPU. Pengguna macOS/Linux bisa menjalankan lima perintah pertama sekaligus
+dengan `make data`.
+
+`data/processed/` dan `data/eval/` sudah di-commit ke repo. Jadi kalau kamu hanya ingin melanjutkan ke
+training (Bab 3), langkah-langkah di bab ini tidak wajib dijalankan ulang.
 
 ## 3. Fine-Tuning dengan QLoRA
 *Pemilik: Anggota 2*
@@ -119,19 +487,22 @@ TODO
 | # | Tahap | Gejala / pesan error | Penyebab | Solusi |
 |---|---|---|---|---|
 | 1 | Data | Pantun yang sama muncul di data latih dan data validasi | Pembanding duplikat masih membedakan spasi ("sibunga" / "si bunga") | Bandingkan hurufnya saja (fungsi `kunci` di `clean.py`), lalu jalankan ulang pipeline mulai dari `clean` |
-| 2 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
-| 3 | Training | TODO | | |
-| 4 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |
-| 5 | Deploy | TODO | | |
-| 6 | Evaluasi | TODO | | |
-| 7 | | | | |
-| 8 | | | | |
+| 2 | Data | `No module named pytest` padahal sudah `pip install -r requirements.txt` | Perintah `python` mengarah ke Python di luar venv (laptop punya beberapa versi Python) | Aktifkan venv, atau panggil `.venv\Scripts\python.exe -m ...` langsung. Jangan lupa `pip install -e .` |
+| 3 | Data | Kata rusak setelah pembersihan: "cincin" → "cin-cin", "pegangan" → "pegan-gan" | Perbaikan kata ulang menganggap pengulangan huruf sebagai kata ulang | Kata ulang berimbuhan hanya diperbaiki jika kata dasarnya ≥ 4 huruf. Kata ulang palsu dimasukkan ke `kata_ulang_kecuali` di `configs/data.yaml` |
+| 4 | Data | Banyak pantun berisi "setiap" berlabel persahabatan | Kata kunci dicocokkan sebagai awalan bebas (`setia` cocok "setiap") | Cocokkan kata dasar + imbuhan (`label_tema.py`), lalu jalankan ulang mulai dari `label_tema` |
+| 5 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
+| 6 | Training | TODO | | |
+| 7 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |
+| 8 | Deploy | TODO | | |
+| 9 | Evaluasi | TODO | | |
+| 10 | | | | |
+| 11 | | | | |
 
 ## 8. Pembagian Peran
 
 | Anggota | Peran | Kontribusi utama | Bab yang ditulis |
 |---|---|---|---|
-| Taura Muhammad Sanubari (103012330280) | Data Engineer | TODO | 2 |
+| Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
 | Muhammad Fajri (103012300062) | Fine-Tuning Engineer | TODO | 3 |
 | Muhammad Alif Italiano Syaiza (103012400321) | Deployment Specialist | TODO | 4, 5 |
 | Muchammad Izza Haikal Rochman (103012300092) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
