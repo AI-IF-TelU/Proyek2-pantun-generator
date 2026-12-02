@@ -48,6 +48,21 @@ maupun baris isi. Sampiran yang sama dengan isi berbeda **masih dipertahankan**,
 ```
 50 prompt tema (termasuk tema di luar data untuk uji generalisasi) + 50 prompt sampiran dari test set.
 
+## reports/eval/cek_manual_data.csv (output audit.py, diisi manusia)
+
+Kolom: `no, id, tema_label, baris_1..baris_4, rima, suku_kata, temuan_otomatis, masalah_manual, tema_seharusnya`.
+Dua kolom terakhir diisi tangan. Encoding UTF-8 dengan BOM supaya terbaca benar di Excel. `audit.py` tidak
+menimpa file ini jika sudah ada (pakai `--timpa`). Ringkasan temuan: `reports/metrics/cek_manual_data.md`.
+
+## reports/metrics/audit_data.json (output audit.py)
+
+```json
+{"jumlah_pantun": 5089,
+ "masalah": {"kata_gaul": {"pantun": 224, "persen": 4.4, "contoh_terbanyak": {"udah": 52}}}}
+```
+Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, `kata_depan_digabung`, `singkatan`
+(daftar kata ada di `configs/data.yaml` → `audit`).
+
 ## reports/eval/output_{base,ft}.jsonl (output generate.py)
 
 Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.

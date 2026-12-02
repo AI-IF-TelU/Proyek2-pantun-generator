@@ -12,6 +12,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Semua anggota clone repo, `pytest` lolos di laptop masing-masing — semua
 - [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
 - [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
+- [x] Cek manual 50 pantun acak + audit otomatis seluruh data — Anggota 1 — 2026-12-02 — `reports/metrics/cek_manual_data.md`; label tema benar 28/50 (56%)
 - [ ] Notebook Colab jalan sampai uji coba 30 langkah — Anggota 2
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
@@ -36,6 +37,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Pengumpulan — Anggota 4
 
 ## Masalah terbuka
-- Kata ulang berimbuhan belum diberi tanda hubung ("berlarilari", "rajinrajinlah") — Anggota 1
+- Kata ulang berimbuhan belum diberi tanda hubung ("berlarilari", "rajinrajinlah"), 304 pantun (6,0%) — Anggota 1
+- Ejaan lain hasil audit: nama diri huruf kecil (8,2%), kata depan tergabung "kemana/disini" (2,6%), singkatan "yg/jgn" (0,6%) — Anggota 1
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
-- Label tema kata kunci masih keliru pada sebagian pantun (mis. "Hati-hati" terbaca cinta) — Anggota 1
+- Label tema kata kunci baru benar 56% (cek manual 50 sampel): `hati` memicu cinta, `setia` cocok dengan "setiap", 12/19 label `umum` sebenarnya bertema — Anggota 1
