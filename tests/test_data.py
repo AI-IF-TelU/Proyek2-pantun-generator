@@ -151,3 +151,27 @@ def test_akurasi_label():
     hasil = akurasi_label(lembar, data)
     assert (hasil["dinilai"], hasil["benar"], hasil["persen"]) == (2, 1, 50.0)
     assert hasil["salah_label_mesin_ke_manual"] == {"umum -> nasihat": 1}
+
+
+def test_seimbangkan_tema():
+    from collections import Counter
+
+    from pantun.data.build_jsonl import seimbangkan_tema
+
+    def c(i, tema, mode="tema"):
+        return {"messages": [], "meta": {"id": f"{tema}{i}", "tema": tema, "mode": mode}}
+
+    contoh = ([c(i, "besar") for i in range(10)] + [c(i, "sedang") for i in range(5)]
+              + [c(i, "kecil") for i in range(2)] + [c(i, "besar", "sampiran") for i in range(10)])
+    hasil, lap = seimbangkan_tema(contoh, maks=6, minimum=5, maks_ulang=2, seed=42)
+
+    tema = Counter(x["meta"]["tema"] for x in hasil if x["meta"]["mode"] == "tema")
+    assert tema == {"besar": 6, "sedang": 5, "kecil": 4}          # kecil: min(5, 2*2) = 4
+    assert lap["besar"] == {"sebelum": 10, "sesudah": 6}
+    # tema besar diambil tanpa pengulangan; tema kecil diulang merata (tiap pantun 2x)
+    assert len({x["meta"]["id"] for x in hasil if x["meta"]["tema"] == "besar" and x["meta"]["mode"] == "tema"}) == 6
+    assert Counter(x["meta"]["id"] for x in hasil if x["meta"]["tema"] == "kecil") == {"kecil0": 2, "kecil1": 2}
+    # mode sampiran tidak disentuh
+    assert sum(x["meta"]["mode"] == "sampiran" for x in hasil) == 10
+    # deterministik
+    assert seimbangkan_tema(contoh, 6, 5, 2, 42)[0] == hasil

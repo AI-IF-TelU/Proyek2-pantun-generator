@@ -1,0 +1,51 @@
+{
+  "pengaturan": {
+    "aktif": true,
+    "split": [
+      "train"
+    ],
+    "maks_per_tema": 500,
+    "min_per_tema": 150,
+    "maks_pengulangan": 3
+  },
+  "per_split": {
+    "train": {
+      "agama": {
+        "sebelum": 486,
+        "sesudah": 486
+      },
+      "cinta": {
+        "sebelum": 725,
+        "sesudah": 500
+      },
+      "jenaka": {
+        "sebelum": 119,
+        "sesudah": 150
+      },
+      "nasihat": {
+        "sebelum": 711,
+        "sesudah": 500
+      },
+      "pendidikan": {
+        "sebelum": 686,
+        "sesudah": 500
+      },
+      "perpisahan": {
+        "sebelum": 26,
+        "sesudah": 78
+      },
+      "persahabatan": {
+        "sebelum": 213,
+        "sesudah": 213
+      },
+      "ramadan_lebaran": {
+        "sebelum": 81,
+        "sesudah": 150
+      },
+      "umum": {
+        "sebelum": 1026,
+        "sesudah": 500
+      }
+    }
+  }
+}

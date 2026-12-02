@@ -38,7 +38,7 @@ Akurasi terhadap kedua lembar ditulis `audit.py` ke `audit_data.json` → `akura
  "meta": {"id": "smp-00012", "tema": "cinta", "mode": "tema"}}
 ```
 Mode `sampiran`: user = instruksi + 2 baris sampiran, assistant = 2 baris isi.
-Setiap pantun menghasilkan 1 contoh per mode. Split dilakukan per `id`, jadi satu pantun tidak muncul di dua split.
+Setiap pantun menghasilkan 1 contoh per mode. Khusus **train**, contoh mode tema diseimbangkan (`dataset.seimbang_tema`). Tema besar dibatasi dan tema kecil diulang, jadi satu `meta.id` bisa muncul hingga 3 kali di mode tema. Ini disengaja. Split dilakukan per `id`, jadi satu pantun tidak muncul di dua split.
 Duplikat dibandingkan dari hurufnya saja (spasi, tanda hubung, dan tanda baca diabaikan), baik untuk pantun utuh
 maupun baris isi. Sampiran yang sama dengan isi berbeda **masih dipertahankan**, jadi bisa muncul di lebih dari satu split.
 
@@ -68,6 +68,19 @@ Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, 
 ## reports/eval/output_{base,ft}.jsonl (output generate.py)
 
 Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
+
+## Angka data v3 (2026-12-02, penyeimbangan tema)
+
+Sama dengan v2 di bawah, kecuali hal-hal berikut:
+- Contoh train menjadi 7.150 (mode tema 3.077 + mode sampiran 4.073).
+- Perpisahan tinggal 32 pantun (0,6%) karena kata kuncinya dipersempit, dan `umum` menjadi 26%.
+- Akurasi label pada lembar uji buta naik menjadi 68%.
+
+Rincian per tema ada di `reports/metrics/seimbang_tema.json`:
+```json
+{"pengaturan": {"aktif": true, "split": ["train"], "maks_per_tema": 500, "min_per_tema": 150, "maks_pengulangan": 3},
+ "per_split": {"train": {"umum": {"sebelum": 1026, "sesudah": 500}, "perpisahan": {"sebelum": 26, "sesudah": 78}}}}
+```
 
 ## Angka data v2 (2026-12-02, perbaikan ejaan + label kata kunci v2)
 

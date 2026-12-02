@@ -20,6 +20,33 @@ Untuk eksperimen training, tambahkan tabel:
 
 ---
 
+### [2026-12-02] Penyeimbangan tema di train + kata kunci perpisahan dipersempit — oleh Anggota 1
+Konteks: contoh mode tema di train sangat timpang. `umum` 1.026 contoh, sedangkan `perpisahan` 26, atau 39 kali
+lipat. Sebelum menggandakan tema kecil, 20 sampel per tema kecil dibaca manual. Label ramadan_lebaran benar
+±20/20, jenaka ±17/20, tetapi perpisahan hanya ±8/20 ("terpisah jarak", "dikenang", "anak rantau").
+Keputusan:
+- Kata kunci perpisahan dipersempit (`berpisah`, `perpisahan`, `selamat jalan`, `selamat tinggal`, …).
+  Hasilnya, label perpisahan benar ±17/20, jumlahnya 92 → 32 pantun, dan akurasi lembar uji buta 66% → 68%.
+- `build_jsonl.py` menyeimbangkan **contoh mode tema di train saja**: maksimal 500 contoh per tema (diambil acak),
+  minimal 150 contoh (diulang), dan satu pantun paling banyak diulang 3 kali. Mode sampiran, val, test, dan
+  prompt uji tidak diubah.
+
+| Tema (contoh mode tema di train) | Sebelum | Sesudah |
+|---|---|---|
+| umum / cinta / nasihat / pendidikan | 1.026 / 725 / 711 / 686 | 500 / 500 / 500 / 500 |
+| agama / persahabatan | 486 / 213 | tetap |
+| jenaka / ramadan_lebaran / perpisahan | 119 / 81 / 26 | 150 / 150 / 78 |
+| **Total contoh train** | 8.146 | **7.150** (tema 3.077 + sampiran 4.073) |
+
+Alternatif yang ditolak:
+- Hanya menggandakan tema kecil (umum tetap 1.026, dan pengulangan 6× berisiko dihafal model).
+- Hanya memotong tema besar (contoh tema kecil tetap sedikit).
+- Menambah data dari sumber lain (lisensi harus dicek dulu, tidak cukup waktu).
+
+Dampak: `data/processed/train.jsonl` berubah. Val/test hanya berubah pada label pantun perpisahan. Prompt uji
+tidak berubah. Belum ada model yang dilatih, jadi tidak perlu training ulang. Laporan:
+`reports/metrics/seimbang_tema.json` dan grafik `reports/figures/seimbang_tema.png`.
+
 ### [2026-12-02] Label tema kata kunci v2 (kata dasar + imbuhan) — oleh Anggota 1
 Konteks: cek manual 50 pantun menunjukkan label kata kunci baru benar 56%, dan 35% data jatuh ke `umum`.
 Penyebabnya: pencocokan awalan bebas (`setia` cocok "setiap", 41 pantun), `hati` memicu cinta ("rendah hati"),

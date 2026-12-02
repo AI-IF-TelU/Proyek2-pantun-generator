@@ -67,8 +67,10 @@ label_tema:
     pendidikan: [belajar, sekolah, guru, ilmu, buku, pintar, kuliah, ujian, baca, pelajaran, pelajar,
                  ajar, murid, siswa, mahasiswa, kampus, dosen, skripsi, rapor, sarjana, wisuda, pendidikan, didik,
                  kelas, pramuka, tekun, pengetahuan, tulis, bodoh, cita-cita, citacita, prestasi]
-    perpisahan: [pisah, perpisahan, selamat tinggal, selamat jalan, sampai jumpa, jumpa lagi, kenangan, kenang,
-                 mengenang, merantau, rantau, melepas]
+    # Sengaja sempit: "pisah" (cocok "terpisah jarak"), "kenang", dan "rantau" terlalu sering muncul di
+    # pantun cinta/nasihat. Cek 20 sampel: label benar ±8/20 sebelum diperbaiki.
+    perpisahan: [berpisah, perpisahan, selamat tinggal, selamat jalan, sampai jumpa, sampai bertemu lagi,
+                 kepergian, melepas kepergian]
     persahabatan: [teman, sahabat, kawan, persahabatan, saudara, karib, sohib, sobat, rekan]
     jenaka: [ketawa, tertawa, tawa, lucu, kocak, ngakak, kentut, jomblo, ompong, botak, jelek, gendut, panu,
              kudis, ketek, ngorok, dengkur, bolong, kebelet, ngiler, ketombe, upil, bego, konyol, badut]
@@ -86,6 +88,17 @@ dataset:
   rasio_split: {train: 0.8, val: 0.1, test: 0.1}
   mode: [tema, sampiran]          # tiap pantun jadi 1 contoh per mode
   folder_output: data/processed
+  # Penyeimbangan tema: HANYA contoh mode `tema` di split yang disebut. Mode sampiran tetap memakai
+  # semua pantun (bentuk pantun tidak hilang), val/test & prompt uji tidak berubah.
+  # Tema besar diambil acak maksimal `maks_per_tema`; tema kecil diulang sampai `min_per_tema`,
+  # tetapi tiap pantun paling banyak `maks_pengulangan` kali supaya tidak dihafal model.
+  seimbang_tema:
+    aktif: true
+    split: [train]
+    maks_per_tema: 500
+    min_per_tema: 150
+    maks_pengulangan: 3
+    laporan: reports/metrics/seimbang_tema.json
   prompt_uji:
     file_output: data/eval/prompts_uji.jsonl
     n_tema: 50

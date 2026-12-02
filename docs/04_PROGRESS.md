@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status sekarang:** Minggu 2, data v2 (ejaan diperbaiki, label tema v2) siap untuk training.
+**Status sekarang:** Minggu 2, data v3 (ejaan diperbaiki, label tema v2, tema diseimbangkan) siap untuk training.
 **Tenggat:** `[isi tanggal pengumpulan]` · **Presentasi:** `[isi tanggal]`
 
 ## Minggu 1 — Fondasi
@@ -20,6 +20,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## Minggu 2 — Data final & training pertama
 - [x] Perbaikan label tema (LLM atau kata kunci diperluas) + cek manual 50 sampel — Anggota 1 — 2026-12-02 — kata kunci v2, akurasi uji buta 50% → 66%
 - [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
+- [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
 - [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
@@ -39,4 +40,4 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
 ## Masalah terbuka
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
-- Label tema kata kunci v2 benar 66% di lembar uji buta; `umum` masih 25%. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
+- Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1

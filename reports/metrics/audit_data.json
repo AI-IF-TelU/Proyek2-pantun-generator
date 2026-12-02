@@ -56,8 +56,8 @@
     },
     "cek_label_tema.csv": {
       "dinilai": 50,
-      "benar": 33,
-      "persen": 66.0,
+      "benar": 34,
+      "persen": 68.0,
       "salah_label_mesin_ke_manual": {
         "umum -> cinta": 4,
         "cinta -> nasihat": 2,
@@ -68,8 +68,7 @@
         "pendidikan -> perpisahan": 1,
         "persahabatan -> cinta": 1,
         "persahabatan -> umum": 1,
-        "umum -> agama": 1,
-        "perpisahan -> umum": 1
+        "umum -> agama": 1
       }
     }
   }
