@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status sekarang:** Data v3 siap. Notebook Colab dan Bab 3 sudah disiapkan, tetapi eksperimen training, kurva loss, dan GGUF masih menunggu eksekusi di Colab T4.
+**Status sekarang:** Bab 3 awal dan runner sudah disiapkan; hardening runner/tests ada di PR #56. Smoke test, training, kurva aktual, eksperimen #2, dan GGUF belum dihasilkan. Laptop memiliki RTX 4050 6 GB tetapi instalasi Unsloth belum berhasil; eksekusi Colab T4 tetap diperlukan.
 **Tenggat:** `[isi tanggal pengumpulan]` · **Presentasi:** `[isi tanggal]`
 
 ## Minggu 1 — Fondasi
@@ -13,7 +13,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
 - [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
 - [x] Cek manual 50 pantun acak + audit otomatis seluruh data — Anggota 1 — 2026-12-02 — `reports/metrics/cek_manual_data.md`; label tema benar 28/50 (56%)
-- [ ] Notebook Colab jalan sampai uji coba 30 langkah — Anggota 2 (notebook diperbaiki; menunggu eksekusi Colab)
+- [ ] Notebook Colab jalan sampai uji coba 30 langkah — Anggota 2 (notebook/runner siap; menunggu runtime Colab T4)
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 
@@ -21,8 +21,8 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Perbaikan label tema (LLM atau kata kunci diperluas) + cek manual 50 sampel — Anggota 1 — 2026-12-02 — kata kunci v2, akurasi uji buta 50% → 66%
 - [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
-- [x] Audit label final v3 ? Anggota 1 ? 2026-12-02 ? akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
-- [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2 (menunggu Colab T4)
+- [x] Audit label final v3 — Anggota 1 — 2026-12-02 — akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
+- [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2 (menunggu smoke test/runtime Colab T4)
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
 
@@ -42,4 +42,4 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## Masalah terbuka
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
 - Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
-- Training QLoRA, evaluasi loss, dan ekspor GGUF belum bisa dilakukan dari laptop; perlu sesi Colab T4. Anggota 3 dapat memulai deploy setelah GGUF tersedia.
+- Training QLoRA, evaluasi loss, dan ekspor GGUF belum berjalan. Percobaan setup native Windows tersendat pada unduhan bitsandbytes; WSL memilih wheel Torch/CUDA yang sangat besar. Anggota 3 dapat memulai deploy setelah GGUF tersedia.
