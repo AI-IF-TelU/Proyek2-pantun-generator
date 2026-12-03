@@ -477,16 +477,66 @@ dengan `make data`.
 training (Bab 3), langkah-langkah di bab ini tidak wajib dijalankan ulang.
 
 ## 3. Fine-Tuning dengan QLoRA
-*Pemilik: Anggota 2*
-- 3.1 Menyiapkan Google Colab (GPU T4) → screenshot
-- 3.2 Menjalankan notebook langkah demi langkah
-- 3.3 Penjelasan hyperparameter (`configs/train.yaml`)
-- 3.4 Kurva loss dan cara membacanya → `reports/figures/kurva_loss.png`
-- 3.5 Eksperimen dan perbandingan → tabel dari `docs/03_DECISIONS.md`
-- 3.6 Mencoba model di Colab
-- 3.7 Ekspor ke GGUF (ukuran file sebelum vs sesudah kuantisasi)
+*Pemilik: Anggota 2 (Muhammad Fajri, 103012300062)*
 
-TODO
+> Prosedur di bawah sudah disiapkan, tetapi per 3 Desember 2026 training belum dijalankan: notebook Colab belum memiliki output dan `reports/training_logs/` belum berisi log. Karena itu angka loss, kurva, durasi, ukuran GGUF, dan kualitas generasi belum tersedia.
+
+### 3.1 Mengapa QLoRA dan Llama 3.2 3B
+
+Model dasar adalah `unsloth/Llama-3.2-3B-Instruct`, dengan template chat keluarga Llama (`llama-3.1`). QLoRA memuat bobot dasar dalam 4-bit, lalu melatih adapter LoRA yang lebih kecil. Ini mengurangi kebutuhan VRAM dibanding fine-tuning seluruh bobot dan sesuai untuk Colab T4 16 GB. Adapter disimpan terpisah; untuk Ollama, adapter diekspor dan dikuantisasi sebagai GGUF.
+
+`r` mengatur kapasitas adapter LoRA, sedangkan `alpha` mengatur skala kontribusinya. Titik awal keduanya 16 untuk tugas format dan gaya yang sempit.
+
+### 3.2 Jalankan notebook di Colab
+
+Buka `notebooks/finetune_colab.ipynb` di Google Colab. Pilih **Runtime → Change runtime type → T4 GPU**, lalu jalankan sel berurutan. Notebook meng-clone repo, memasang `requirements-train.txt`, memeriksa `train.jsonl` dan `val.jsonl`, lalu menjalankan uji coba 30 langkah sebelum training penuh.
+
+```bash
+python -m pantun.train.train_unsloth --maks-langkah 30
+python -m pantun.train.train_unsloth
+python -m pantun.train.plot_loss
+python -m pantun.train.coba_lora --tema persahabatan --n 3
+python -m pantun.train.coba_lora --sampiran "Pergi ke pasar membeli tomat," "Jangan lupa membeli kain," --n 3
+python -m pantun.train.export_gguf
+```
+
+Training menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `reports/training_logs/log_history.json`. Grafik disimpan sebagai `reports/figures/kurva_loss.png`. Ekspor membuat GGUF `q4_k_m` di `models/gguf/llama32-3b-r16-v1/`. Simpan folder model, log, dan grafik ke Drive sebelum sesi Colab berakhir. Catat versi paket dengan `pip show unsloth trl transformers`.
+
+![Kurva loss training](../reports/figures/kurva_loss.png)
+
+**Hasil eksperimen:** belum tersedia. Setelah notebook dijalankan, isi tabel dari `log_history.json` dan output ekspor; jangan memperkirakan nilainya.
+
+| Eksperimen | Model | r/alpha | LR | Epoch | Train loss akhir | Val loss terbaik | Durasi | Ukuran GGUF |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `llama32-3b-r16-v1` | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | Belum dijalankan | Belum dijalankan | Belum dijalankan | Belum diekspor |
+
+`train_on_responses_only` menghitung loss pada jawaban assistant saja, sehingga model belajar menghasilkan pantun tanpa mengoptimalkan pengulangan instruksi. Pantau train dan validation loss bersama-sama: train loss yang terus turun ketika validation loss naik mengindikasikan overfitting. Belum ada kurva untuk menilai eksperimen ini.
+
+### 3.3 Parameter eksperimen pertama
+
+Semua nilai ada di `configs/train.yaml`.
+
+| Parameter | Nilai | Fungsi |
+|---|---:|---|
+| Kuantisasi saat training | 4-bit | Mengurangi VRAM untuk QLoRA |
+| LoRA `r` / `alpha` | 16 / 16 | Kapasitas dan skala adapter |
+| Target modules | q/k/v/o dan gate/up/down projection | Titik sisip adapter pada blok transformer |
+| Learning rate | 2e-4 | Laju pembaruan adapter |
+| Epoch | 2 | Putaran atas dataset train |
+| Batch / akumulasi | 8 / 2 | Batch efektif 16 pada satu GPU |
+| Max sequence length | 256 token | Batas panjang prompt dan jawaban |
+| Optimizer | AdamW 8-bit | Mengurangi memori optimizer |
+| Seed | 3407 | Membantu replikasi eksperimen |
+
+### 3.4 Uji model dan serah terima
+
+Setelah training, `coba_lora` menghasilkan sampel mode tema dan sampiran. Catat semua output dan validitas strukturnya; jangan hanya memilih contoh yang berhasil. Untuk eksperimen kedua, ubah satu variabel saja, misalnya `r=32` atau `epochs=3`, lalu bandingkan validation loss dan proporsi pantun valid.
+
+Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llama32-3b-r16-v1` dan keluarga template `llama3` (Unsloth memakai template `llama-3.1`). Jangan commit adapter, checkpoint, atau `.gguf` ke Git.
+
+### 3.5 Kendala yang perlu ditangani
+
+Training dan ekspor membutuhkan GPU NVIDIA yang tidak tersedia di laptop lokal proyek; jalankan di Colab T4. Mount Drive dan simpan artefak sebelum runtime berhenti. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*
