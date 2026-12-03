@@ -3,6 +3,20 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+## Persiapan eksperimen QLoRA pertama (2026-12-03, Anggota 2)
+
+Konteks: data v3 siap, tetapi training belum pernah dijalankan dan notebook Colab masih memakai URL contoh yang tidak menunjuk ke repo ini.
+
+Keputusan: pertahankan konfigurasi awal Llama 3.2 3B Instruct, QLoRA 4-bit, LoRA r=16/alpha=16, learning rate 2e-4, dan 2 epoch. Notebook diperbaiki agar meng-clone repo resmi, memeriksa data train/val, dan mencatat versi paket. Training tetap harus dijalankan di Colab T4 karena laptop tidak memiliki PyTorch/CUDA.
+
+Alternatif yang ditolak: mengisi loss/kurva/ukuran model tanpa menjalankan eksperimen karena tidak memberi bukti yang dapat direplikasi.
+
+Dampak: notebook dan Bab 3 tutorial diperbarui. Belum ada hasil training atau GGUF; eksperimen belum selesai dan menunggu eksekusi Colab.
+
+| nama_eksperimen | model | r/alpha | lr | epoch | train loss akhir | val loss terbaik | durasi | catatan |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | belum dijalankan | belum dijalankan | belum dijalankan | menunggu Colab T4 |
+
 ## Format
 
 ```
