@@ -16,12 +16,29 @@ import matplotlib.pyplot as plt  # noqa: E402
 from pantun.paths import FIGURES, load_config, resolve  # noqa: E402
 
 
+def _ambil_titik(hist: list[dict], kunci: str) -> list[tuple[int, float]]:
+    """Ambil pasangan step/nilai numerik dari log Trainer."""
+    titik = []
+    for entri in hist:
+        nilai = entri.get(kunci)
+        if isinstance(nilai, (int, float)):
+            titik.append((int(entri.get("step", len(titik))), float(nilai)))
+    return titik
+
+
 def main() -> None:
     cfg = load_config("train")
-    log = json.loads(resolve(cfg["output"]["log_history"]).read_text(encoding="utf-8"))
+    jalur_log = resolve(cfg["output"]["log_history"])
+    if not jalur_log.is_file():
+        raise FileNotFoundError(
+            f"Log training belum ditemukan: {jalur_log}. Jalankan `python -m pantun.train.train_unsloth` dahulu."
+        )
+    log = json.loads(jalur_log.read_text(encoding="utf-8"))
     hist = log["log_history"]
-    train = [(h["step"], h["loss"]) for h in hist if "loss" in h]
-    val = [(h["step"], h["eval_loss"]) for h in hist if "eval_loss" in h]
+    train = _ambil_titik(hist, "loss")
+    val = _ambil_titik(hist, "eval_loss")
+    if not train and not val:
+        raise ValueError(f"Log {jalur_log} belum berisi titik loss yang dapat digambar.")
 
     fig, ax = plt.subplots(figsize=(7, 4))
     if train:
@@ -31,7 +48,8 @@ def main() -> None:
     ax.set_xlabel("Langkah (step)")
     ax.set_ylabel("Loss")
     ax.set_title(f"Kurva loss: {log['nama_eksperimen']}")
-    ax.legend()
+    if train or val:
+        ax.legend()
     ax.grid(alpha=0.3)
     FIGURES.mkdir(parents=True, exist_ok=True)
     path = FIGURES / "kurva_loss.png"
