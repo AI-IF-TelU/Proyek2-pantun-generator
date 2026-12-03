@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status sekarang:** Bab 3 awal dan runner sudah disiapkan; hardening runner/tests ada di PR #56. GPU RTX 4050 6 GB terdeteksi di host dan Docker CUDA via WSL, tetapi toolchain Unsloth belum terpasang dan akses Colab/Google Drive tidak tersedia pada sesi ini. Uji 30 langkah, training penuh, kurva aktual, eksperimen #2, dan GGUF belum dihasilkan. Audit lokal menemukan 21 sampiran train-val dan 31 train-test beririsan; issue data #25 perlu ditangani pemiliknya sebelum skor validasi/test dianggap final.
+**Status sekarang:** Bab 3 awal dan runner sudah disiapkan; hardening runner/tests ada di PR #56. GPU RTX 4050 6 GB terdeteksi di host dan Docker CUDA via WSL. Model Llama dapat diakses, tetapi runtime Unsloth belum terpasang; pull image resmi Unsloth tidak menunjukkan kemajuan lebih dari 10 menit dan dihentikan. Akses Colab/Google Drive tidak tersedia pada sesi ini. Uji 30 langkah, training penuh, kurva aktual, eksperimen #2, dan GGUF belum dihasilkan. Audit lokal menemukan 21 sampiran train-val dan 31 train-test beririsan; issue data #25 perlu ditangani pemiliknya sebelum skor validasi/test dianggap final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
 ## Minggu 1 — Fondasi
@@ -42,4 +42,4 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## Masalah terbuka
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
 - Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
-- Training QLoRA, evaluasi loss, dan ekspor GGUF belum berjalan. Container CUDA via WSL berhasil mendeteksi RTX 4050 6 GB; instalasi Unsloth di Windows tersendat pada wheel bitsandbytes 39 MB, sedangkan WSL memilih wheel Torch/CUDA yang besar. Sampiran serupa tersebar lintas split (21 train-val, 31 train-test); masalah ini tercatat terbuka dan perlu penanganan pemilik data sebelum metrik final. Anggota 3 dapat memulai deploy setelah GGUF tersedia.
+- Training QLoRA, evaluasi loss, dan ekspor GGUF belum berjalan. Container CUDA via WSL berhasil mendeteksi RTX 4050 6 GB; instalasi Unsloth di Windows tersendat pada wheel bitsandbytes 39 MB, WSL memilih wheel Torch/CUDA yang besar, dan pull image Docker resmi Unsloth tak menunjukkan kemajuan lebih dari 10 menit. Model Llama dapat diakses tanpa autentikasi. Sampiran serupa tersebar lintas split (21 train-val, 31 train-test); masalah ini tercatat terbuka dan perlu penanganan pemilik data sebelum metrik final. Anggota 3 dapat memulai deploy setelah GGUF tersedia.
