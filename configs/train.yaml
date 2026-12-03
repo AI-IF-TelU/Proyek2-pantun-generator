@@ -21,8 +21,8 @@ training:
   val_file: data/processed/val.jsonl
   epochs: 2
   learning_rate: 2.0e-4
-  per_device_batch_size: 8
-  gradient_accumulation_steps: 2
+  per_device_batch_size: 1              # kompatibel dengan VRAM 6 GB; untuk T4 16 GB bisa dinaikkan
+  gradient_accumulation_steps: 16      # batch efektif 16 agar tetap sebanding dengan setelan awal 8 x 2
   warmup_ratio: 0.05
   weight_decay: 0.01
   lr_scheduler: linear

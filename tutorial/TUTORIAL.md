@@ -504,7 +504,7 @@ Training menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `repor
 
 ![Kurva loss training](../reports/figures/kurva_loss.png)
 
-**Hasil eksperimen:** runner dan notebook telah diperiksa di laptop, tetapi training aktual belum berjalan. Lingkungan punya RTX 4050 Laptop dengan VRAM 6 GB; instalasi native Windows tersendat saat mengambil wheel `bitsandbytes` 39 MB, sedangkan WSL memilih Torch 2.14.1/CUDA 13 dengan wheel 554,6 MB. Instalasi dihentikan sebelum model diunduh atau training dimulai. Catat output Colab yang sebenarnya setelah eksperimen dijalankan; jangan menganggap pemeriksaan kode ini sebagai hasil model.
+**Hasil eksperimen:** runner dan notebook telah diperiksa, tetapi training aktual belum berjalan. RTX 4050 Laptop 6 GB berhasil terdeteksi dari Docker CUDA via WSL. Instalasi native Windows tersendat saat mengambil wheel `bitsandbytes` 39 MB, sedangkan resolver WSL memilih Torch 2.14.1/CUDA 13 dengan wheel 554,6 MB; instalasi dihentikan sebelum model diunduh atau training dimulai. Untuk runtime 6 GB, `per_device_batch_size=1` dan `gradient_accumulation_steps=16` menjaga batch efektif 16; setelan awal batch 8 berisiko tidak muat. Catat output Colab/runtime yang sebenarnya setelah eksperimen dijalankan; jangan menganggap pemeriksaan kode ini sebagai hasil model.
 
 | Eksperimen | Model | r/alpha | LR | Epoch | Train loss akhir | Val loss terbaik | Durasi | Ukuran GGUF |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
