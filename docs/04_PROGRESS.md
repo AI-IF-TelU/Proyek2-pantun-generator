@@ -21,6 +21,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Perbaikan label tema (LLM atau kata kunci diperluas) + cek manual 50 sampel — Anggota 1 — 2026-12-02 — kata kunci v2, akurasi uji buta 50% → 66%
 - [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
+- [x] Audit label final v3 ? Anggota 1 ? 2026-12-02 ? akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
 - [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2 (menunggu Colab T4)
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
