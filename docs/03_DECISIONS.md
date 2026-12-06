@@ -7,7 +7,7 @@ Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa
 
 Konteks: data v3 siap, tetapi training belum pernah dijalankan dan notebook Colab masih memakai URL contoh yang tidak menunjuk ke repo ini.
 
-Keputusan: pertahankan konfigurasi awal Llama 3.2 3B Instruct, QLoRA 4-bit, LoRA r=16/alpha=16, learning rate 2e-4, dan 2 epoch. Notebook diperbaiki agar meng-clone repo resmi, memeriksa data train/val, dan mencatat versi paket. Training tetap harus dijalankan di Colab T4 karena laptop tidak memiliki PyTorch/CUDA.
+Keputusan: pertahankan konfigurasi awal Llama 3.2 3B Instruct, QLoRA 4-bit, LoRA r=16/alpha=16, learning rate 2e-4, dan 2 epoch. Notebook diperbaiki agar meng-clone repo resmi, memeriksa data train/val, dan mencatat versi paket. GPU RTX 4050 6 GB tersedia secara lokal (juga terlihat dari container CUDA), tetapi runtime training belum terpasang; Colab T4 tetap jalur utama.
 
 Alternatif yang ditolak: mengisi loss/kurva/ukuran model tanpa menjalankan eksperimen karena tidak memberi bukti yang dapat direplikasi.
 
@@ -15,7 +15,18 @@ Dampak: notebook dan Bab 3 tutorial diperbarui. Belum ada hasil training atau GG
 
 | nama_eksperimen | model | r/alpha | lr | epoch | train loss akhir | val loss terbaik | durasi | catatan |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | belum dijalankan | belum dijalankan | belum dijalankan | menunggu Colab T4 |
+| llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | belum dijalankan | belum dijalankan | belum dijalankan | konfigurasi disiapkan; menunggu runtime GPU |
+
+### [2026-12-03] Profil memori runtime lokal 6 GB — oleh Anggota 2
+Konteks: runtime Colab tidak tersedia dari sesi ini. Host lokal memiliki RTX 4050 Laptop 6 GB; GPU berhasil
+terlihat di container CUDA melalui WSL, tetapi wheel Unsloth gagal disiapkan di percobaan Windows/WSL.
+Keputusan: turunkan batch per perangkat ke 1 dan naikkan akumulasi gradien ke 16 agar batch efektif tetap 16.
+Ini memungkinkan uji runtime lokal dengan konfigurasi hemat VRAM tanpa mengganti model, r, learning rate,
+epoch, atau target kualitas. Untuk Colab T4, konfigurasi ini tetap valid meski tidak memaksimalkan throughput.
+Alternatif yang ditolak: tetap memakai batch 8 pada GPU 6 GB yang berisiko OOM; mengganti model tanpa bukti
+komparasi dan tanpa menyelaraskan keputusan tim.
+Dampak: `configs/train.yaml` berubah. Belum ada training atau hasil eksperimen; pengaturan ini perlu dicatat
+bersama versi library dan metrik setelah runtime berhasil dijalankan.
 
 ## Format
 

@@ -504,7 +504,7 @@ Training menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `repor
 
 ![Kurva loss training](../reports/figures/kurva_loss.png)
 
-**Hasil eksperimen:** belum tersedia. Setelah notebook dijalankan, isi tabel dari `log_history.json` dan output ekspor; jangan memperkirakan nilainya.
+**Hasil eksperimen:** runner dan notebook telah diperiksa, tetapi training aktual belum berjalan. RTX 4050 Laptop 6 GB berhasil terdeteksi dari Docker CUDA via WSL, dan berkas konfigurasi model Llama dapat diakses tanpa autentikasi. Instalasi native Windows tersendat saat mengambil wheel `bitsandbytes` 39 MB, sedangkan resolver WSL memilih Torch 2.14.1/CUDA 13 dengan wheel 554,6 MB; instalasi dihentikan sebelum model diunduh atau training dimulai. Pull image resmi Docker Unsloth juga tidak menunjukkan kemajuan selama lebih dari 10 menit dan dihentikan. Untuk runtime 6 GB, `per_device_batch_size=1` dan `gradient_accumulation_steps=16` menjaga batch efektif 16; setelan awal batch 8 berisiko tidak muat. Catat output Colab/runtime yang sebenarnya setelah eksperimen dijalankan; jangan menganggap pemeriksaan kode ini sebagai hasil model.
 
 | Eksperimen | Model | r/alpha | LR | Epoch | Train loss akhir | Val loss terbaik | Durasi | Ukuran GGUF |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -536,7 +536,7 @@ Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llam
 
 ### 3.5 Kendala yang perlu ditangani
 
-Training dan ekspor membutuhkan GPU NVIDIA yang tidak tersedia di laptop lokal proyek; jalankan di Colab T4. Mount Drive dan simpan artefak sebelum runtime berhenti. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
+Training penuh lebih sesuai dijalankan di Colab T4; laptop uji memiliki RTX 4050 6 GB tetapi belum berhasil menyiapkan toolchain Unsloth. Mount Drive dan simpan artefak sebelum runtime berhenti. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*
