@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status Anggota 2 (2026-12-07):** Smoke test lokal WSL/RTX 4050 6 GB selesai 30 langkah. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; dipilih v1 sementara, tanpa klaim kualitas umum. Q4_K_M gagal; fallback F16 dua shard (3.967.111.840 dan 2.466.576.928 byte) lolos validasi GGUFReader (v3, 255 tensor). Uji Ollama belum dilakukan dan 63 potongan kedua shard sudah terunggah ke My Drive; belum bisa dibagikan karena izin domain tidak berlaku pada akun personal dan email Google Anggota 3 belum diketahui. Issue #29 tetap terbuka sampai izin reader berhasil diberikan. Runtime: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
+**Status Anggota 2 (2026-12-07):** Bab 3 dan dua eksperimen QLoRA selesai (issue #30 Done). Smoke test lokal WSL/RTX 4050 6 GB selesai 30 langkah. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; dipilih v1 sementara, tanpa klaim kualitas umum. Q4_K_M gagal; fallback F16 dua shard (3.967.111.840 dan 2.466.576.928 byte) lolos validasi GGUFReader (v3, 255 tensor). Uji Ollama belum dilakukan dan 63 potongan kedua shard sudah terunggah ke My Drive; belum bisa dibagikan karena izin domain tidak berlaku pada akun personal dan email Google Anggota 3 belum diketahui. Issue #29 tetap terbuka sampai izin reader berhasil diberikan. Runtime: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
 ## Minggu 1 — Fondasi
@@ -28,7 +28,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
 ## Minggu 3 — Iterasi & deploy
 - [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan ? Anggota 2 ? 2026-12-06 ? `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
-- [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; file disiapkan untuk handoff Drive
+- [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; berbagi ke Anggota 3 menunggu email Google
 - [ ] Deploy Ollama dan UI model ft ? Anggota 3
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
