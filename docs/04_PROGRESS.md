@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status sekarang:** Bab 3 awal dan runner sudah disiapkan; hardening runner/tests ada di PR #56. GPU RTX 4050 6 GB terdeteksi di host dan Docker CUDA via WSL. Model Llama dapat diakses, tetapi runtime Unsloth belum terpasang; pull image resmi Unsloth tidak menunjukkan kemajuan lebih dari 10 menit dan dihentikan. Akses Colab/Google Drive tidak tersedia pada sesi ini. Uji 30 langkah, training penuh, kurva aktual, eksperimen #2, dan GGUF belum dihasilkan. Audit lokal menemukan 21 sampiran train-val dan 31 train-test beririsan; issue data #25 perlu ditangani pemiliknya sebelum skor validasi/test dianggap final.
+**Status Anggota 2 (2026-12-07):** Smoke test lokal WSL/RTX 4050 6 GB selesai 30 langkah. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; dipilih v1 sementara, tanpa klaim kualitas umum. Q4_K_M gagal; fallback F16 dua shard (3.967.111.840 dan 2.466.576.928 byte) lolos validasi GGUFReader (v3, 255 tensor). Uji Ollama belum dilakukan dan handoff Drive belum tuntas karena batas 100 MiB per unggahan; jangan tandai issue #29 selesai sampai Anggota 3 mendapat kedua shard. Runtime: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
 ## Minggu 1 — Fondasi
@@ -13,7 +13,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
 - [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
 - [x] Cek manual 50 pantun acak + audit otomatis seluruh data — Anggota 1 — 2026-12-02 — `reports/metrics/cek_manual_data.md`; label tema benar 28/50 (56%)
-- [ ] Notebook/runner jalan sampai uji coba 30 langkah — Anggota 2 (GPU lokal terdeteksi, instalasi Unsloth belum berhasil; Colab belum dapat diakses)
+- [x] Notebook/runner jalan sampai uji coba 30 langkah ? Anggota 2 ? 2026-12-06 ? lokal WSL/RTX 4050, bukan Colab
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 
@@ -22,13 +22,14 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
 - [x] Audit label final v3 — Anggota 1 — 2026-12-02 — akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
-- [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2 (menunggu smoke test dan runtime training)
+- [x] Training penuh eksperimen #1 + kurva loss ? Anggota 2 ? 2026-12-06 ? WSL RTX 4050; log `reports/training_logs/log_history.json`
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
 
 ## Minggu 3 — Iterasi & deploy
-- [ ] Eksperimen #2 (mis. r=32 atau epoch berbeda), pilih model terbaik — Anggota 2 (menunggu eksperimen #1)
-- [ ] Ekspor GGUF, `ollama create pantun-llama32`, UI memakai model ft — Anggota 3 (menunggu artefak Anggota 2)
+- [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan ? Anggota 2 ? 2026-12-06 ? `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
+- [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; file disiapkan untuk handoff Drive
+- [ ] Deploy Ollama dan UI model ft ? Anggota 3
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
@@ -42,4 +43,4 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## Masalah terbuka
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
 - Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
-- Training QLoRA, evaluasi loss, dan ekspor GGUF belum berjalan. Container CUDA via WSL berhasil mendeteksi RTX 4050 6 GB; instalasi Unsloth di Windows tersendat pada wheel bitsandbytes 39 MB, WSL memilih wheel Torch/CUDA yang besar, dan pull image Docker resmi Unsloth tak menunjukkan kemajuan lebih dari 10 menit. Model Llama dapat diakses tanpa autentikasi. Sampiran serupa tersebar lintas split (21 train-val, 31 train-test); masalah ini tercatat terbuka dan perlu penanganan pemilik data sebelum metrik final. Anggota 3 dapat memulai deploy setelah GGUF tersedia.
+- Training berlangsung lokal di WSL dengan RTX 4050 6 GB (bukan Colab); GGUF F16 tervalidasi (dua shard, 255 tensor); handoff Drive tertunda karena batas unggah 100 MiB per file; issue #29 tetap terbuka. Windows native Unsloth/Triton gagal; WSL berhasil dengan toolchain Linux. Evaluasi 5 prompt bersifat eksploratif dan hasil validitas rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) masih harus ditangani Anggota 1 sebelum evaluasi final.
