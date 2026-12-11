@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status Anggota 2 (2026-12-07):** Bab 3 dan dua eksperimen QLoRA selesai (issue #30 Done). Smoke test lokal WSL/RTX 4050 6 GB selesai 30 langkah. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; dipilih v1 sementara, tanpa klaim kualitas umum. Q4_K_M gagal; fallback F16 dua shard (3.967.111.840 dan 2.466.576.928 byte) lolos validasi GGUFReader (v3, 255 tensor). Uji Ollama belum dilakukan dan 63 potongan kedua shard sudah terunggah ke My Drive; belum bisa dibagikan karena izin domain tidak berlaku pada akun personal dan email Google Anggota 3 belum diketahui. Issue #29 tetap terbuka sampai izin reader berhasil diberikan. Runtime: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
+**Status Anggota 2 (2026-12-11):** Bab 3, dua eksperimen QLoRA, pemilihan kandidat sementara v1, dan ekspor/validasi GGUF F16 selesai. Smoke test 30 langkah dan versi paket yang tersedia berasal dari WSL/RTX 4050 6 GB, bukan Colab; issue #5/#6 tetap terbuka sampai runtime Colab T4 dijalankan dan versinya dicatat. GGUF F16 dua shard lolos validasi GGUFReader (v3, 255 tensor); 63 potongannya sudah terunggah ke My Drive, tetapi folder belum dibagikan kepada Anggota 3 karena alamat Google penerima belum ditemukan. Issue #29 tetap terbuka sampai akses handoff terverifikasi. Q4_K_M dan uji Ollama belum berhasil dilakukan. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; angka kecil ini bukan klaim kualitas umum. Runtime WSL: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
 ## Minggu 1 — Fondasi
@@ -13,7 +13,9 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
 - [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
 - [x] Cek manual 50 pantun acak + audit otomatis seluruh data — Anggota 1 — 2026-12-02 — `reports/metrics/cek_manual_data.md`; label tema benar 28/50 (56%)
-- [x] Notebook/runner jalan sampai uji coba 30 langkah ? Anggota 2 ? 2026-12-06 ? lokal WSL/RTX 4050, bukan Colab
+- [x] Smoke test runner 30 langkah — Anggota 2 — 2026-12-06 — lokal WSL/RTX 4050, bukan Colab
+- [ ] Jalankan notebook pada runtime Colab T4 sampai smoke test 30 langkah — Anggota 2 — issue #5
+- [ ] Catat versi Unsloth, TRL, dan Transformers yang benar-benar terpasang di Colab — Anggota 2 — issue #6
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 

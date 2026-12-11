@@ -479,7 +479,7 @@ training (Bab 3), langkah-langkah di bab ini tidak wajib dijalankan ulang.
 ## 3. Fine-Tuning dengan QLoRA
 *Pemilik: Anggota 2 (Muhammad Fajri, 103012300062)*
 
-> Prosedur di bawah sudah disiapkan, tetapi per 3 Desember 2026 training belum dijalankan: notebook Colab belum memiliki output dan `reports/training_logs/` belum berisi log. Karena itu angka loss, kurva, durasi, ukuran GGUF, dan kualitas generasi belum tersedia.
+> Eksperimen Anggota 2 sudah dijalankan secara lokal di WSL dengan RTX 4050 6 GB, bukan di Colab. Log, kurva loss, evaluasi adapter, dan GGUF F16 tersedia sebagaimana dirangkum di bawah. Notebook Colab sudah disiapkan, tetapi belum dieksekusi pada runtime Colab T4; versi paket Colab dan hasil smoke test khusus Colab belum tersedia.
 
 ### 3.1 Mengapa QLoRA dan Llama 3.2 3B
 
@@ -539,7 +539,7 @@ Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llam
 
 ### 3.5 Kendala yang perlu ditangani
 
-Training pada sesi ini berhasil dijalankan di WSL dengan RTX 4050 6 GB. GGUF masih perlu selesai diekspor, diverifikasi, lalu dibagikan ke Anggota 3. Untuk replikasi Colab, gunakan notebook dan catat versi runtime yang benar-benar terpasang. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
+Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, tetapi akses privat untuk Anggota 3 belum diberikan. Untuk replikasi Colab, jalankan notebook dan catat versi runtime yang benar-benar terpasang. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*

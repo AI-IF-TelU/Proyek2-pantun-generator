@@ -22,20 +22,23 @@ dan menghasilkan file GGUF untuk Anggota 3.
 
 ## Checklist
 **Minggu 1**
-- [ ] Notebook Colab jalan: clone → install → `train_unsloth --maks-langkah 30` tanpa error
-- [ ] Catat versi unsloth/trl/transformers yang terpasang (`pip list | grep -E "unsloth|trl|transformers"`)
+- [ ] Notebook Colab jalan: clone → install → `train_unsloth --maks-langkah 30` tanpa error (smoke test lokal WSL berhasil; runtime Colab T4 belum dijalankan)
+- [ ] Catat versi unsloth/trl/transformers di Colab (versi WSL sudah dicatat; versi Colab belum diverifikasi)
 
 **Minggu 2**
-- [ ] Training penuh eksperimen #1 (config default), simpan ke Drive
-- [ ] `plot_loss` → pastikan loss turun wajar dan val loss tidak naik di akhir
-- [ ] `coba_lora` untuk 3 tema + 2 sampiran, simpan output untuk perbandingan
-- [ ] Isi tabel eksperimen di `docs/03_DECISIONS.md`
+- [x] Training penuh eksperimen #1 (config default) selesai di WSL; log tersimpan di `reports/training_logs/log_history.json`
+- [ ] Simpan checkpoint/adapter training penuh #1 ke Drive untuk persistensi sesi Colab
+- [x] `plot_loss` → simpan kurva v1 (`reports/figures/kurva_loss_v1.png`)
+- [x] `coba_lora` untuk 3 tema + 2 sampiran; output tersimpan untuk perbandingan di `reports/eval/`
+- [x] Isi tabel eksperimen di `docs/03_DECISIONS.md`
 
 **Minggu 3**
-- [ ] Eksperimen #2 (ubah SATU variabel: r=32, atau lr=1e-4, atau epoch=3). Bandingkan val loss dan % rima valid
+- [x] Eksperimen #2 (mengubah satu variabel: LR 1e-4); bandingkan val loss dan validitas pada 5 prompt eksploratif
 - [ ] (Opsional) Eksperimen pembanding dengan model lain (Gemma 2 9B / Qwen 2.5 7B); ingat ganti `chat_template` + penanda
-- [ ] Pilih model terbaik dan jelaskan alasannya → `export_gguf` → serahkan ke Anggota 3
-- [ ] Tulis bab **3. Fine-Tuning** di tutorial
+- [x] Pilih kandidat sementara v1 dan catat alasan/perbandingannya di `docs/03_DECISIONS.md`
+- [x] Ekspor dan validasi GGUF F16 v1 (dua shard; Q4_K_M gagal di WSL)
+- [ ] Serahkan GGUF kepada Anggota 3 melalui akses Drive privat; masih menunggu alamat Google penerima
+- [x] Tulis bab **3. Fine-Tuning** di tutorial (hasil WSL dan status Colab dibedakan)
 
 ## Panduan hyperparameter (titik awal)
 | Parameter | Nilai | Alasan |
