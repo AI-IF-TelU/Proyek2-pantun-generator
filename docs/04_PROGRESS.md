@@ -24,14 +24,14 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
 - [x] Audit label final v3 — Anggota 1 — 2026-12-02 — akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
-- [x] Training penuh eksperimen #1 + kurva loss ? Anggota 2 ? 2026-12-06 ? WSL RTX 4050; log `reports/training_logs/log_history.json`
+- [x] Training penuh eksperimen #1 + kurva loss — Anggota 2 — 2026-12-06 — WSL RTX 4050; log `reports/training_logs/log_history.json`
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
 
 ## Minggu 3 — Iterasi & deploy
-- [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan ? Anggota 2 ? 2026-12-06 ? `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
+- [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan — Anggota 2 — 2026-12-06 — `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
 - [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; berbagi ke Anggota 3 menunggu email Google
-- [ ] Deploy Ollama dan UI model ft ? Anggota 3
+- [ ] Deploy Ollama dan UI model ft — Anggota 3
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
