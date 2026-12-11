@@ -30,6 +30,8 @@ def _hanya_yang_didukung(cls, kwargs: dict) -> dict:
 
 def _setelan_langkah(cfg: dict, maks_langkah: int) -> tuple[int, int, str]:
     """Atur batas smoke test dan strategi evaluasi/simpan sesuai jumlah langkah."""
+    if maks_langkah == 0 or maks_langkah < -1:
+        raise ValueError("--maks-langkah harus -1 (penuh) atau bilangan positif.")
     t = cfg["training"]
     langkah = maks_langkah if maks_langkah > 0 else -1
     interval = min(t["eval_steps"], langkah) if langkah > 0 else t["eval_steps"]
@@ -44,6 +46,7 @@ def main() -> None:
     args = ap.parse_args()
     with open(resolve(args.config), encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
+    max_steps, interval, strategi = _setelan_langkah(cfg, args.maks_langkah)
     m, lc, t, o = cfg["model"], cfg["lora"], cfg["training"], cfg["output"]
 
     # Impor berat di sini supaya modul lain (dan pytest) tidak butuh GPU.
@@ -77,7 +80,6 @@ def main() -> None:
     print("Contoh data setelah template chat:\n", ds["train"][0]["text"])
 
     out_ckpt = resolve(o["folder_checkpoint"]) / cfg["nama_eksperimen"]
-    max_steps, interval, strategi = _setelan_langkah(cfg, args.maks_langkah)
     sft_kwargs = dict(
         output_dir=str(out_ckpt),
         dataset_text_field="text",
@@ -131,6 +133,7 @@ def main() -> None:
         "log_history": [],
     }
     mulai = time.time()
+    write_json(o["log_history"], catatan)
     try:
         stats = trainer.train()
         durasi = time.time() - mulai

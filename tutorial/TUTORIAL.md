@@ -502,6 +502,8 @@ python -m pantun.train.export_gguf
 
 Training menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `reports/training_logs/log_history.json`. Grafik disimpan sebagai `reports/figures/kurva_loss.png`. Ekspor membuat GGUF `q4_k_m` di `models/gguf/llama32-3b-r16-v1/`. Simpan folder model, log, dan grafik ke Drive sebelum sesi Colab berakhir. Catat versi paket dengan `pip show unsloth trl transformers`.
 
+Runner menulis status `berjalan` sebelum training dan status `selesai` atau `gagal` setelahnya. Ekspor GGUF hanya diteruskan jika log menunjukkan training selesai; log yang hilang atau masih berjalan ditolak agar checkpoint parsial tidak diekspor.
+
 Kurva v1:
 
 ![Kurva loss v1](../reports/figures/kurva_loss_v1.png)

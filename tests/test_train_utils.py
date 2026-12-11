@@ -8,6 +8,7 @@ import pytest
 
 from pantun.train.plot_loss import _ambil_titik
 from pantun.train.train_unsloth import _setelan_langkah
+from pantun.train.export_gguf import _pastikan_training_selesai
 
 
 def test_setelan_smoke_test_menjalankan_evaluasi_dan_simpan_dalam_batas_langkah():
@@ -20,6 +21,35 @@ def test_setelan_training_penuh_mempertahankan_evaluasi_per_langkah():
     cfg = {"training": {"eval_steps": 50}}
 
     assert _setelan_langkah(cfg, -1) == (-1, 50, "epoch")
+
+
+@pytest.mark.parametrize("langkah", [0, -2])
+def test_setelan_menolak_batas_langkah_tidak_valid(langkah):
+    cfg = {"training": {"eval_steps": 50}}
+
+    with pytest.raises(ValueError, match="--maks-langkah"):
+        _setelan_langkah(cfg, langkah)
+
+
+def test_ekspor_menolak_jika_log_tidak_ada(tmp_path):
+    with pytest.raises(FileNotFoundError, match="Log training tidak ditemukan"):
+        _pastikan_training_selesai(tmp_path / "absen.json")
+
+
+@pytest.mark.parametrize("status", ["berjalan", "gagal", None])
+def test_ekspor_menolak_log_yang_belum_selesai(tmp_path, status):
+    log = tmp_path / "log.json"
+    log.write_text(json.dumps({"status": status}), encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="belum berstatus selesai"):
+        _pastikan_training_selesai(log)
+
+
+def test_ekspor_menerima_log_selesai(tmp_path):
+    log = tmp_path / "log.json"
+    log.write_text(json.dumps({"status": "selesai"}), encoding="utf-8")
+
+    assert _pastikan_training_selesai(log) == {"status": "selesai"}
 
 
 def test_ambil_titik_loss_mengabaikan_nilai_tidak_numerik():

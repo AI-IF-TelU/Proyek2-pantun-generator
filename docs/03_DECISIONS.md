@@ -3,6 +3,12 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+## Validasi status training sebelum ekspor (2026-12-11, Anggota 2)
+
+Keputusan: tulis status `berjalan` ke log sebelum `trainer.train()`, simpan status `selesai` atau `gagal` setelah proses, dan tolak ekspor GGUF jika log tidak ada atau belum berstatus `selesai`. Argumen `--maks-langkah` menerima `-1` untuk training penuh atau bilangan positif untuk smoke test; nilai nol/negatif lain ditolak.
+
+Alasan: sesi GPU dapat terputus, dan adapter lama dapat tertinggal dari percobaan sebelumnya. Status log dan validasi ekspor mencegah hasil parsial diperlakukan sebagai training yang selesai.
+
 ## Eksperimen QLoRA penuh dan pemilihan kandidat (2026-12-06, Anggota 2)
 
 Konteks: runtime Unsloth akhirnya berjalan di WSL dengan GPU RTX 4050 Laptop 6 GB. Karena ukuran VRAM, batch per perangkat 1 dan akumulasi 16 dipakai; ini memberi batch efektif 16. Training dijalankan lokal, bukan di Colab.
