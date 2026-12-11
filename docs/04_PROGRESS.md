@@ -3,8 +3,8 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Status sekarang:** Data v3 siap. Notebook Colab dan Bab 3 sudah disiapkan, tetapi eksperimen training, kurva loss, dan GGUF masih menunggu eksekusi di Colab T4.
-**Tenggat:** `[isi tanggal pengumpulan]` · **Presentasi:** `[isi tanggal]`
+**Status Anggota 2 (2026-12-11):** Bab 3, dua eksperimen QLoRA, pemilihan kandidat sementara v1, dan ekspor/validasi GGUF F16 selesai. Smoke test 30 langkah dan versi paket yang tersedia berasal dari WSL/RTX 4050 6 GB, bukan Colab; issue #5/#6 tetap terbuka sampai runtime Colab T4 dijalankan dan versinya dicatat. GGUF F16 dua shard lolos validasi GGUFReader (v3, 255 tensor); 63 potongannya sudah terunggah ke My Drive, tetapi folder belum dibagikan kepada Anggota 3 karena alamat Google penerima belum ditemukan. Issue #29 tetap terbuka sampai akses handoff terverifikasi. Q4_K_M dan uji Ollama belum berhasil dilakukan. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; angka kecil ini bukan klaim kualitas umum. Runtime WSL: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
+**Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
 ## Minggu 1 — Fondasi
 - [x] Kerangka repo, config, tes dasar — tim — 2026-12-01
@@ -13,7 +13,9 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Jalankan pipeline data baseline dan commit `data/processed/` + `data/eval/` agar Anggota 2 & 4 bisa mulai — Anggota 1 — 2026-12-01 — 5.089 pantun, branch `data/dedup-spasi`
 - [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
 - [x] Cek manual 50 pantun acak + audit otomatis seluruh data — Anggota 1 — 2026-12-02 — `reports/metrics/cek_manual_data.md`; label tema benar 28/50 (56%)
-- [ ] Notebook Colab jalan sampai uji coba 30 langkah — Anggota 2 (notebook diperbaiki; menunggu eksekusi Colab)
+- [x] Smoke test runner 30 langkah — Anggota 2 — 2026-12-06 — lokal WSL/RTX 4050, bukan Colab
+- [ ] Jalankan notebook pada runtime Colab T4 sampai smoke test 30 langkah — Anggota 2 — issue #5
+- [ ] Catat versi Unsloth, TRL, dan Transformers yang benar-benar terpasang di Colab — Anggota 2 — issue #6
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 
@@ -21,14 +23,15 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Perbaikan label tema (LLM atau kata kunci diperluas) + cek manual 50 sampel — Anggota 1 — 2026-12-02 — kata kunci v2, akurasi uji buta 50% → 66%
 - [x] Analisis data + grafik final, commit `data/processed/` — Anggota 1 — 2026-12-02 — data v2, 5.092 pantun
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
-- [x] Audit label final v3 ? Anggota 1 ? 2026-12-02 ? akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
-- [ ] Training penuh eksperimen #1 + kurva loss — Anggota 2 (menunggu Colab T4)
+- [x] Audit label final v3 — Anggota 1 — 2026-12-02 — akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
+- [x] Training penuh eksperimen #1 + kurva loss — Anggota 2 — 2026-12-06 — WSL RTX 4050; log `reports/training_logs/log_history.json`
 - [ ] UI Gradio jalan dengan model dasar — Anggota 3
 - [ ] Draf bab 1–3 tutorial — Anggota 4
 
 ## Minggu 3 — Iterasi & deploy
-- [ ] Eksperimen #2 (mis. r=32 atau epoch berbeda), pilih model terbaik — Anggota 2 (menunggu eksperimen #1)
-- [ ] Ekspor GGUF, `ollama create pantun-llama32`, UI memakai model ft — Anggota 3 (menunggu artefak Anggota 2)
+- [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan — Anggota 2 — 2026-12-06 — `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
+- [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; berbagi ke Anggota 3 menunggu email Google
+- [ ] Deploy Ollama dan UI model ft — Anggota 3
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
@@ -42,4 +45,4 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## Masalah terbuka
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
 - Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
-- Training QLoRA, evaluasi loss, dan ekspor GGUF belum bisa dilakukan dari laptop; perlu sesi Colab T4. Anggota 3 dapat memulai deploy setelah GGUF tersedia.
+- Training berlangsung lokal di WSL dengan RTX 4050 6 GB (bukan Colab); GGUF F16 tervalidasi (dua shard, 255 tensor); 63 potongan kedua shard sudah diunggah ke My Drive; pemberian akses ke Anggota 3 menunggu email Google karena akun Drive bukan Workspace; issue #29 tetap terbuka. Windows native Unsloth/Triton gagal; WSL berhasil dengan toolchain Linux. Evaluasi 5 prompt bersifat eksploratif dan hasil validitas rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) masih harus ditangani Anggota 1 sebelum evaluasi final.

@@ -479,7 +479,7 @@ training (Bab 3), langkah-langkah di bab ini tidak wajib dijalankan ulang.
 ## 3. Fine-Tuning dengan QLoRA
 *Pemilik: Anggota 2 (Muhammad Fajri, 103012300062)*
 
-> Prosedur di bawah sudah disiapkan, tetapi per 3 Desember 2026 training belum dijalankan: notebook Colab belum memiliki output dan `reports/training_logs/` belum berisi log. Karena itu angka loss, kurva, durasi, ukuran GGUF, dan kualitas generasi belum tersedia.
+> Eksperimen Anggota 2 sudah dijalankan secara lokal di WSL dengan RTX 4050 6 GB, bukan di Colab. Log, kurva loss, evaluasi adapter, dan GGUF F16 tersedia sebagaimana dirangkum di bawah. Notebook Colab sudah disiapkan, tetapi belum dieksekusi pada runtime Colab T4; versi paket Colab dan hasil smoke test khusus Colab belum tersedia.
 
 ### 3.1 Mengapa QLoRA dan Llama 3.2 3B
 
@@ -502,16 +502,21 @@ python -m pantun.train.export_gguf
 
 Training menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `reports/training_logs/log_history.json`. Grafik disimpan sebagai `reports/figures/kurva_loss.png`. Ekspor membuat GGUF `q4_k_m` di `models/gguf/llama32-3b-r16-v1/`. Simpan folder model, log, dan grafik ke Drive sebelum sesi Colab berakhir. Catat versi paket dengan `pip show unsloth trl transformers`.
 
-![Kurva loss training](../reports/figures/kurva_loss.png)
+Runner menulis status `berjalan` sebelum training dan status `selesai` atau `gagal` setelahnya. Ekspor GGUF hanya diteruskan jika log menunjukkan training selesai; log yang hilang atau masih berjalan ditolak agar checkpoint parsial tidak diekspor.
 
-**Hasil eksperimen:** belum tersedia. Setelah notebook dijalankan, isi tabel dari `log_history.json` dan output ekspor; jangan memperkirakan nilainya.
+Kurva v1:
 
-| Eksperimen | Model | r/alpha | LR | Epoch | Train loss akhir | Val loss terbaik | Durasi | Ukuran GGUF |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `llama32-3b-r16-v1` | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | Belum dijalankan | Belum dijalankan | Belum dijalankan | Belum diekspor |
+![Kurva loss v1](../reports/figures/kurva_loss_v1.png)
 
-`train_on_responses_only` menghitung loss pada jawaban assistant saja, sehingga model belajar menghasilkan pantun tanpa mengoptimalkan pengulangan instruksi. Pantau train dan validation loss bersama-sama: train loss yang terus turun ketika validation loss naik mengindikasikan overfitting. Belum ada kurva untuk menilai eksperimen ini.
+Kurva v2:
 
+![Kurva loss v2](../reports/figures/kurva_loss_v2.png)
+
+**Hasil eksperimen (dijalankan lokal di WSL, bukan Colab):** GPU NVIDIA RTX 4050 Laptop 6 GB, Python 3.12.3, PyTorch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Smoke test 30 langkah berhasil. Dua training penuh selesai (894 langkah per eksperimen, 2 epoch). V1: train loss 2.152, val loss 2.345 → 2.351, durasi 58,6 menit. V2 memakai LR 1e-4: train loss 2.284, val loss 2.397 → 2.375, durasi 59,2 menit. Log masing-masing ada di `reports/training_logs/log_history.json` dan `log_history_exp2.json`; konfigurasi v2 di `configs/train_exp2.yaml`.
+
+Uji eksploratif dengan seed 3407 pada 3 tema dan 2 sampiran menghasilkan 1/5 pantun valid untuk v1 dan 0/5 untuk v2 menurut `rules.py`. Kandidat sementara adalah v1, tetapi hasil ini belum memenuhi sasaran dan lima prompt tidak cukup untuk klaim kualitas umum. Hasil lengkap ada di `reports/eval/adapter_llama32-3b-r16-v1.jsonl` dan `adapter_llama32-3b-r16-lr1e4-v2.jsonl`. Kurva loss v1 ditampilkan di bawah; loss validasi relatif datar dari epoch 1 ke 2. Rima dicek dari ejaan dan merupakan perkiraan. Duplikasi sampiran lintas split (21 train-val, 31 train-test) harus ditangani sebelum metrik evaluasi final ditafsirkan.
+
+Ekspor Q4_K_M gagal di WSL karena quantizer prebuilt llama.cpp tidak dapat dijalankan dan installer otomatis gagal. Sebagai fallback, converter resmi llama.cpp menghasilkan GGUF F16 dalam dua shard: `model-f16-00001-of-00002.gguf` (3.967.111.840 byte) dan `model-f16-00002-of-00002.gguf` (2.466.576.928 byte). Keduanya lolos pembacaan GGUFReader: format v3 dan 255 tensor total. Q4_K_M gagal karena quantizer prebuilt tidak dapat dijalankan di WSL. Unggah langsung ke Drive ditolak karena batas connector 100 MiB per file, sehingga handoff belum tuntas; jangan lanjutkan deployment sebelum kedua shard tersedia bagi Anggota 3. F16 jauh lebih besar daripada Q4_K_M dan belum diuji dengan Ollama. Model dan checkpoint tidak dimasukkan Git.
 ### 3.3 Parameter eksperimen pertama
 
 Semua nilai ada di `configs/train.yaml`.
@@ -521,22 +526,22 @@ Semua nilai ada di `configs/train.yaml`.
 | Kuantisasi saat training | 4-bit | Mengurangi VRAM untuk QLoRA |
 | LoRA `r` / `alpha` | 16 / 16 | Kapasitas dan skala adapter |
 | Target modules | q/k/v/o dan gate/up/down projection | Titik sisip adapter pada blok transformer |
-| Learning rate | 2e-4 | Laju pembaruan adapter |
+| Learning rate | 2e-4 (v1); 1e-4 (v2) | Laju pembaruan adapter; hanya LR berbeda pada v2 |
 | Epoch | 2 | Putaran atas dataset train |
-| Batch / akumulasi | 8 / 2 | Batch efektif 16 pada satu GPU |
+| Batch / akumulasi | 1 / 16 | Batch efektif 16; setelan dipakai saat uji lokal VRAM 6 GB |
 | Max sequence length | 256 token | Batas panjang prompt dan jawaban |
 | Optimizer | AdamW 8-bit | Mengurangi memori optimizer |
 | Seed | 3407 | Membantu replikasi eksperimen |
 
 ### 3.4 Uji model dan serah terima
 
-Setelah training, `coba_lora` menghasilkan sampel mode tema dan sampiran. Catat semua output dan validitas strukturnya; jangan hanya memilih contoh yang berhasil. Untuk eksperimen kedua, ubah satu variabel saja, misalnya `r=32` atau `epochs=3`, lalu bandingkan validation loss dan proporsi pantun valid.
+Output 3 tema dan 2 sampiran untuk kedua adapter dicatat di JSONL evaluasi. V1 dipilih sementara (val loss epoch akhir 2.351; 1/5 valid), v2 (LR 1e-4) memperoleh val loss 2.375 dan 0/5 valid. Sampel sangat kecil dan keduanya belum memenuhi target; jangan menyimpulkan kualitas populasi dari lima prompt.
 
 Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llama32-3b-r16-v1` dan keluarga template `llama3` (Unsloth memakai template `llama-3.1`). Jangan commit adapter, checkpoint, atau `.gguf` ke Git.
 
 ### 3.5 Kendala yang perlu ditangani
 
-Training dan ekspor membutuhkan GPU NVIDIA yang tidak tersedia di laptop lokal proyek; jalankan di Colab T4. Mount Drive dan simpan artefak sebelum runtime berhenti. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
+Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, tetapi akses privat untuk Anggota 3 belum diberikan. Untuk replikasi Colab, jalankan notebook dan catat versi runtime yang benar-benar terpasang. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*

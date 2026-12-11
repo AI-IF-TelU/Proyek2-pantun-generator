@@ -3,19 +3,55 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+## Validasi status training sebelum ekspor (2026-12-11, Anggota 2)
+
+Keputusan: tulis status `berjalan` ke log sebelum `trainer.train()`, simpan status `selesai` atau `gagal` setelah proses, dan tolak ekspor GGUF jika log tidak ada atau belum berstatus `selesai`. Argumen `--maks-langkah` menerima `-1` untuk training penuh atau bilangan positif untuk smoke test; nilai nol/negatif lain ditolak.
+
+Alasan: sesi GPU dapat terputus, dan adapter lama dapat tertinggal dari percobaan sebelumnya. Status log dan validasi ekspor mencegah hasil parsial diperlakukan sebagai training yang selesai.
+
+## Eksperimen QLoRA penuh dan pemilihan kandidat (2026-12-06, Anggota 2)
+
+Konteks: runtime Unsloth akhirnya berjalan di WSL dengan GPU RTX 4050 Laptop 6 GB. Karena ukuran VRAM, batch per perangkat 1 dan akumulasi 16 dipakai; ini memberi batch efektif 16. Training dijalankan lokal, bukan di Colab.
+
+Keputusan: jalankan dua eksperimen 2 epoch dengan model dasar Llama 3.2 3B Instruct dan LoRA r=16/alpha=16. V1 memakai LR 2e-4. V2 mengubah satu variabel saja: LR 1e-4. Smoke test 30 langkah berhasil.
+
+| eksperimen | model | r/alpha | LR | epoch | train loss akhir | val loss epoch 1 → 2 | durasi | catatan |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | 2.152 | 2.345 → 2.351 | 58,6 menit | 1/5 valid pada sampel eksploratif |
+| llama32-3b-r16-lr1e4-v2 | Llama 3.2 3B Instruct | 16/16 | 1e-4 | 2 | 2.284 | 2.397 → 2.375 | 59,2 menit | 0/5 valid pada sampel eksploratif |
+
+Keputusan sementara: pilih v1 karena validation loss lebih rendah dan menghasilkan 1/5 sampel valid dibanding 0/5 pada v2. Ini bukan klaim model memenuhi spesifikasi: sampel kecil, rima berbasis ejaan, dan validitas keseluruhan masih rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) membatasi interpretasi metrik sampai data diperbaiki.
+
+Versi runtime yang tercatat: Python 3.12.3, PyTorch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. xformers tidak kompatibel dengan build torch ini sehingga memakai attention PyTorch biasa.
+
+Dampak: log training dan output lima prompt per adapter ada di `reports/`; config v2 ada di `configs/train_exp2.yaml`. Model/checkpoint tetap di-ignore. Q4_K_M gagal karena quantizer prebuilt tidak jalan di WSL. Converter resmi llama.cpp menghasilkan GGUF F16 dua shard (3.967.111.840 dan 2.466.576.928 byte), tervalidasi dengan GGUFReader (format v3, 255 tensor total). Kedua shard sudah dipecah menjadi 63 bagian dan diunggah ke My Drive. Izin reader Anggota 3 masih menunggu alamat email Google karena akun Drive personal tidak mendukung berbagi domain.
+
+---
+
 ## Persiapan eksperimen QLoRA pertama (2026-12-03, Anggota 2)
 
 Konteks: data v3 siap, tetapi training belum pernah dijalankan dan notebook Colab masih memakai URL contoh yang tidak menunjuk ke repo ini.
 
-Keputusan: pertahankan konfigurasi awal Llama 3.2 3B Instruct, QLoRA 4-bit, LoRA r=16/alpha=16, learning rate 2e-4, dan 2 epoch. Notebook diperbaiki agar meng-clone repo resmi, memeriksa data train/val, dan mencatat versi paket. Training tetap harus dijalankan di Colab T4 karena laptop tidak memiliki PyTorch/CUDA.
+Keputusan: pertahankan konfigurasi awal Llama 3.2 3B Instruct, QLoRA 4-bit, LoRA r=16/alpha=16, learning rate 2e-4, dan 2 epoch. Notebook diperbaiki agar meng-clone repo resmi, memeriksa data train/val, dan mencatat versi paket. GPU RTX 4050 6 GB tersedia secara lokal; eksperimen aktual kemudian selesai di WSL (bukan Colab).
 
 Alternatif yang ditolak: mengisi loss/kurva/ukuran model tanpa menjalankan eksperimen karena tidak memberi bukti yang dapat direplikasi.
 
-Dampak: notebook dan Bab 3 tutorial diperbarui. Belum ada hasil training atau GGUF; eksperimen belum selesai dan menunggu eksekusi Colab.
+Dampak: notebook dan Bab 3 tutorial diperbarui. Hasil aktual dan status ekspor dicatat pada entri eksperimen 2026-12-06 di atas.
 
 | nama_eksperimen | model | r/alpha | lr | epoch | train loss akhir | val loss terbaik | durasi | catatan |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | belum dijalankan | belum dijalankan | belum dijalankan | menunggu Colab T4 |
+| llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | 2.152 | 2.345 | 58,6 menit | dijalankan WSL RTX 4050; sampel 1/5 valid |
+
+### [2026-12-03] Profil memori runtime lokal 6 GB — oleh Anggota 2
+Konteks: runtime Colab tidak tersedia dari sesi ini. Host lokal memiliki RTX 4050 Laptop 6 GB; GPU berhasil
+terlihat di container CUDA melalui WSL, tetapi wheel Unsloth gagal disiapkan di percobaan Windows/WSL.
+Keputusan: turunkan batch per perangkat ke 1 dan naikkan akumulasi gradien ke 16 agar batch efektif tetap 16.
+Ini memungkinkan uji runtime lokal dengan konfigurasi hemat VRAM tanpa mengganti model, r, learning rate,
+epoch, atau target kualitas. Untuk Colab T4, konfigurasi ini tetap valid meski tidak memaksimalkan throughput.
+Alternatif yang ditolak: tetap memakai batch 8 pada GPU 6 GB yang berisiko OOM; mengganti model tanpa bukti
+komparasi dan tanpa menyelaraskan keputusan tim.
+Dampak: `configs/train.yaml` berubah. Belum ada training atau hasil eksperimen; pengaturan ini perlu dicatat
+bersama versi library dan metrik setelah runtime berhasil dijalankan.
 
 ## Format
 
