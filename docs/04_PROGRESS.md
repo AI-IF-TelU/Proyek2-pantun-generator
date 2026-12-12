@@ -48,6 +48,8 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - Training berlangsung lokal di WSL dengan RTX 4050 6 GB (bukan Colab); GGUF F16 tervalidasi (dua shard, 255 tensor); 63 potongan kedua shard sudah diunggah ke My Drive; pemberian akses ke Anggota 3 menunggu email Google karena akun Drive bukan Workspace; issue #29 tetap terbuka. Windows native Unsloth/Triton gagal; WSL berhasil dengan toolchain Linux. Evaluasi 5 prompt bersifat eksploratif dan hasil validitas rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) masih harus ditangani Anggota 1 sebelum evaluasi final.
 
 ## Crosscheck Anggota 2 (2026-12-12)
+- [x] Tambahkan notebook VS Code bersama, rekomendasi ekstensi, pencatat runtime dan config smoke terpisah; panduan `docs/06_VSCODE.md`. Docker/Matwona dikeluarkan dari lingkup.
+- [ ] Jalankan smoke test GPU notebook VS Code baru dan simpan log aktual; menggantikan kebutuhan Colab wajib sesuai arahan pengguna 12 Desember.
 - [x] Verifikasi pytest pada clone lokal: 37 tes lolos; bagian Fajri dicatat pada issue #3, checklist anggota lain tetap menunggu.
 - [x] Review silang Bab 2 tutorial: menemukan keluaran pytest contoh yang usang (24 tes); diperbarui agar mencerminkan verifikasi 37 tes dan tidak mengunci jumlah tes. Bagian Fajri dicatat pada issue #47.
 - [ ] Penilaian manual model oleh Fajri: belum dapat dinilai karena output evaluasi final base/ft dan lembar penilaian bersama dari Anggota 4 belum tersedia (issue #37).

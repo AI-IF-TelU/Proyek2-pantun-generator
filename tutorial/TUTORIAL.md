@@ -491,6 +491,10 @@ Model dasar adalah `unsloth/Llama-3.2-3B-Instruct`, dengan template chat keluarg
 
 ### 3.2 Jalankan notebook di Colab
 
+**Jalur lokal tim (12 Desember 2026):** gunakan `notebooks/finetune_vscode.ipynb`
+dan [panduan VS Code](../docs/06_VSCODE.md). Kode, config, data dan laporan dibagikan
+melalui repo; Docker tidak diperlukan. Jalur Colab di bawah menjadi alternatif.
+
 Buka `notebooks/finetune_colab.ipynb` di Google Colab. Pilih **Runtime → Change runtime type → T4 GPU**, lalu jalankan sel berurutan. Notebook meng-clone repo, memasang `requirements-train.txt`, memeriksa `train.jsonl` dan `val.jsonl`, lalu menjalankan uji coba 30 langkah sebelum training penuh.
 
 ```bash

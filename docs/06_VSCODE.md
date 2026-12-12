@@ -1,0 +1,71 @@
+# Notebook bersama di VS Code
+
+Jalur utama tim sejak 12 Desember 2026 adalah `notebooks/finetune_vscode.ipynb`.
+Notebook Colab tetap tersedia sebagai alternatif. Docker tidak diperlukan.
+
+## Semua anggota memakai sumber yang sama
+
+Clone repo resmi, lalu gunakan commit/branch hasil PR yang sama. Periksa `git rev-parse HEAD`.
+Jangan menimpa perubahan lokal anggota lain dengan reset atau force push.
+
+```powershell
+git clone https://github.com/AI-IF-TelU/Proyek2-pantun-generator.git
+cd Proyek2-pantun-generator
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-notebook.txt
+.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python -m ipykernel install --user --name pantun --display-name "Pantun (.venv)"
+```
+
+Di VS Code pasang ekstensi rekomendasi Python/Jupyter, buka notebook, lalu pilih kernel
+**Pantun (.venv)**. Jalankan bagian pemeriksaan repo, runtime, tes dan kurva loss.
+Pada laptop Fajri kernel yang dipasang bernama **Pantun Windows** dan **Pantun WSL GPU**;
+gunakan kernel WSL GPU untuk training. Lingkungan terukur dicatat dalam
+`reports/training_logs/runtime_wsl_vscode.json` dan `requirements-wsl-vscode.txt`.
+Data processed dan log dua eksperimen sudah di Git sehingga dapat diakses semua anggota.
+
+## Training pada Linux atau WSL2 dengan GPU NVIDIA
+
+Di Windows, buka repo lewat ekstensi WSL (`WSL: Reopen Folder in WSL`). Gunakan distro
+yang sehat, misalnya Ubuntu-Pantun pada laptop Fajri. Jangan memilih distro proyek lain.
+Virtualenv Windows tidak dapat dipakai sebagai kernel Linux; buat `.venv` di clone Linux
+terpisah (disarankan di home Linux), kemudian:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-notebook.txt -r requirements-train.txt
+.venv/bin/python -m pip install -e .
+.venv/bin/python -m ipykernel install --user --name pantun --display-name 'Pantun (.venv)'
+nvidia-smi
+.venv/bin/python -m pip freeze > reports/training_logs/requirements-runtime.txt
+```
+
+Pilih kernel Linux tersebut di notebook lokal. Jalankan pencatatan versi, tes, smoke test
+30 langkah, baru training penuh. Smoke test memakai `configs/train_smoke.yaml`, nama
+adapter berbeda dan `log_history_smoke.json`; training penuh memakai `configs/train.yaml`.
+Notebook menghentikan sel dengan error jika proses gagal. Jangan memakai Run All tanpa
+meninjau langkah training penuh dan ekspor.
+
+Semua anggota menggunakan config dan sumber yang sama; versi paket aktual dicatat oleh
+`python -m pantun.train.runtime_info`. `requirements-train.txt` masih mengikuti dependensi
+Unsloth, sehingga belum menjamin versi biner identik pada mesin berbeda. Simpan hasil
+`pip freeze` dari runtime yang berhasil bersama log untuk membuat ulang lingkungan itu.
+GPU dan driver tiap laptop juga harus dicatat; laptop tanpa GPU dapat membaca hasil,
+menjalankan tes dan mengolah grafik, sedangkan training dilakukan anggota dengan GPU.
+
+## Apa yang disimpan di repo
+
+- Notebook, kode, config, data processed, laporan versi, log dan kurva: commit melalui PR.
+- Virtualenv, cache model, adapter, GGUF dan token: tidak masuk Git.
+- Bobot besar: simpan di penyimpanan model tim dan cantumkan URL, izin akses serta SHA-256.
+  Notebook di Git saja tidak otomatis memberikan akses bobot kepada anggota lain.
+
+Perubahan sumber dilakukan melalui PR ke main, lalu semua anggota menjalankan `git pull
+--ff-only` pada branch bersama setelah PR digabung. Tidak perlu menyalin file lewat chat
+atau menimpa branch pekerjaan anggota lain.
+
+## Status validasi
+
+Notebook lokal ditambahkan untuk mengganti ketergantungan wajib pada Colab. Hasil training
+WSL lama tetap merupakan bukti eksperimen sebelumnya. Eksekusi GPU notebook lokal yang baru
+harus dibuktikan dengan `log_history_smoke.json`; penambahan notebook bukan bukti eksekusi GPU.

@@ -2,6 +2,15 @@
 
 Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
 
+## reports/training_logs/runtime_*.json (lingkungan notebook)
+
+Dibuat oleh `python -m pantun.train.runtime_info --output <path>`.
+Kolom: `python` (versi interpreter), `platform` (OS), `paket` (peta nama ke versi,
+atau null bila tidak terpasang), `gpu` (hasil nvidia-smi atau null).
+Laporan ini mencatat lingkungan aktual, bukan bukti training berhasil.
+`requirements-wsl-vscode.txt` adalah snapshot `pip freeze --exclude-editable`
+dari lingkungan WSL; wheel CUDA memerlukan indeks PyTorch yang sesuai pada instalasi ulang.
+
 ## data/raw/sampiran.txt (sumber, jangan diubah)
 
 ```

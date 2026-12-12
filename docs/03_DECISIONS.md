@@ -3,6 +3,15 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+## Notebook VS Code bersama (2026-12-12, Anggota 2)
+
+Catatan lanjutan 12 Desember 2026: atas permintaan pengguna, jalur utama tim dipindah ke
+notebook VS Code lokal tanpa Docker/Colab wajib. `docs/06_VSCODE.md` menjelaskan kernel
+Windows untuk inspeksi dan Linux/WSL2 GPU untuk training. Smoke test memakai config/output
+terpisah dari training penuh. Tes memastikan path tetap merujuk root repo ketika modul
+dipanggil dari direktori lain. Versi paket aktual disimpan oleh
+`pantun.train.runtime_info`; instalasi GPU baru belum diklaim tervalidasi.
+
 ## Validasi status training sebelum ekspor (2026-12-11, Anggota 2)
 
 Keputusan: tulis status `berjalan` ke log sebelum `trainer.train()`, simpan status `selesai` atau `gagal` setelah proses, dan tolak ekspor GGUF jika log tidak ada atau belum berstatus `selesai`. Argumen `--maks-langkah` menerima `-1` untuk training penuh atau bilangan positif untuk smoke test; nilai nol/negatif lain ditolak.

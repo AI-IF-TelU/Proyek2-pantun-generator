@@ -44,7 +44,9 @@ python -m pantun.data.build_jsonl
 python -m pantun.data.analyze
 ```
 
-Training: buka `notebooks/finetune_colab.ipynb` di Google Colab (GPU T4).
+Training dan pemeriksaan hasil bersama: buka `notebooks/finetune_vscode.ipynb` di VS Code.
+Ikuti [panduan lingkungan tim](docs/06_VSCODE.md). Docker tidak diperlukan; training memakai Linux/WSL2 dengan GPU NVIDIA.
+`notebooks/finetune_colab.ipynb` tersedia sebagai alternatif Colab.
 Deploy & demo: lihat [deploy/README.md](deploy/README.md).
 
 ## Bekerja dengan AI agent
