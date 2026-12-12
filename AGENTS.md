@@ -21,6 +21,7 @@ Dua mode:
 3. `docs/04_PROGRESS.md`: posisi proyek sekarang dan apa yang belum selesai.
 4. Jika kamu membantu anggota tertentu: `docs/team/anggotaN_*.md` milik anggota itu.
 5. Sesuai kebutuhan: `docs/01_ARCHITECTURE.md`, `docs/02_DATA_SPEC.md`, `docs/03_DECISIONS.md`.
+6. Untuk notebook lokal tim: `docs/06_VSCODE.md` dan `notebooks/finetune_vscode.ipynb`.
 
 Kalau pengguna tidak menyebut dirinya anggota ke berapa, tanyakan sebelum mengubah file milik orang lain.
 
@@ -105,9 +106,11 @@ python -m pantun.train.export_gguf
 ## Lingkungan
 
 - Laptop anggota: Windows/macOS/Linux, Python ≥ 3.10, Ollama. Umumnya **tidak ada GPU NVIDIA**.
-- Training: Google Colab T4 (16 GB VRAM). Sesi bisa putus, jadi simpan hasil ke Google Drive.
-- Agent **tidak bisa** menjalankan training atau Ollama di sandbox-nya sendiri. Untuk tahap itu,
-  tulis kodenya, uji bagian yang bisa diuji, lalu minta pengguna menjalankan dan menempelkan outputnya.
+- Training utama sejak arahan pengguna 12 Desember 2026: VS Code pada Linux/WSL2 dengan GPU NVIDIA.
+  Colab T4 menjadi alternatif. Docker tidak diperlukan; jangan mengubah Docker proyek lain.
+- Agent boleh menjalankan training pada host pengguna jika GPU dan lingkungan terverifikasi serta
+  pengguna mengizinkannya. Jangan mengklaim hasil GPU dari tes CPU atau validasi sintaks.
+  Jika host tidak menyediakan GPU, siapkan kode dan minta hasil eksekusi dari anggota yang memiliki GPU.
 
 ## Definisi "selesai" untuk sebuah perubahan
 

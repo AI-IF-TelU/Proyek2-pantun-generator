@@ -23,7 +23,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 ## Checklist
 **Minggu 1**
 - [ ] Notebook Colab jalan: clone → install → `train_unsloth --maks-langkah 30` tanpa error (smoke test lokal WSL berhasil; runtime Colab T4 belum dijalankan)
-- [ ] Catat versi unsloth/trl/transformers di Colab (versi WSL sudah dicatat; versi Colab belum diverifikasi)
+- [x] Catat versi runtime VS Code/WSL aktual: `reports/training_logs/runtime_wsl_vscode.json` dan snapshot paket; issue #6
 
 **Minggu 2**
 - [x] Training penuh eksperimen #1 (config default) selesai di WSL; log tersimpan di `reports/training_logs/log_history.json`
