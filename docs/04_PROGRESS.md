@@ -32,7 +32,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
 ## Minggu 3 — Iterasi & deploy
 - [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan — Anggota 2 — 2026-12-06 — `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
-- [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; berbagi ke Anggota 3 menunggu email Google
+- [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; handoff reader privat dan notifikasi Gmail selesai 12 Desember 2026 (#29).
 - [ ] Deploy Ollama dan UI model ft — Anggota 3
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
@@ -47,10 +47,10 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## Masalah terbuka
 - Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
 - Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
-- Training berlangsung lokal di WSL dengan RTX 4050 6 GB (bukan Colab); GGUF F16 tervalidasi (dua shard, 255 tensor); 63 potongan kedua shard sudah diunggah ke My Drive; pemberian akses ke Anggota 3 menunggu email Google karena akun Drive bukan Workspace; issue #29 tetap terbuka. Windows native Unsloth/Triton gagal; WSL berhasil dengan toolchain Linux. Evaluasi 5 prompt bersifat eksploratif dan hasil validitas rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) masih harus ditangani Anggota 1 sebelum evaluasi final.
+- Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split perlu ditangani Anggota 1 sebelum skor final. Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
 
 ## Crosscheck Anggota 2 (2026-12-12)
-- [x] Handoff bobot: kontak GitHub Anggota 3 ditemukan; akses reader privat pada 64 file diverifikasi, checksum Drive 63 potongan dan checksum kedua shard cocok. Manifest serta perintah penyatuan ada di `deploy/HANDOFF_ANGGOTA3.md`; notifikasi pengiriman dicatat setelah Gmail berhasil.
+- [x] Handoff #29 selesai: akses reader privat 64 file untuk Anggota 3 dibaca ulang; checksum Drive 63 potongan dan penyatuan dua shard cocok. Notifikasi Gmail berhasil terkirim (SENT). Panduan: deploy/HANDOFF_ANGGOTA3.md. Konfirmasi unduh/Ollama dilakukan Anggota 3.
 - [x] Crosscheck lanjutan: tambahkan Run/Debug modul Python langsung pada `.vscode/launch.json`, perbarui alur utama README/tutorial/jobdesc ke VS Code/WSL; #5/#6 terverifikasi Done di Project #1.
 - [x] Crosscheck dari checkout Git terpisah: 38 tes lolos, root menunjuk checkout tersebut, lima konfigurasi Run/Debug dan seluruh modul Python terikut Git. Format notebook, sintaks sel, pemisahan output smoke/penuh, serta status log GPU diperiksa. Tidak mengulang training penuh karena kode training tidak berubah.
 - [x] Tambahkan notebook VS Code bersama, rekomendasi ekstensi, pencatat runtime dan config smoke terpisah; panduan `docs/06_VSCODE.md`. Docker/Matwona dikeluarkan dari lingkup.
@@ -67,7 +67,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 | #3 | Bagian Fajri selesai; issue tim menunggu tes anggota lain |
 | #47 | Bagian review Fajri selesai; issue tim menunggu review anggota lain |
 | #28 | Todo, eksperimen model lain opsional belum dijalankan |
-| #29 | In Progress: GGUF tervalidasi; akses penerima dan handoff belum terverifikasi |
+| #29 | Done: v1 dipilih, GGUF F16 tervalidasi, 64 file dibagikan privat, checksum cocok, notifikasi Gmail terkirim |
 | #37 | Todo: hasil evaluasi final dan lembar penilaian bersama belum tersedia |
 
 PR #59 memuat lingkungan bersama dan meminta review Alif. `main` menunggu review

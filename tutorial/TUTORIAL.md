@@ -556,7 +556,7 @@ Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llam
 
 ### 3.5 Kendala yang perlu ditangani
 
-Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, tetapi akses privat untuk Anggota 3 belum diberikan. Untuk replikasi lokal, ikuti `docs/06_VSCODE.md`, jalankan Python dari VS Code/WSL dan catat versi runtime aktual. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
+Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, akses reader privat seluruh file sudah diberikan kepada Anggota 3 dan notifikasi Gmail sudah terkirim (12 Desember 2026). Untuk replikasi lokal, ikuti `docs/06_VSCODE.md`, jalankan Python dari VS Code/WSL dan catat versi runtime aktual. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*

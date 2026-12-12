@@ -37,7 +37,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 - [ ] (Opsional) Eksperimen pembanding dengan model lain (Gemma 2 9B / Qwen 2.5 7B); ingat ganti `chat_template` + penanda
 - [x] Pilih kandidat sementara v1 dan catat alasan/perbandingannya di `docs/03_DECISIONS.md`
 - [x] Ekspor dan validasi GGUF F16 v1 (dua shard; Q4_K_M gagal di WSL)
-- [ ] Serahkan GGUF kepada Anggota 3 melalui akses Drive privat; masih menunggu alamat Google penerima
+- [x] Serahkan GGUF kepada Anggota 3: 64 file mendapat akses reader privat, checksum potongan/shard cocok, Gmail terkirim; deploy/HANDOFF_ANGGOTA3.md (#29).
 - [x] Tulis bab **3. Fine-Tuning** di tutorial (hasil WSL dan status Colab dibedakan)
 
 ## Panduan hyperparameter (titik awal)

@@ -10,6 +10,8 @@ Seluruh 63 potongan GGUF dan README sudah diberikan akses **reader privat** kepa
 akun Google milik GitHub `alifitaliano` pada 12 Desember 2026. Kontak ditelusuri dari
 commit publik akun itu pada proyek organisasi yang sama (rujukan ada di manifest).
 Izin setiap file telah dibaca ulang; tidak ada izin publik/domain.
+Notifikasi Gmail berisi seluruh tautan dan langkah lanjut berhasil dikirim kepada
+Anggota 3 pada 12 Desember 2026 (status SENT). Konfirmasi unduhan belum diterima.
 
 Daftar tautan langsung, ukuran dan checksum per potongan:
 [GGUF_HANDOFF.json](GGUF_HANDOFF.json). Buka tautan `files[].url` menggunakan akun

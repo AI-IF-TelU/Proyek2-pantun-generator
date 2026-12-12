@@ -5,6 +5,14 @@ Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa
 
 ## Notebook VS Code bersama (2026-12-12, Anggota 2)
 
+Handoff v1 (12 Desember 2026): pertahankan GGUF F16 dua shard karena ekspor Q4_K_M
+sebelumnya gagal. Semua 63 potongan dan README dibagikan sebagai reader privat kepada
+Anggota 3 setelah kontak ditemukan pada commit GitHub proyek organisasi yang sama.
+Izin setiap file serta checksum Drive per potongan diverifikasi; hasil penyatuan kedua
+shard cocok dengan sumber. Manifest dan petunjuk ada di deploy/. Gmail berhasil terkirim.
+Penyelesaian #29 berarti penyerahan dari pengirim; unduhan penerima dan uji Ollama
+belum diklaim selesai dan dilanjutkan Anggota 3.
+
 Catatan lanjutan 12 Desember 2026: atas permintaan pengguna, jalur utama tim dipindah ke
 notebook VS Code lokal tanpa Docker/Colab wajib. `docs/06_VSCODE.md` menjelaskan kernel
 Windows untuk inspeksi dan Linux/WSL2 GPU untuk training. Smoke test memakai config/output
