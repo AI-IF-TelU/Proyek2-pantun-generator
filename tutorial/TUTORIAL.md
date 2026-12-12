@@ -608,8 +608,8 @@ TODO
 |---|---|---|---|
 | Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
 | Muhammad Fajri (103012300062) | Fine-Tuning Engineer | TODO | 3 |
-| Muhammad Alif Italiano Syaiza (103012400321) | Deployment Specialist | TODO | 4, 5 |
-| Muchammad Izza Haikal Rochman (103012300092) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
+| Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | TODO | 4, 5 |
+| Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
 
 ## 9. Referensi
 - Siallagan, E. A., & Alfina, I. (2023). Poetry Generation for Indonesian Pantun: Comparison Between SeqGAN and GPT-2. *JIKI*, 16(1), 59–67. https://doi.org/10.21609/jiki.v16i1.1113

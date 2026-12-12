@@ -6,9 +6,9 @@
   "format": "GGUF v3 F16",
   "jumlah_tensor": 255,
   "total_byte": 6433688768,
-  "penerima_github": "alifitaliano",
+  "penerima_github": "haikal56",
   "izin": "reader privat per file; diverifikasi 2026-12-12",
-  "sumber_kontak": "https://github.com/AI-IF-TelU/-Proyek1-Music-Generator-/commit/388af968386ac51f0c857f20633d903321ad6068",
+  "sumber_kontak": "https://github.com/AI-IF-TelU/-Proyek1-Music-Generator-/commit/4730635c03f029bef1e7cf90b62a51d962c52f28",
   "shards": [
     {
       "nama": "model-f16-00001-of-00002.gguf",

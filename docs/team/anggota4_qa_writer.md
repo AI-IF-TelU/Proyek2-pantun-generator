@@ -1,6 +1,6 @@
 # Anggota 4 — Technical Writer & QA Engineer
 
-**Nama:** Muchammad Izza Haikal Rochman (103012300092) · **Bobot rubrik terkait:** Kualitas & Struktur Tutorial (25%) + bukti untuk kriteria Demo
+**Nama:** Muhammad Alif Italiano Syaiza (103012400321) · **Bobot rubrik terkait:** Kualitas & Struktur Tutorial (25%) + bukti untuk kriteria Demo
 
 ## Tanggung jawab
 Mengukur kualitas model (sebelum vs sesudah) secara objektif dan menyusun tutorial akhir yang bisa

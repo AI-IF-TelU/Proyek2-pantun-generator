@@ -1,6 +1,6 @@
 # Anggota 3 — Deployment & Integration Specialist
 
-**Nama:** Muhammad Alif Italiano Syaiza (103012400321) · **Bobot rubrik terkait:** Deployment & Demo Sistem (20%)
+**Nama:** Muchammad Izza Haikal Rochman (103012300092) · **Bobot rubrik terkait:** Deployment & Demo Sistem (20%)
 
 ## Tanggung jawab
 Menjalankan model hasil fine-tuning secara lokal di Ollama, membangun UI demo Gradio yang menampilkan

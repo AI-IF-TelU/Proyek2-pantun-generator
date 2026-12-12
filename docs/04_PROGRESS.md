@@ -70,6 +70,14 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 | #29 | Done: v1 dipilih, GGUF F16 tervalidasi, 64 file dibagikan privat, checksum cocok, notifikasi Gmail terkirim |
 | #37 | Todo: hasil evaluasi final dan lembar penilaian bersama belum tersedia |
 
-PR #59 memuat lingkungan bersama dan meminta review Alif. `main` menunggu review
-anggota lain sesuai `docs/05_KOLABORASI.md`. Semua anggota dapat mengambil branch
-`train/runtime-attempt-notes` untuk mencoba Python lokal sebelum PR digabung.
+PR #59 sudah digabung ke main. Pembagian penerima dikoreksi sesuai instruksi pengguna: Haikal Anggota 3, Alif Anggota 4.
+Semua anggota dapat mengambil main untuk menjalankan Python lokal.
+
+
+## Koreksi peran dari pengguna
+
+- Haikal (`haikal56`) adalah Anggota 3, deployment dan penerima handoff GGUF.
+- Alif (`alifitaliano`) adalah Anggota 4, QA dan penulis tutorial.
+- Reader privat Haikal telah diverifikasi pada seluruh 64 file handoff.
+- Penugasan issue terbuka diselaraskan; pekerjaan/kontribusi historis tetap dipertahankan.
+- Notifikasi Gmail handoff ke Haikal dan koreksi peran ke Alif berhasil terkirim (SENT).

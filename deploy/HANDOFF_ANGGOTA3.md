@@ -7,7 +7,7 @@ Alasan pemilihan dan keterbatasan kualitas: `docs/03_DECISIONS.md`.
 ## Akses unduh
 
 Seluruh 63 potongan GGUF dan README sudah diberikan akses **reader privat** kepada
-akun Google milik GitHub `alifitaliano` pada 12 Desember 2026. Kontak ditelusuri dari
+akun Google milik GitHub `haikal56` pada 12 Desember 2026. Kontak ditelusuri dari
 commit publik akun itu pada proyek organisasi yang sama (rujukan ada di manifest).
 Izin setiap file telah dibaca ulang; tidak ada izin publik/domain.
 Notifikasi Gmail berisi seluruh tautan dan langkah lanjut berhasil dikirim kepada
@@ -50,3 +50,8 @@ Validasi pengirim: checksum Drive seluruh 63 potongan cocok dengan file lokal;
 checksum urutan penyatuan kedua shard cocok dengan sumber. Akses reader terverifikasi.
 Ini tidak menyatakan penerima sudah mengunduh atau model sudah lolos pengujian Ollama.
 Log training, kurva, konfigurasi dan notebook/Python lokal tersedia di repo.
+
+Koreksi pembagian peran dari pengguna: Haikal adalah Anggota 3 (deployment),
+Alif adalah Anggota 4 (QA/penulis). Handoff sebelumnya ke Alif dikoreksi; akses
+reader Haikal diverifikasi pada 64 file. Alif tetap memiliki akses untuk QA.
+Notifikasi handoff kepada Haikal dan email koreksi kepada Alif berhasil dikirim (SENT).
