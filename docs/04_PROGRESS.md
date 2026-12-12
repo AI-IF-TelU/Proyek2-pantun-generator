@@ -16,8 +16,8 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Isi nama anggota di README.md dan tutorial — Anggota 4 — 2026-12-01 — dikerjakan Anggota 1
 - [x] Cek manual 50 pantun acak + audit otomatis seluruh data — Anggota 1 — 2026-12-02 — `reports/metrics/cek_manual_data.md`; label tema benar 28/50 (56%)
 - [x] Smoke test runner 30 langkah — Anggota 2 — 2026-12-06 — lokal WSL/RTX 4050, bukan Colab
-- [ ] Jalankan notebook pada runtime Colab T4 sampai smoke test 30 langkah — Anggota 2 — issue #5
-- [ ] Catat versi Unsloth, TRL, dan Transformers yang benar-benar terpasang di Colab — Anggota 2 — issue #6
+- [x] Smoke test VS Code/WSL 30 langkah selesai; log_history_smoke.json; issue #5 (scope lokal disepakati 12 Desember).
+- [x] Catat versi aktual VS Code/WSL; runtime_wsl_vscode.json dan snapshot paket; issue #6.
 - [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 

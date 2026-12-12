@@ -22,7 +22,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 
 ## Checklist
 **Minggu 1**
-- [ ] Notebook Colab jalan: clone → install → `train_unsloth --maks-langkah 30` tanpa error (smoke test lokal WSL berhasil; runtime Colab T4 belum dijalankan)
+- [x] Notebook VS Code/WSL: perintah smoke 30 langkah berhasil (455 detik); log_history_smoke.json; Colab alternatif.
 - [x] Catat versi runtime VS Code/WSL aktual: `reports/training_logs/runtime_wsl_vscode.json` dan snapshot paket; issue #6
 
 **Minggu 2**
