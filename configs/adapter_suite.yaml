@@ -1,9 +1,13 @@
 # Uji eksploratif yang sama untuk kedua adapter; bukan evaluasi final 100 prompt.
 seed: 3407
 generasi:
+  do_sample: true
   max_new_tokens: 120
   temperature: 0.8
   top_p: 0.9
+  top_k: 0
+  repetition_penalty: 1.0
+  num_beams: 1
 kasus:
   - mode: tema
     tema: persahabatan

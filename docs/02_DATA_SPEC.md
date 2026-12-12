@@ -7,14 +7,15 @@ Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
 `reports/training_logs/backup_<eksperimen>.json` memakai `files` dan `shards` dengan
 nama, ukuran byte dan SHA-256 seperti manifest GGUF, tetapi shard adalah arsip tar.gz
 berisi `adapter/` dan `checkpoint/` akhir. Metadata mencatat `kandidat`, `config`,
-`global_step`, `epoch`, `status_training`, `config_sha256`, `log_sha256`. URL Drive dan hasil verifikasi unggah
+`global_step`, `epoch`, `status_training`, `config_sha256`, `log_sha256`, `train_sha256`,
+`val_sha256`. URL Drive dan hasil verifikasi unggah
 ditambahkan setelah unggah selesai. Arsip/potongan tetap berada di models/ (di-ignore).
 Ukuran potongan diatur `configs/backup.yaml`.
 
 `configs/adapter_suite.yaml` berisi kasus tema/sampiran dan parameter generasi bersama,
 tanpa teks prompt instruksi. `pantun.train.uji_adapter` menggunakan build_messages dari
 prompts.py dan menulis `adapter_<eksperimen>.jsonl`: mode, input, raw, pantun, checks,
-latensi_detik, seed, eksperimen. Uji lima kasus tetap eksploratif.
+latensi_detik, seed, eksperimen, generasi, model_dasar. Uji lima kasus tetap eksploratif.
 
 `reports/eval/draft_penilaian_adapter_fajri.csv` memisahkan usulan skor AI dari persetujuan
 Fajri. Kolom `asal_penilaian` dan `disetujui_fajri` wajib dipertahankan; file tersebut

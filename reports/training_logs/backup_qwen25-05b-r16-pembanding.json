@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "nama": "adapter-checkpoint.tar.gz.part01",
+      "byte": 86171491,
+      "sha256": "6a36ac66008fd780b871f206b8eab4ca6800057a1c50f72e5f620e1bdd9e5f23",
+      "url": "https://drive.google.com/file/d/11MyH0cSoyCHhdhQj57QfdoqHYAejkN0K/view?usp=drivesdk",
+      "drive_id": "11MyH0cSoyCHhdhQj57QfdoqHYAejkN0K"
+    }
+  ],
+  "shards": [
+    {
+      "nama": "adapter-checkpoint.tar.gz",
+      "jumlah_bagian": 1,
+      "byte": 86171491,
+      "sha256": "6a36ac66008fd780b871f206b8eab4ca6800057a1c50f72e5f620e1bdd9e5f23"
+    }
+  ],
+  "kandidat": "qwen25-05b-r16-pembanding",
+  "config": "configs/train_qwen05b.yaml",
+  "global_step": 894,
+  "epoch": 2,
+  "status_training": "selesai",
+  "config_sha256": "2e4ea760e5f44f72743dbcbcf9fc5964f7e21257c34995a386617bcc4caa4b6a",
+  "log_sha256": "67c012457fa5735e78fa3cdff098f092a215feb7839284d97a7b2147df127390",
+  "train_sha256": "cc4030a7f3272636d03022bb26b0ba4e4a414073d17bd322c6e9ae4593281d16",
+  "val_sha256": "09181ede0b0a9c6e5b6cd65eef9023246cd3873285bbc0fcc6c6b10712a1471a",
+  "verifikasi_drive": {
+    "ukuran_dan_sha256_cocok": true,
+    "reader_terverifikasi": [
+      "haikal56",
+      "alifitaliano",
+      "tmuhammadsanubari-cell"
+    ],
+    "publik": false
+  }
+}

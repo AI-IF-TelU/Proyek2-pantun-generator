@@ -6,6 +6,10 @@ ditinjau Fajri atas 10 keluaran eksploratif dua adapter Llama terdahulu. Kolom
 penilaian manusia. Untuk mode sampiran, skor tema dikosongkan karena tidak ada
 tema yang diminta secara eksplisit.
 
+Skala usulan draft: 1 tidak sesuai/tidak jelas, 3 sebagian sesuai/dapat dipahami
+dengan masalah, 5 sesuai/jelas; 2 dan 4 berada di antaranya. Skala ini adalah catatan
+eksploratif, bukan pengganti rubrik penilaian final yang disepakati kelompok.
+
 File ini tidak menggantikan `penilaian_manual.csv` final pada issue #37, yang
 memerlukan pasangan keluaran base/ft serta penilaian keempat anggota. Keluaran
 final dan lembar bersama belum ditemukan pada repo/Drive yang diperiksa. Fajri

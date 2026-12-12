@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
 import time
 
 import yaml
@@ -44,14 +43,15 @@ def main() -> None:
             encoded = {k: v.to("cuda") for k, v in encoded.items()}
         mulai = time.perf_counter()
         with torch.inference_mode():
-            out = model.generate(**encoded, do_sample=True, **suite["generasi"])
+            out = model.generate(**encoded, **suite["generasi"])
         teks = tok.decode(out[0][encoded["input_ids"].shape[1]:], skip_special_tokens=True)
         baris, _ = parse_output(teks, mode)
         lengkap = list(kasus.get("sampiran", [])) + baris
         hasil.append({"mode": mode, "input": {k: v for k, v in kasus.items() if k != "mode"},
-                      "raw": teks, "pantun": lengkap, "checks": asdict(cek_pantun(lengkap)),
+                      "raw": teks, "pantun": lengkap, "checks": cek_pantun(lengkap).to_dict(),
                       "latensi_detik": round(time.perf_counter() - mulai, 3),
-                      "seed": suite["seed"], "eksperimen": cfg["nama_eksperimen"]})
+                      "seed": suite["seed"], "eksperimen": cfg["nama_eksperimen"],
+                      "generasi": suite["generasi"], "model_dasar": cfg["model"]["base"]})
         print(f"[ok] {cfg['nama_eksperimen']} {len(hasil)}/{len(suite['kasus'])}", flush=True)
     output = EVAL_OUT / f"adapter_{cfg['nama_eksperimen']}.jsonl"
     write_jsonl(output, hasil)

@@ -60,6 +60,8 @@ def main() -> None:
     log = json.loads(resolve(cfg["output"]["log_history"]).read_text(encoding="utf-8"))
     if log.get("status") != "selesai":
         raise ValueError("Training belum selesai; cadangan penuh tidak dibuat.")
+    if log.get("config") != cfg:
+        raise ValueError("Konfigurasi saat ini berbeda dari konfigurasi pada log training.")
     name = cfg["nama_eksperimen"]
     adapter = resolve(cfg["output"]["folder_lora"]) / name
     folder = resolve(cfg["output"]["folder_checkpoint"]) / name
@@ -71,12 +73,16 @@ def main() -> None:
     _pastikan_penuh(cfg, state)
     if state["global_step"] != max(x.get("step", 0) for x in log["log_history"]):
         raise ValueError("Checkpoint akhir tidak sesuai langkah terakhir log.")
-    manifest = buat_arsip({"adapter": adapter, "checkpoint": final},
+    manifest = buat_arsip({"adapter": adapter, "checkpoint": final,
+                          "train.yaml": resolve(args.config),
+                          "log_history.json": resolve(cfg["output"]["log_history"])},
                           resolve(backup["folder"]) / name, backup["ukuran_bagian_mib"] * 1024 * 1024)
     manifest.update({"kandidat": name, "config": args.config, "global_step": state["global_step"],
                      "epoch": state.get("epoch"), "status_training": log["status"],
                      "config_sha256": hashlib.sha256(resolve(args.config).read_bytes()).hexdigest(),
-                     "log_sha256": hashlib.sha256(resolve(cfg["output"]["log_history"]).read_bytes()).hexdigest()})
+                     "log_sha256": hashlib.sha256(resolve(cfg["output"]["log_history"]).read_bytes()).hexdigest(),
+                     "train_sha256": hashlib.sha256(resolve(cfg["training"]["train_file"]).read_bytes()).hexdigest(),
+                     "val_sha256": hashlib.sha256(resolve(cfg["training"]["val_file"]).read_bytes()).hexdigest()})
     out = TRAIN_LOGS / f"backup_{name}.json"
     write_json(out, manifest)
     print(f"[ok] Cadangan dan checksum dibuat: {out}")
