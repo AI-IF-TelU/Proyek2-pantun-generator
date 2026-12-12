@@ -50,8 +50,24 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - Training berlangsung lokal di WSL dengan RTX 4050 6 GB (bukan Colab); GGUF F16 tervalidasi (dua shard, 255 tensor); 63 potongan kedua shard sudah diunggah ke My Drive; pemberian akses ke Anggota 3 menunggu email Google karena akun Drive bukan Workspace; issue #29 tetap terbuka. Windows native Unsloth/Triton gagal; WSL berhasil dengan toolchain Linux. Evaluasi 5 prompt bersifat eksploratif dan hasil validitas rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) masih harus ditangani Anggota 1 sebelum evaluasi final.
 
 ## Crosscheck Anggota 2 (2026-12-12)
+- [x] Crosscheck lanjutan: tambahkan Run/Debug modul Python langsung pada `.vscode/launch.json`, perbarui alur utama README/tutorial/jobdesc ke VS Code/WSL; #5/#6 terverifikasi Done di Project #1.
 - [x] Tambahkan notebook VS Code bersama, rekomendasi ekstensi, pencatat runtime dan config smoke terpisah; panduan `docs/06_VSCODE.md`. Docker/Matwona dikeluarkan dari lingkup.
 - [x] Smoke test GPU dengan perintah notebook VS Code: 30 langkah, 455 detik, train loss 2,9415, val loss 2,7640; `reports/training_logs/log_history_smoke.json`.
 - [x] Verifikasi pytest pada clone lokal: 37 tes lolos; bagian Fajri dicatat pada issue #3, checklist anggota lain tetap menunggu.
 - [x] Review silang Bab 2 tutorial: menemukan keluaran pytest contoh yang usang (24 tes); diperbarui agar mencerminkan verifikasi 37 tes dan tidak mengunci jumlah tes. Bagian Fajri dicatat pada issue #47.
 - [ ] Penilaian manual model oleh Fajri: belum dapat dinilai karena output evaluasi final base/ft dan lembar penilaian bersama dari Anggota 4 belum tersedia (issue #37).
+
+## Audit backlog akun Fajri (2026-12-12)
+
+| Issue | Status yang didukung bukti |
+|---|---|
+| #5, #6, #16, #17, #18, #19, #27, #30 | Done: notebook/Python lokal, versi, training dan laporan tersedia |
+| #3 | Bagian Fajri selesai; issue tim menunggu tes anggota lain |
+| #47 | Bagian review Fajri selesai; issue tim menunggu review anggota lain |
+| #28 | Todo, eksperimen model lain opsional belum dijalankan |
+| #29 | In Progress: GGUF tervalidasi; akses penerima dan handoff belum terverifikasi |
+| #37 | Todo: hasil evaluasi final dan lembar penilaian bersama belum tersedia |
+
+PR #59 memuat lingkungan bersama dan meminta review Alif. `main` menunggu review
+anggota lain sesuai `docs/05_KOLABORASI.md`. Semua anggota dapat mengambil branch
+`train/runtime-attempt-notes` untuk mencoba Python lokal sebelum PR digabung.

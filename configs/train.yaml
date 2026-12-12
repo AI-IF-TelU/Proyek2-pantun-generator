@@ -1,4 +1,4 @@
-# Config fine-tuning (dijalankan di Colab / GPU). Pemilik: Anggota 2.
+# Config fine-tuning (VS Code pada Linux/WSL GPU). Pemilik: Anggota 2.
 # Setiap eksperimen: ubah `nama_eksperimen`, catat hasilnya di docs/03_DECISIONS.md.
 
 nama_eksperimen: llama32-3b-r16-v1

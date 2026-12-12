@@ -36,6 +36,7 @@ docs/\[CAK4KBB3 2026-1\] Panduan Proyek 2 - Local LLM.docx
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+!.vscode/launch.json
 .idea/
 .DS_Store
 .claude/settings.local.json

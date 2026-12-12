@@ -38,7 +38,7 @@ Tujuannya agar pembaca langsung tahu apa yang akan mereka buat.
 - 1.2 Kenapa LLM biasa kesulitan membuat pantun → tampilkan contoh output model dasar
 - 1.3 Apa itu fine-tuning, LoRA, QLoRA (penjelasan singkat + diagram)
 - 1.4 Arsitektur sistem → diagram dari `docs/01_ARCHITECTURE.md`
-- 1.5 Kebutuhan: akun Google (Colab), laptop dengan RAM ≥ 8 GB, Python 3.10+, Git, Ollama
+- 1.5 Kebutuhan: VS Code, Python 3.10+, Git, Ollama; Linux/WSL2 dan GPU NVIDIA untuk training
 
 TODO
 
@@ -489,16 +489,20 @@ Model dasar adalah `unsloth/Llama-3.2-3B-Instruct`, dengan template chat keluarg
 
 `r` mengatur kapasitas adapter LoRA, sedangkan `alpha` mengatur skala kontribusinya. Titik awal keduanya 16 untuk tugas format dan gaya yang sempit.
 
-### 3.2 Jalankan notebook di Colab
+### 3.2 Jalankan Python di VS Code/WSL
 
 **Jalur lokal tim (12 Desember 2026):** gunakan `notebooks/finetune_vscode.ipynb`
 dan [panduan VS Code](../docs/06_VSCODE.md). Kode, config, data dan laporan dibagikan
 melalui repo; Docker tidak diperlukan. Jalur Colab di bawah menjadi alternatif.
 
-Buka `notebooks/finetune_colab.ipynb` di Google Colab. Pilih **Runtime → Change runtime type → T4 GPU**, lalu jalankan sel berurutan. Notebook meng-clone repo, memasang `requirements-train.txt`, memeriksa `train.jsonl` dan `val.jsonl`, lalu menjalankan uji coba 30 langkah sebelum training penuh.
+Buka repo di VS Code (Remote WSL/Linux untuk training), pasang paket sesuai panduan,
+lalu pilih interpreter lingkungan GPU. Modul Python ada di `src/pantun/train/` dan
+konfigurasi Run/Debug bersama ada di `.vscode/launch.json`. Jalankan **Pantun: catat
+versi runtime**, kemudian **Pantun: uji GPU 30 langkah**. Setelah berhasil, jalankan
+training penuh. Notebook `notebooks/finetune_vscode.ipynb` memanggil modul yang sama.
 
 ```bash
-python -m pantun.train.train_unsloth --maks-langkah 30
+python -m pantun.train.train_unsloth --config configs/train_smoke.yaml --maks-langkah 30
 python -m pantun.train.train_unsloth
 python -m pantun.train.plot_loss
 python -m pantun.train.coba_lora --tema persahabatan --n 3
@@ -506,7 +510,7 @@ python -m pantun.train.coba_lora --sampiran "Pergi ke pasar membeli tomat," "Jan
 python -m pantun.train.export_gguf
 ```
 
-Training menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `reports/training_logs/log_history.json`. Grafik disimpan sebagai `reports/figures/kurva_loss.png`. Ekspor membuat GGUF `q4_k_m` di `models/gguf/llama32-3b-r16-v1/`. Simpan folder model, log, dan grafik ke Drive sebelum sesi Colab berakhir. Catat versi paket dengan `pip show unsloth trl transformers`.
+Training penuh menyimpan adapter ke `models/lora/llama32-3b-r16-v1/` dan log ke `reports/training_logs/log_history.json`. Smoke test memakai nama `llama32-3b-r16-smoke` dan `log_history_smoke.json`. Grafik ada di `reports/figures/kurva_loss.png`. Ekspor memakai kuantisasi dari config; hasil F16 terdahulu dan kegagalan Q4_K_M dijelaskan di bawah. Cadangkan bobot ke penyimpanan model tim; commit log, grafik dan versi runtime melalui PR.
 
 Runner menulis status `berjalan` sebelum training dan status `selesai` atau `gagal` setelahnya. Ekspor GGUF hanya diteruskan jika log menunjukkan training selesai; log yang hilang atau masih berjalan ditolak agar checkpoint parsial tidak diekspor.
 
@@ -547,7 +551,7 @@ Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llam
 
 ### 3.5 Kendala yang perlu ditangani
 
-Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, tetapi akses privat untuk Anggota 3 belum diberikan. Untuk replikasi Colab, jalankan notebook dan catat versi runtime yang benar-benar terpasang. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
+Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, tetapi akses privat untuk Anggota 3 belum diberikan. Untuk replikasi lokal, ikuti `docs/06_VSCODE.md`, jalankan Python dari VS Code/WSL dan catat versi runtime aktual. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*

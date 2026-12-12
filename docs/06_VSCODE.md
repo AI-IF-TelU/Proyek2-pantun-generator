@@ -24,7 +24,31 @@ gunakan kernel WSL GPU untuk training. Lingkungan terukur dicatat dalam
 `reports/training_logs/runtime_wsl_vscode.json` dan `requirements-wsl-vscode.txt`.
 Data processed dan log dua eksperimen sudah di Git sehingga dapat diakses semua anggota.
 
-## Training pada Linux atau WSL2 dengan GPU NVIDIA
+## Menjalankan file Python langsung dari VS Code
+
+Kode utama berada di `src/pantun/train/`: `train_unsloth.py`, `runtime_info.py`,
+`plot_loss.py`, `coba_lora.py`, dan `export_gguf.py`. Semuanya masuk Git.
+Notebook hanya pemanggil; anggota boleh memakai Python langsung tanpa membuka notebook.
+
+Setelah instalasi paket editable, pilih **Python: Select Interpreter**, lalu buka
+**Run and Debug**. Pilih konfigurasi `Pantun: catat versi runtime`, `Pantun: uji GPU
+30 langkah`, `Pantun: training penuh`, `Pantun: kurva loss`, atau `Pantun: ekspor GGUF`.
+Konfigurasi bersama ada di `.vscode/launch.json` dan memakai interpreter yang dipilih.
+Gunakan **Run Without Debugging** (Ctrl+F5) untuk proses training biasa.
+Training/ekspor harus dijalankan dari jendela Remote WSL/Linux dengan interpreter GPU;
+Windows native dapat digunakan untuk runtime, tes dan kurva.
+
+Perintah terminal yang setara dari root repo:
+
+```bash
+python -m pantun.train.runtime_info
+python -m pantun.train.train_unsloth --config configs/train_smoke.yaml --maks-langkah 30
+python -m pantun.train.train_unsloth
+python -m pantun.train.plot_loss
+python -m pantun.train.export_gguf
+```
+
+## Menyiapkan kernel dan interpreter GPU
 
 Di Windows, buka repo lewat ekstensi WSL (`WSL: Reopen Folder in WSL`). Gunakan distro
 yang sehat, misalnya Ubuntu-Pantun pada laptop Fajri. Jangan memilih distro proyek lain.

@@ -10,7 +10,7 @@ flowchart LR
         L --> B[build_jsonl.py<br/>split 80/10/10 · 2 mode]
         B --> AN[analyze.py<br/>statistik & grafik]
     end
-    subgraph A2[Anggota 2 · Colab T4]
+    subgraph A2[Anggota 2 - VS Code/WSL GPU]
         B -->|train/val.jsonl| T[train_unsloth.py<br/>QLoRA r=16]
         T --> PL[plot_loss.py]
         T --> E[export_gguf.py<br/>q4_k_m]

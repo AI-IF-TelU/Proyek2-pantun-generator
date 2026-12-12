@@ -3,7 +3,7 @@
 **Nama:** Muhammad Fajri (103012300062) · **Bobot rubrik terkait:** Proses Fine-Tuning & Teknis AI (25%)
 
 ## Tanggung jawab
-Melatih model dengan QLoRA (Unsloth) di Colab, memantau loss, memilih hyperparameter dengan alasan yang jelas,
+Melatih model dengan QLoRA (Unsloth) di VS Code/WSL Linux GPU, memantau loss, memilih hyperparameter dengan alasan yang jelas,
 dan menghasilkan file GGUF untuk Anggota 3.
 
 ## File yang kamu miliki
@@ -11,7 +11,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 |---|---|
 | `configs/train.yaml` | model dasar, LoRA, hyperparameter |
 | `src/pantun/train/*.py` | train_unsloth, plot_loss, coba_lora, export_gguf |
-| `notebooks/finetune_colab.ipynb` | pemanggil di Colab (tanpa logika) |
+| `notebooks/finetune_vscode.ipynb`, `.vscode/launch.json` | pemanggil Python lokal bersama (tanpa logika training) |
 | `requirements-train.txt` | dependensi GPU |
 | `reports/training_logs/`, `reports/figures/kurva_loss.png` | bukti training |
 
@@ -27,7 +27,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 
 **Minggu 2**
 - [x] Training penuh eksperimen #1 (config default) selesai di WSL; log tersimpan di `reports/training_logs/log_history.json`
-- [ ] Simpan checkpoint/adapter training penuh #1 ke Drive untuk persistensi sesi Colab
+- [ ] Cadangkan checkpoint/adapter training penuh #1 ke penyimpanan model tim untuk akses lintas laptop
 - [x] `plot_loss` → simpan kurva v1 (`reports/figures/kurva_loss_v1.png`)
 - [x] `coba_lora` untuk 3 tema + 2 sampiran; output tersimpan untuk perbandingan di `reports/eval/`
 - [x] Isi tabel eksperimen di `docs/03_DECISIONS.md`
@@ -53,7 +53,7 @@ Tanda bahaya: val loss naik sementara train loss terus turun (overfitting), atau
 
 ## Isi wajib bab tutorial kamu
 - Kenapa memilih QLoRA dan model ini (VRAM, kecepatan)
-- Langkah Colab dengan screenshot (pilih GPU, instalasi, output training)
+- Langkah VS Code/WSL dengan screenshot (pilih interpreter GPU, instalasi, output training)
 - Penjelasan setiap hyperparameter di `train.yaml`
 - **Kurva loss** dan interpretasinya
 - Tabel perbandingan eksperimen
@@ -67,4 +67,4 @@ Tanda bahaya: val loss naik sementara train loss terus turun (overfitting), atau
 
 ## Prompt awal untuk AI agent
 > "Aku Anggota 2 (Fine-Tuning Engineer). Baca AGENTS.md, configs/train.yaml, dan docs/team/anggota2_finetuning_engineer.md.
-> Ini output error/log dari Colab: [tempel]. Bantu aku memperbaikinya."
+> Ini output error/log dari VS Code/WSL: [tempel]. Bantu aku memperbaikinya."

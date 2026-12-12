@@ -7,7 +7,7 @@ sebelum membantu proyek ini. Manusia juga boleh membacanya; isinya adalah aturan
 
 Tugas kelompok mata kuliah: **fine-tuning Local LLM untuk membuat pantun Indonesia**
 (4 baris, rima a-b-a-b, 8–12 suku kata per baris). Model dilatih dengan QLoRA (Unsloth)
-di Colab, diekspor ke GGUF, dijalankan lokal dengan Ollama, lalu didemokan dengan Gradio
+di VS Code/WSL Linux GPU, diekspor ke GGUF, dijalankan lokal dengan Ollama, lalu didemokan dengan Gradio
 dalam tampilan **sebelum vs sesudah fine-tuning**. Hasil akhirnya adalah **tutorial yang bisa direplikasi**.
 
 Dua mode:
@@ -41,7 +41,7 @@ src/pantun/         Paket Python (semua logika ada di sini)
   eval/             ollama_client, generate (base/ft) → score
   deploy/           make_modelfile (GGUF + SYSTEM prompt → deploy/Modelfile)
   app/              gradio_app (demo berdampingan)
-notebooks/          finetune_colab.ipynb: hanya memanggil modul src/, tanpa logika
+notebooks/          finetune_vscode.ipynb: hanya memanggil modul src/, tanpa logika
 tests/              pytest, tanpa GPU dan tanpa internet
 data/               raw/ & interim/ (di-ignore), processed/ & eval/ (di-commit)
 models/             adapter LoRA & GGUF (di-ignore, terlalu besar untuk Git)
@@ -95,8 +95,8 @@ python -m pantun.eval.generate --tag base   # lalu --tag ft
 python -m pantun.eval.score
 python -m pantun.app.gradio_app
 
-# Colab (GPU): lihat notebooks/finetune_colab.ipynb
-python -m pantun.train.train_unsloth --maks-langkah 30   # uji coba
+# VS Code/WSL (GPU): lihat docs/06_VSCODE.md
+python -m pantun.train.train_unsloth --config configs/train_smoke.yaml --maks-langkah 30
 python -m pantun.train.train_unsloth
 python -m pantun.train.plot_loss
 python -m pantun.train.export_gguf
