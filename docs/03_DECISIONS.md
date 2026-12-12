@@ -3,6 +3,25 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+## Notebook VS Code bersama (2026-12-12, Anggota 2)
+
+Handoff v1 (12 Desember 2026): pertahankan GGUF F16 dua shard karena ekspor Q4_K_M
+sebelumnya gagal. Semua 63 potongan dan README dibagikan sebagai reader privat kepada
+Anggota 3 setelah kontak ditemukan pada commit GitHub proyek organisasi yang sama.
+Izin setiap file serta checksum Drive per potongan diverifikasi; hasil penyatuan kedua
+shard cocok dengan sumber. Manifest dan petunjuk ada di deploy/. Gmail berhasil terkirim.
+Penyelesaian #29 berarti penyerahan dari pengirim; unduhan penerima dan uji Ollama
+belum diklaim selesai dan dilanjutkan Anggota 3.
+
+Catatan lanjutan 12 Desember 2026: atas permintaan pengguna, jalur utama tim dipindah ke
+notebook VS Code lokal tanpa Docker/Colab wajib. `docs/06_VSCODE.md` menjelaskan kernel
+Windows untuk inspeksi dan Linux/WSL2 GPU untuk training. Smoke test memakai config/output
+terpisah dari training penuh. Tes memastikan path tetap merujuk root repo ketika modul
+dipanggil dari direktori lain. Versi paket aktual disimpan oleh
+`pantun.train.runtime_info`. Verifikasi 12 Desember: sel notebook CPU berjalan pada kernel
+Jupyter Windows (38 tes), perintah smoke GPU 30 langkah berhasil di WSL dengan train loss
+2,9415 dan val loss 2,7640 (455 detik). Hasil smoke memverifikasi jalur eksekusi, bukan kualitas akhir model.
+
 ## Validasi status training sebelum ekspor (2026-12-11, Anggota 2)
 
 Keputusan: tulis status `berjalan` ke log sebelum `trainer.train()`, simpan status `selesai` atau `gagal` setelah proses, dan tolak ekspor GGUF jika log tidak ada atau belum berstatus `selesai`. Argumen `--maks-langkah` menerima `-1` untuk training penuh atau bilangan positif untuk smoke test; nilai nol/negatif lain ditolak.

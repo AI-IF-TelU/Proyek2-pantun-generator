@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pantun: catat versi runtime",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pantun.train.runtime_info",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Pantun: uji GPU 30 langkah",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pantun.train.train_unsloth",
+      "args": ["--config", "configs/train_smoke.yaml", "--maks-langkah", "30"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Pantun: training penuh",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pantun.train.train_unsloth",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Pantun: kurva loss",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pantun.train.plot_loss",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Pantun: ekspor GGUF",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pantun.train.export_gguf",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

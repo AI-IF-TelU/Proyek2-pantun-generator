@@ -7,7 +7,7 @@ sebelum membantu proyek ini. Manusia juga boleh membacanya; isinya adalah aturan
 
 Tugas kelompok mata kuliah: **fine-tuning Local LLM untuk membuat pantun Indonesia**
 (4 baris, rima a-b-a-b, 8–12 suku kata per baris). Model dilatih dengan QLoRA (Unsloth)
-di Colab, diekspor ke GGUF, dijalankan lokal dengan Ollama, lalu didemokan dengan Gradio
+di VS Code/WSL Linux GPU, diekspor ke GGUF, dijalankan lokal dengan Ollama, lalu didemokan dengan Gradio
 dalam tampilan **sebelum vs sesudah fine-tuning**. Hasil akhirnya adalah **tutorial yang bisa direplikasi**.
 
 Dua mode:
@@ -21,6 +21,7 @@ Dua mode:
 3. `docs/04_PROGRESS.md`: posisi proyek sekarang dan apa yang belum selesai.
 4. Jika kamu membantu anggota tertentu: `docs/team/anggotaN_*.md` milik anggota itu.
 5. Sesuai kebutuhan: `docs/01_ARCHITECTURE.md`, `docs/02_DATA_SPEC.md`, `docs/03_DECISIONS.md`.
+6. Untuk notebook lokal tim: `docs/06_VSCODE.md` dan `notebooks/finetune_vscode.ipynb`.
 
 Kalau pengguna tidak menyebut dirinya anggota ke berapa, tanyakan sebelum mengubah file milik orang lain.
 
@@ -40,7 +41,7 @@ src/pantun/         Paket Python (semua logika ada di sini)
   eval/             ollama_client, generate (base/ft) → score
   deploy/           make_modelfile (GGUF + SYSTEM prompt → deploy/Modelfile)
   app/              gradio_app (demo berdampingan)
-notebooks/          finetune_colab.ipynb: hanya memanggil modul src/, tanpa logika
+notebooks/          finetune_vscode.ipynb: hanya memanggil modul src/, tanpa logika
 tests/              pytest, tanpa GPU dan tanpa internet
 data/               raw/ & interim/ (di-ignore), processed/ & eval/ (di-commit)
 models/             adapter LoRA & GGUF (di-ignore, terlalu besar untuk Git)
@@ -94,8 +95,8 @@ python -m pantun.eval.generate --tag base   # lalu --tag ft
 python -m pantun.eval.score
 python -m pantun.app.gradio_app
 
-# Colab (GPU): lihat notebooks/finetune_colab.ipynb
-python -m pantun.train.train_unsloth --maks-langkah 30   # uji coba
+# VS Code/WSL (GPU): lihat docs/06_VSCODE.md
+python -m pantun.train.train_unsloth --config configs/train_smoke.yaml --maks-langkah 30
 python -m pantun.train.train_unsloth
 python -m pantun.train.plot_loss
 python -m pantun.train.export_gguf
@@ -105,9 +106,11 @@ python -m pantun.train.export_gguf
 ## Lingkungan
 
 - Laptop anggota: Windows/macOS/Linux, Python ≥ 3.10, Ollama. Umumnya **tidak ada GPU NVIDIA**.
-- Training: Google Colab T4 (16 GB VRAM). Sesi bisa putus, jadi simpan hasil ke Google Drive.
-- Agent **tidak bisa** menjalankan training atau Ollama di sandbox-nya sendiri. Untuk tahap itu,
-  tulis kodenya, uji bagian yang bisa diuji, lalu minta pengguna menjalankan dan menempelkan outputnya.
+- Training utama sejak arahan pengguna 12 Desember 2026: VS Code pada Linux/WSL2 dengan GPU NVIDIA.
+  Colab T4 menjadi alternatif. Docker tidak diperlukan; jangan mengubah Docker proyek lain.
+- Agent boleh menjalankan training pada host pengguna jika GPU dan lingkungan terverifikasi serta
+  pengguna mengizinkannya. Jangan mengklaim hasil GPU dari tes CPU atau validasi sintaks.
+  Jika host tidak menyediakan GPU, siapkan kode dan minta hasil eksekusi dari anggota yang memiliki GPU.
 
 ## Definisi "selesai" untuk sebuah perubahan
 

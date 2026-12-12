@@ -1,4 +1,4 @@
-# Untuk Colab / mesin GPU (training & ekspor GGUF).
+# Untuk VS Code pada Linux/WSL GPU (training & ekspor GGUF).
 # Unsloth otomatis memasang versi torch, transformers, trl, peft, dan datasets yang cocok.
 # Jika instalasi gagal, ikuti petunjuk terbaru di https://docs.unsloth.ai/get-started/installing-+-updating
 unsloth

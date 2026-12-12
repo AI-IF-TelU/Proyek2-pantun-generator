@@ -1,0 +1,4 @@
+# Lingkungan notebook bersama; dependensi training dipasang terpisah pada Linux GPU.
+-r requirements.txt
+ipykernel>=6.29,<7
+nbformat>=5.10,<6

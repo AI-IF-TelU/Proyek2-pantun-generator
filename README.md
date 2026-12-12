@@ -24,7 +24,7 @@ dan didemokan dalam tampilan **sebelum vs sesudah fine-tuning**.
 
 ```
 Sampiran (7.880 pantun) → bersihkan & filter → label tema → JSONL chat
-      → QLoRA di Colab (Unsloth) → GGUF → Ollama → evaluasi & demo Gradio
+      → QLoRA di VS Code/WSL (Unsloth) → GGUF → Ollama → evaluasi & demo Gradio
 ```
 Detail: [docs/01_ARCHITECTURE.md](docs/01_ARCHITECTURE.md)
 
@@ -44,7 +44,11 @@ python -m pantun.data.build_jsonl
 python -m pantun.data.analyze
 ```
 
-Training: buka `notebooks/finetune_colab.ipynb` di Google Colab (GPU T4).
+Training dan pemeriksaan hasil bersama: buka `notebooks/finetune_vscode.ipynb` di VS Code.
+Kode Python langsung tersedia di `src/pantun/train/`; pilih konfigurasi **Pantun** pada
+panel **Run and Debug** untuk menjalankannya tanpa notebook.
+Ikuti [panduan lingkungan tim](docs/06_VSCODE.md). Docker tidak diperlukan; training memakai Linux/WSL2 dengan GPU NVIDIA.
+`notebooks/finetune_colab.ipynb` tersedia sebagai alternatif Colab.
 Deploy & demo: lihat [deploy/README.md](deploy/README.md).
 
 ## Bekerja dengan AI agent

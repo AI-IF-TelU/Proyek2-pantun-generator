@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-*/
+unsloth_compiled_cache/
 venv/
 .pytest_cache/
 .ruff_cache/
@@ -30,6 +32,11 @@ docs/\[CAK4KBB3 2026-1\] Panduan Proyek 2 - Local LLM.docx
 .env
 *.key
 .vscode/
+!.vscode/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
 .idea/
 .DS_Store
 .claude/settings.local.json

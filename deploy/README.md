@@ -1,3 +1,10 @@
+# Handoff kandidat Anggota 2
+
+File model privat beserta tautan unduh dan checksum tersedia melalui
+[petunjuk Anggota 3](HANDOFF_ANGGOTA3.md) dan [manifest](GGUF_HANDOFF.json).
+Gunakan `python -m pantun.deploy.restore_gguf --bagian <folder-unduhan>` untuk
+menyatukan potongan sebelum melanjutkan deployment berikutnya.
+
 # deploy/ — Menjalankan model secara lokal
 
 Pemilik: Anggota 3. File `Modelfile` di folder ini **dibuat otomatis**, jangan diedit manual.
