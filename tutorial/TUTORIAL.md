@@ -90,8 +90,10 @@ python -m pytest -q
 Output yang diharapkan di baris terakhir:
 
 ```
-24 passed in 0.12s
+37 passed
 ```
+
+Jumlah tes dapat bertambah seiring pengembangan. Pada verifikasi 12 Desember 2026, hasilnya `37 passed`.
 
 `pip install -e .` memasang folder `src/pantun` sebagai paket. Dengan begitu perintah seperti
 `python -m pantun.data.clean` bisa dijalankan dari root repo. Tes (`pytest`) tidak butuh GPU maupun internet,
