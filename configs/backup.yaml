@@ -1,0 +1,3 @@
+# Batas potongan di bawah batas unggah connector Drive 100 MiB.
+ukuran_bagian_mib: 99
+folder: models/backups

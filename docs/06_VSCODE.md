@@ -97,3 +97,31 @@ Perintah smoke dari notebook telah dijalankan di WSL: 30 langkah, evaluasi 1.018
 `reports/training_logs/log_history_smoke.json`; adapter smoke tersimpan lokal di models/lora/.
 Cache model lengkap Windows digunakan dari WSL untuk menghindari unduh ulang; lokasi cache
 khusus laptop diatur pada kernelspec lokal dan tidak ditanam dalam notebook bersama.
+
+## Cadangan penuh dan eksperimen tambahan Fajri
+
+`configs/train_replikasi.yaml` menghasilkan adapter penuh baru dengan konfigurasi v1
+dan nama/output terpisah. Ini bukan checkpoint historis v1. Pembanding kecil memakai
+`configs/train_qwen05b.yaml`. Setelah masing-masing training selesai:
+
+```bash
+python -m pantun.train.backup_adapter --config configs/train_replikasi.yaml
+python -m pantun.train.uji_adapter --config configs/train_replikasi.yaml
+python -m pantun.train.plot_loss --config configs/train_replikasi.yaml --output reports/figures/kurva_loss_replikasi.png
+```
+
+Ganti config/nama output untuk Qwen. Arsip dan potongan cadangan ada di models/backups/;
+manifest berchecksum ada di reports/training_logs/backup_<eksperimen>.json. URL hanya
+ditambahkan setelah unggah terverifikasi. Arsip memuat adapter dan checkpoint akhir
+(termasuk optimizer/scheduler), tetapi bobot dasar masih perlu diunduh dari model asal.
+Pemeriksaan langkah penuh di backup_adapter memakai kontrak satu GPU proyek ini.
+Untuk memulihkan, unduh seluruh potongan dengan nama asli, lalu jalankan penyatu:
+
+```bash
+python -m pantun.deploy.restore_gguf --manifest reports/training_logs/backup_<eksperimen>.json --bagian <folder-unduhan> --output models/backups/pulih
+tar -xzf models/backups/pulih/adapter-checkpoint.tar.gz -C models/backups/pulih
+```
+
+Penyatu memverifikasi ukuran dan SHA-256 sebelum menulis arsip. Restore tersebut
+menghasilkan folder adapter/ dan checkpoint/; jangan menyamakan bobot replikasi baru
+dengan GGUF historis yang telah diserahkan untuk deployment.

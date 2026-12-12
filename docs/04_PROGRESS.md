@@ -50,6 +50,10 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split perlu ditangani Anggota 1 sebelum skor final. Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
 
 ## Crosscheck Anggota 2 (2026-12-12)
+- [ ] Tindak lanjut cadangan penuh: adapter historis belum ditemukan; run replikasi konfigurasi v1 sedang dijalankan dengan log/nama baru. Backup hanya dicentang setelah run penuh selesai dan arsip tersimpan/terverifikasi di Drive.
+- [ ] Eksperimen model pembanding #28: Qwen2.5 0.5B, 2 epoch, batch efektif 16; proses aktual dijalankan. Hasil dicatat setelah selesai.
+- [x] Siapkan draft catatan AI 10 sampel adapter untuk ditinjau Fajri; ini bukan penilaian manusia/final #37. Bahan final base/ft dan lembar dari Alif belum tersedia.
+- [x] Rapikan bagian Fajri di Bab 3: handoff ke Haikal selesai, Python/WSL menjadi jalur utama, kontribusi Fajri serta troubleshooting training ditulis berdasarkan bukti.
 - [x] Handoff #29 selesai: akses reader privat 64 file untuk Anggota 3 dibaca ulang; checksum Drive 63 potongan dan penyatuan dua shard cocok. Notifikasi Gmail berhasil terkirim (SENT). Panduan: deploy/HANDOFF_ANGGOTA3.md. Konfirmasi unduh/Ollama dilakukan Anggota 3.
 - [x] Crosscheck lanjutan: tambahkan Run/Debug modul Python langsung pada `.vscode/launch.json`, perbarui alur utama README/tutorial/jobdesc ke VS Code/WSL; #5/#6 terverifikasi Done di Project #1.
 - [x] Crosscheck dari checkout Git terpisah: 38 tes lolos, root menunjuk checkout tersebut, lima konfigurasi Run/Debug dan seluruh modul Python terikut Git. Format notebook, sintaks sel, pemisahan output smoke/penuh, serta status log GPU diperiksa. Tidak mengulang training penuh karena kode training tidak berubah.

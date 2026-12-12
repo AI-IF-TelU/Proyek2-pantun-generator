@@ -3,6 +3,35 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+## Tindak lanjut artefak Fajri: replikasi dan pembanding kecil
+
+Adapter/checkpoint penuh historis v1 belum ditemukan pada clone proyek, home WSL atau
+Drive yang diperiksa. GGUF historis dan checksum handoff tetap tersedia. Adapter smoke
+30 langkah bukan pengganti adapter training penuh. Karena itu dibuat run replikasi
+`llama32-3b-r16-replikasi` memakai konfigurasi v1, 2 epoch, dengan output dan log baru.
+Hasil baru tidak boleh disebut checkpoint asli v1 atau disamakan bobotnya dengan GGUF lama.
+
+Eksperimen opsional #28 dijalankan memakai Qwen2.5 0.5B Instruct 4-bit agar sesuai GPU
+6 GB. Sumber: https://huggingface.co/unsloth/Qwen2.5-0.5B-Instruct-unsloth-bnb-4bit.
+Konfigurasi: `configs/train_qwen05b.yaml`, template qwen-2.5 dan penanda giliran Qwen;
+dataset, epoch, LR dan batch efektif mengikuti v1. Microbatch Qwen memakai 4 dan
+akumulasi 4 (batch efektif 16), sedangkan Llama 1 dan 16. Pilot microbatch Qwen 1
+dihentikan sebelum selesai karena overhead; tidak dilaporkan sebagai eksperimen penuh.
+Kandidat deployment tetap Llama;
+template Ollama global tidak diubah karena Qwen hanya pembanding eksperimen.
+Run Qwen dibatasi allocator 30% dan berjalan bersama run replikasi; durasi/latensi
+tidak boleh digunakan sebagai perbandingan kecepatan yang adil. Validation loss lintas
+tokenizer juga tidak dibandingkan langsung sebagai ukuran kualitas.
+
+Kedua adapter diuji dengan set 3 tema + 2 sampiran, seed dan generasi yang sama di
+`configs/adapter_suite.yaml`. Sampel kecil tetap eksploratif. `backup_adapter` hanya
+mencadangkan training berstatus selesai beserta checkpoint langkah akhir yang sesuai log.
+Status dan tautan cadangan dicatat setelah eksekusi serta unggah benar-benar selesai.
+
+Penilaian manual final #37 memerlukan keluaran base/ft dan lembar bersama dari Alif.
+Draft catatan AI atas sepuluh keluaran adapter lama disimpan terpisah, tanpa mengisi
+nama Fajri sebagai penilai manusia atau menandai penilaian final selesai.
+
 ## Notebook VS Code bersama (2026-12-12, Anggota 2)
 
 Handoff v1 (12 Desember 2026): pertahankan GGUF F16 dua shard karena ekspor Q4_K_M

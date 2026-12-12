@@ -481,7 +481,7 @@ training (Bab 3), langkah-langkah di bab ini tidak wajib dijalankan ulang.
 ## 3. Fine-Tuning dengan QLoRA
 *Pemilik: Anggota 2 (Muhammad Fajri, 103012300062)*
 
-> Eksperimen Anggota 2 sudah dijalankan secara lokal di WSL dengan RTX 4050 6 GB, bukan di Colab. Log, kurva loss, evaluasi adapter, dan GGUF F16 tersedia sebagaimana dirangkum di bawah. Notebook Colab sudah disiapkan, tetapi belum dieksekusi pada runtime Colab T4; versi paket Colab dan hasil smoke test khusus Colab belum tersedia.
+> Training dan smoke test dijalankan secara lokal di VS Code/WSL dengan RTX 4050 6 GB. Kode, konfigurasi, log dan kurva berada di repo; bobot disimpan terpisah. Bukti smoke test terbaru: 30 langkah, status selesai, 455 detik. Colab tidak menjadi syarat eksekusi.
 
 ### 3.1 Mengapa QLoRA dan Llama 3.2 3B
 
@@ -498,7 +498,7 @@ atau tidak lengkap ditolak dan file hasil yang sudah ada tidak ditimpa.
 
 **Jalur lokal tim (12 Desember 2026):** gunakan `notebooks/finetune_vscode.ipynb`
 dan [panduan VS Code](../docs/06_VSCODE.md). Kode, config, data dan laporan dibagikan
-melalui repo; Docker tidak diperlukan. Jalur Colab di bawah menjadi alternatif.
+melalui repo; Docker dan Colab tidak diperlukan untuk jalur lokal ini.
 
 Buka repo di VS Code (Remote WSL/Linux untuk training), pasang paket sesuai panduan,
 lalu pilih interpreter lingkungan GPU. Modul Python ada di `src/pantun/train/` dan
@@ -531,7 +531,7 @@ Kurva v2:
 
 Uji eksploratif dengan seed 3407 pada 3 tema dan 2 sampiran menghasilkan 1/5 pantun valid untuk v1 dan 0/5 untuk v2 menurut `rules.py`. Kandidat sementara adalah v1, tetapi hasil ini belum memenuhi sasaran dan lima prompt tidak cukup untuk klaim kualitas umum. Hasil lengkap ada di `reports/eval/adapter_llama32-3b-r16-v1.jsonl` dan `adapter_llama32-3b-r16-lr1e4-v2.jsonl`. Kurva loss v1 ditampilkan di bawah; loss validasi relatif datar dari epoch 1 ke 2. Rima dicek dari ejaan dan merupakan perkiraan. Duplikasi sampiran lintas split (21 train-val, 31 train-test) harus ditangani sebelum metrik evaluasi final ditafsirkan.
 
-Ekspor Q4_K_M gagal di WSL karena quantizer prebuilt llama.cpp tidak dapat dijalankan dan installer otomatis gagal. Sebagai fallback, converter resmi llama.cpp menghasilkan GGUF F16 dalam dua shard: `model-f16-00001-of-00002.gguf` (3.967.111.840 byte) dan `model-f16-00002-of-00002.gguf` (2.466.576.928 byte). Keduanya lolos pembacaan GGUFReader: format v3 dan 255 tensor total. Q4_K_M gagal karena quantizer prebuilt tidak dapat dijalankan di WSL. Unggah langsung ke Drive ditolak karena batas connector 100 MiB per file, sehingga handoff belum tuntas; jangan lanjutkan deployment sebelum kedua shard tersedia bagi Anggota 3. F16 jauh lebih besar daripada Q4_K_M dan belum diuji dengan Ollama. Model dan checkpoint tidak dimasukkan Git.
+Ekspor Q4_K_M sebelumnya gagal karena quantizer prebuilt llama.cpp tidak berjalan di WSL. Converter resmi menghasilkan dua shard GGUF F16: model-f16-00001-of-00002.gguf (3.967.111.840 byte) dan model-f16-00002-of-00002.gguf (2.466.576.928 byte), tervalidasi GGUFReader v3 dengan 255 tensor total. Batas unggah connector 100 MiB diatasi dengan 63 potongan. Handoff ke Haikal (Anggota 3) sudah selesai dari sisi pengirim: akses reader privat terverifikasi, checksum tiap potongan dan penyatuan cocok, serta Gmail terkirim. Panduan dan manifest ada di deploy/HANDOFF_ANGGOTA3.md. Model F16 belum diklaim lolos Ollama; pengujian deployment dilanjutkan Haikal. Adapter, checkpoint, dan GGUF tidak dimasukkan Git.
 ### 3.3 Parameter eksperimen pertama
 
 Semua nilai ada di `configs/train.yaml`.
@@ -594,8 +594,8 @@ TODO
 | 2 | Data | `No module named pytest` padahal sudah `pip install -r requirements.txt` | Perintah `python` mengarah ke Python di luar venv (laptop punya beberapa versi Python) | Aktifkan venv, atau panggil `.venv\Scripts\python.exe -m ...` langsung. Jangan lupa `pip install -e .` |
 | 3 | Data | Kata rusak setelah pembersihan: "cincin" → "cin-cin", "pegangan" → "pegan-gan" | Perbaikan kata ulang menganggap pengulangan huruf sebagai kata ulang | Kata ulang berimbuhan hanya diperbaiki jika kata dasarnya ≥ 4 huruf. Kata ulang palsu dimasukkan ke `kata_ulang_kecuali` di `configs/data.yaml` |
 | 4 | Data | Banyak pantun berisi "setiap" berlabel persahabatan | Kata kunci dicocokkan sebagai awalan bebas (`setia` cocok "setiap") | Cocokkan kata dasar + imbuhan (`label_tema.py`), lalu jalankan ulang mulai dari `label_tema` |
-| 5 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
-| 6 | Training | TODO | | |
+| 5 | Training | GPU lokal hanya 6 GB | Batch awal terlalu besar untuk VRAM yang tersedia | Batch per perangkat 1, akumulasi 16 (batch efektif 16), dicatat di configs/train.yaml; gunakan WSL GPU |
+| 6 | Training | xformers tidak cocok dengan build torch | Versi binary tidak kompatibel | Runtime yang terukur memakai attention PyTorch; simpan versi aktual dan jangan mengklaim xformers aktif |
 | 7 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |
 | 8 | Deploy | TODO | | |
 | 9 | Evaluasi | TODO | | |
@@ -607,7 +607,7 @@ TODO
 | Anggota | Peran | Kontribusi utama | Bab yang ditulis |
 |---|---|---|---|
 | Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
-| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | TODO | 3 |
+| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | Konfigurasi dan runner QLoRA, dua eksperimen Llama, log/kurva, uji adapter, ekspor/validasi GGUF dan handoff privat; notebook serta Python lokal VS Code | 3 |
 | Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | TODO | 4, 5 |
 | Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
 

@@ -1,0 +1,13 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "paket": {
+    "unsloth": "2026.12.3",
+    "torch": "2.14.1+cu130",
+    "trl": "1.15.0",
+    "transformers": "5.17.0",
+    "bitsandbytes": "0.50.2",
+    "ipykernel": "6.29.5"
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB, 581.86"
+}
