@@ -18,8 +18,9 @@ prompts.py dan menulis `adapter_<eksperimen>.jsonl`: mode, input, raw, pantun, c
 latensi_detik, seed, eksperimen, generasi, model_dasar. Uji lima kasus tetap eksploratif.
 
 `reports/eval/draft_penilaian_adapter_fajri.csv` memisahkan usulan skor AI dari persetujuan
-Fajri. Kolom `asal_penilaian` dan `disetujui_fajri` wajib dipertahankan; file tersebut
-bukan lembar penilaian manual final base/ft dan tidak boleh dipakai sebagai hasil manusia.
+Fajri. Kolom `asal_penilaian`, `disetujui_fajri`, `penilai`, `tanggal_persetujuan`
+mencatat tinjauan eksplisit Fajri. Asal draft AI wajib disebut walau sudah disetujui.
+File ini bukan lembar penilaian manual final base/ft.
 
 ## deploy/GGUF_HANDOFF.json (manifest serah terima bobot)
 

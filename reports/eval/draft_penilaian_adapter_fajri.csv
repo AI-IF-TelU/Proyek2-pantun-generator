@@ -1,41 +1,41 @@
-﻿eksperimen,no,mode,input,pantun,usulan_skor_tema_1_5,usulan_skor_makna_1_5,catatan,asal_penilaian,disetujui_fajri
+﻿eksperimen,no,mode,input,pantun,usulan_skor_tema_1_5,usulan_skor_makna_1_5,catatan,asal_penilaian,disetujui_fajri,penilai,tanggal_persetujuan
 llama32-3b-r16-v1,1,tema,"{""tema"": ""persahabatan""}","Ke mana untuk membeli gula,
 Pergi ke pasar makan nasi padang,
 Moga berkah hari Sabtu ini,
-Kuucapkan untukmu wahai sayang.",2,3,"Isi mengarah pada ucapan/rayuan, tidak jelas persahabatan.",draft AI untuk ditinjau Fajri,belum
+Kuucapkan untukmu wahai sayang.",2,3,"Isi mengarah pada ucapan/rayuan, tidak jelas persahabatan.",draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-v1,2,tema,"{""tema"": ""alam""}","Burung merpati di atas palu,
 Sangat lucu bercermin telaga,
 Hidup di dunia hanya sementara,
-Hidup ke akhirat selalu terjaga.",1,3,"Isi nasihat agama/kehidupan, tidak mengikuti tema alam.",draft AI untuk ditinjau Fajri,belum
+Hidup ke akhirat selalu terjaga.",1,3,"Isi nasihat agama/kehidupan, tidak mengikuti tema alam.",draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-v1,3,tema,"{""tema"": ""pendidikan""}","Mekar di tengah bunga cempaka,
 Cempaka menggugur di pagi hari,
 Ayo bangun kira-kira pukul tuahaha,
-Belajar harus tanpa istirahat.",3,1,"Ada ajakan belajar, tetapi kata tuahaha tidak bermakna dan nasihat tanpa istirahat meragukan.",draft AI untuk ditinjau Fajri,belum
+Belajar harus tanpa istirahat.",3,1,"Ada ajakan belajar, tetapi kata tuahaha tidak bermakna dan nasihat tanpa istirahat meragukan.",draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-v1,4,sampiran,"{""sampiran"": [""Pergi ke taman melihat bunga,"", ""Burung bernyanyi di atas dahan,""]}","Pergi ke taman melihat bunga,
 Burung bernyanyi di atas dahan,
 Kamu itu memang begitu luar biasa,
-Namun sayang tak mau pulang ke rumahan.",,2,Isi berupa pujian dan keluhan; frasa ke rumahan tidak alami.,draft AI untuk ditinjau Fajri,belum
+Namun sayang tak mau pulang ke rumahan.",,2,Isi berupa pujian dan keluhan; frasa ke rumahan tidak alami.,draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-v1,5,sampiran,"{""sampiran"": [""Pagi cerah menanam melati,"", ""Air mengalir di tepi kali,""]}","Pagi cerah menanam melati,
 Air mengalir di tepi kali,
 Sebagai tanda kita berbakti,
-Bunga di taman kota deli.",,2,Baris terakhir kembali menggambarkan bunga; hubungan makna dua baris isi lemah.,draft AI untuk ditinjau Fajri,belum
+Bunga di taman kota deli.",,2,Baris terakhir kembali menggambarkan bunga; hubungan makna dua baris isi lemah.,draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-lr1e4-v2,1,tema,"{""tema"": ""persahabatan""}","Ke mana untuk membeli garam,
 Pergi ke pasar makan nasi padang,
 Moga berjumpa dengan kalian semuanya,
-Kasih semangat dan juga doa.",4,4,Semangat dan doa kepada kalian cukup sesuai persahabatan.,draft AI untuk ditinjau Fajri,belum
+Kasih semangat dan juga doa.",4,4,Semangat dan doa kepada kalian cukup sesuai persahabatan.,draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-lr1e4-v2,2,tema,"{""tema"": ""alam""}","Sarapan pagi dengan roti,
 Roti dipakai membuat bakwan,
 Jangan malas jaga alam semesta,
-Niscaya alam akan bermanfaatkan.",5,2,"Ajakan menjaga alam jelas, tetapi bentuk akan bermanfaatkan tidak gramatikal.",draft AI untuk ditinjau Fajri,belum
+Niscaya alam akan bermanfaatkan.",5,2,"Ajakan menjaga alam jelas, tetapi bentuk akan bermanfaatkan tidak gramatikal.",draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-lr1e4-v2,3,tema,"{""tema"": ""pendidikan""}","Makmur pula dunia barat,
 Kota besar beribu rumah,
 Belajarlah dengan tekun dan ikhlas,
-Agar nanti dapat banyak faedah.",5,5,Ajakan belajar tekun dan ikhlas serta manfaatnya jelas.,draft AI untuk ditinjau Fajri,belum
+Agar nanti dapat banyak faedah.",5,5,Ajakan belajar tekun dan ikhlas serta manfaatnya jelas.,draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-lr1e4-v2,4,sampiran,"{""sampiran"": [""Pergi ke taman melihat bunga,"", ""Burung bernyanyi di atas dahan,""]}","Pergi ke taman melihat bunga,
 Burung bernyanyi di atas dahan,
 Jangan suka mengeluh dan menangis,
-Karena itu tak akan mengubah.",,3,"Nasihat dapat dipahami, tetapi objek tak akan mengubah tidak disebut.",draft AI untuk ditinjau Fajri,belum
+Karena itu tak akan mengubah.",,3,"Nasihat dapat dipahami, tetapi objek tak akan mengubah tidak disebut.",draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13
 llama32-3b-r16-lr1e4-v2,5,sampiran,"{""sampiran"": [""Pagi cerah menanam melati,"", ""Air mengalir di tepi kali,""]}","Pagi cerah menanam melati,
 Air mengalir di tepi kali,
 Pendidikan jangan dikecuali,
-Bila di kecualikan banyak yang bodoh.",,2,"Isi membahas pendidikan, tetapi diksi jangan dikecuali dan kalimat lanjutannya janggal.",draft AI untuk ditinjau Fajri,belum
+Bila di kecualikan banyak yang bodoh.",,2,"Isi membahas pendidikan, tetapi diksi jangan dikecuali dan kalimat lanjutannya janggal.",draft AI; ditinjau dan disetujui Fajri secara eksplisit,ya,Muhammad Fajri,2026-12-13

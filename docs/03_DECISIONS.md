@@ -29,8 +29,9 @@ mencadangkan training berstatus selesai beserta checkpoint langkah akhir yang se
 Status dan tautan cadangan dicatat setelah eksekusi serta unggah benar-benar selesai.
 
 Penilaian manual final #37 memerlukan keluaran base/ft dan lembar bersama dari Alif.
-Draft catatan AI atas sepuluh keluaran adapter lama disimpan terpisah, tanpa mengisi
-nama Fajri sebagai penilai manusia atau menandai penilaian final selesai.
+Draft catatan AI atas sepuluh keluaran adapter lama disimpan terpisah. Pada 13 Desember
+2026 Fajri secara eksplisit menyatakan telah meninjau dan menyetujui catatan/skornya;
+asal draft AI dan persetujuan Fajri dicatat. Penilaian final base/ft belum ditandai selesai.
 
 ## Notebook VS Code bersama (2026-12-12, Anggota 2)
 

@@ -1,9 +1,10 @@
 # Kontribusi evaluasi Fajri
 
-`draft_penilaian_adapter_fajri.csv` berisi catatan dan **usulan skor dari AI** untuk
-ditinjau Fajri atas 10 keluaran eksploratif dua adapter Llama terdahulu. Kolom
-`disetujui_fajri` masih `belum`; skor ini bukan bukti bahwa Fajri sudah memberi
-penilaian manusia. Untuk mode sampiran, skor tema dikosongkan karena tidak ada
+`draft_penilaian_adapter_fajri.csv` berisi catatan dan **usulan skor dari AI** atas
+10 keluaran eksploratif dua adapter Llama terdahulu. Pada 13 Desember 2026, Fajri
+mengonfirmasi telah meninjau dan menyetujuinya dalam percakapan. Kolom
+`disetujui_fajri` sekarang `ya`; asal draft AI dan persetujuan Fajri tetap dicatat.
+Untuk mode sampiran, skor tema dikosongkan karena tidak ada
 tema yang diminta secara eksplisit.
 
 Skala usulan draft: 1 tidak sesuai/tidak jelas, 3 sebagian sesuai/dapat dipahami
@@ -12,8 +13,9 @@ eksploratif, bukan pengganti rubrik penilaian final yang disepakati kelompok.
 
 File ini tidak menggantikan `penilaian_manual.csv` final pada issue #37, yang
 memerlukan pasangan keluaran base/ft serta penilaian keempat anggota. Keluaran
-final dan lembar bersama belum ditemukan pada repo/Drive yang diperiksa. Fajri
-akan mengisi bagiannya setelah Alif (Anggota 4) membagikan bahan tersebut.
+final dan lembar bersama belum ditemukan pada repo/Drive yang diperiksa. Kontribusi
+10 sampel ini sudah ditinjau Fajri; bagian final pada bahan base/ft yang sama
+akan dilengkapi setelah Alif (Anggota 4) membagikannya.
 
 Temuan awal yang dapat dipakai Fajri membahas hasil: output v1 kadang melenceng
 dari tema; contoh pendidikan mengandung kata tidak bermakna; contoh sampiran
