@@ -151,3 +151,8 @@ ramadan_lebaran 2%, perpisahan 2%. Akurasi label pada lembar uji buta adalah 66%
 
 Distribusi tema (kata kunci): umum 35%, cinta 22%, nasihat 16%, pendidikan 11%, persahabatan 6%, agama 5%,
 jenaka 2%, ramadan_lebaran 1%, perpisahan 1%. Angka ini akan berubah setelah Anggota 1 memperbaiki pelabelan.
+
+Checksum teks cadangan: `config/log/train/val_sha256` mencatat byte sumber run asli.
+Git dapat mengubah LF/CRLF pada config/data; gunakan bidang `*_sha256_lf` untuk
+memeriksa isi teks lintas checkout (ubah CRLF menjadi LF sebelum SHA-256).
+Checksum arsip/potongan tetap atas byte persis, tanpa normalisasi.

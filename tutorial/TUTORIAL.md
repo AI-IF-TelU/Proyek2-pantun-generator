@@ -558,6 +558,33 @@ Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llam
 
 Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, akses reader privat seluruh file sudah diberikan kepada Anggota 3 dan notifikasi Gmail sudah terkirim (12 Desember 2026). Untuk replikasi lokal, ikuti `docs/06_VSCODE.md`, jalankan Python dari VS Code/WSL dan catat versi runtime aktual. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
+### 3.6 Cadangan penuh dan eksperimen pembanding tambahan
+
+Pada 13 Desember 2026 Fajri menjalankan ulang konfigurasi v1 dengan nama terpisah
+`llama32-3b-r16-replikasi`, karena adapter/checkpoint historis tidak ditemukan.
+Run baru selesai 894 langkah/2 epoch. Pembanding Qwen2.5 0.5B juga selesai penuh
+dengan batch efektif 16, template dan penanda chat sesuai keluarga Qwen.
+
+![Kurva replikasi Llama](../reports/figures/kurva_loss_replikasi.png)
+![Kurva pembanding Qwen](../reports/figures/kurva_loss_qwen05b.png)
+
+Lihat [tabel hasil dan keluaran aktual](../reports/metrics/perbandingan_adapter_fajri.md).
+Keduanya 0/5 valid pada lima prompt eksploratif yang sama. Loss validasi Llama
+naik tipis pada epoch kedua; loss Qwen turun, tetapi loss lintas tokenizer tidak
+dibandingkan langsung. Hasil ini tidak mendukung penggantian kandidat deployment
+historis atau klaim peningkatan kualitas umum.
+
+Cadangan adapter dan checkpoint akhir kedua run sudah diunggah privat ke Drive,
+checksum cocok, reader Haikal/Alif/Taura terverifikasi. Uji restore dan pemeriksaan
+19 file setiap arsip berhasil. Manifest ber-URL: [Llama](../reports/training_logs/backup_llama32-3b-r16-replikasi.json)
+dan [Qwen](../reports/training_logs/backup_qwen25-05b-r16-pembanding.json).
+Perintah training, uji adapter, backup dan pemulihan ada di [panduan VS Code](../docs/06_VSCODE.md).
+Bobot replikasi baru berbeda artefak dari GGUF historis yang telah diserahkan.
+
+Sepuluh catatan/skor eksploratif dari draft AI sudah ditinjau dan disetujui Fajri;
+[provenance dan persetujuannya dicatat](../reports/eval/CATATAN_FAJRI.md). Penilaian
+final base/ft issue #37 tetap memakai bahan bersama dari Alif setelah tersedia.
+
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*
 - 4.1 Instalasi Ollama

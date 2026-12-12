@@ -50,8 +50,8 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split perlu ditangani Anggota 1 sebelum skor final. Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
 
 ## Crosscheck Anggota 2 (2026-12-12)
-- [ ] Tindak lanjut cadangan penuh: adapter historis belum ditemukan; run replikasi konfigurasi v1 sedang dijalankan dengan log/nama baru. Backup hanya dicentang setelah run penuh selesai dan arsip tersimpan/terverifikasi di Drive.
-- [ ] Eksperimen model pembanding #28: Qwen2.5 0.5B, 2 epoch, batch efektif 16; proses aktual dijalankan. Hasil dicatat setelah selesai.
+- [x] Cadangan penuh baru — Fajri — 2026-12-13: replikasi konfigurasi v1 selesai 894 langkah/2 epoch. Arsip 229.302.807 byte dalam 3 potongan tersimpan di Drive; ukuran/SHA-256 dan reader privat Haikal, Alif, Taura terverifikasi. Restore lokal dan 19 file cocok sumber. Manifest: `reports/training_logs/backup_llama32-3b-r16-replikasi.json`. Adapter historis tetap belum ditemukan; ini cadangan run baru, bukan checkpoint asli v1.
+- [x] Eksperimen pembanding #28 — Fajri — 2026-12-13: Qwen2.5 0.5B selesai 894 langkah/2 epoch, uji 3 tema + 2 sampiran dan kurva tersedia. Kedua adapter baru 0/5 valid; kandidat historis dipertahankan. Tabel: `reports/metrics/perbandingan_adapter_fajri.md`. Cadangan Qwen privat juga diverifikasi dan dipulihkan (19 file).
 - [x] Catatan/skor 10 sampel eksploratif dari draft AI sudah ditinjau dan disetujui Fajri (13 Desember 2026); provenance dan persetujuan dicatat. Penilaian final base/ft #37 tetap menunggu bahan Alif.
 - [x] Rapikan bagian Fajri di Bab 3: handoff ke Haikal selesai, Python/WSL menjadi jalur utama, kontribusi Fajri serta troubleshooting training ditulis berdasarkan bukti.
 - [x] Handoff #29 selesai: akses reader privat 64 file untuk Anggota 3 dibaca ulang; checksum Drive 63 potongan dan penyatuan dua shard cocok. Notifikasi Gmail berhasil terkirim (SENT). Panduan: deploy/HANDOFF_ANGGOTA3.md. Konfirmasi unduh/Ollama dilakukan Anggota 3.
@@ -70,7 +70,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 | #5, #6, #16, #17, #18, #19, #27, #30 | Done: notebook/Python lokal, versi, training dan laporan tersedia |
 | #3 | Bagian Fajri selesai; issue tim menunggu tes anggota lain |
 | #47 | Bagian review Fajri selesai; issue tim menunggu review anggota lain |
-| #28 | Todo, eksperimen model lain opsional belum dijalankan |
+| #28 | Done, Qwen2.5 0.5B penuh + lima uji adapter + perbandingan replikasi Llama tersedia (13 Desember 2026) |
 | #29 | Done: v1 dipilih, GGUF F16 tervalidasi, 64 file dibagikan privat, checksum cocok, notifikasi Gmail terkirim |
 | #37 | Todo: hasil evaluasi final dan lembar penilaian bersama belum tersedia |
 

@@ -1,11 +1,11 @@
 # Perbandingan adapter eksploratif Fajri
 
-Run replikasi Llama masih berjalan; tabel akan dilengkapi sesudah log final tersedia.
-Hasil Qwen di bawah berasal dari eksekusi penuh dan uji adapter aktual, bukan perkiraan.
+Kedua run selesai penuh pada 13 Desember 2026. Angka berikut berasal dari log
+training dan uji adapter aktual pada suite yang sama.
 
 | Eksperimen | Epoch/langkah | Train loss | Val loss epoch 1 / 2 | Empat baris | Rima | Suku kata | Valid |
 |---|---|---:|---|---|---|---|---|
-| llama32-3b-r16-replikasi | sedang berjalan | — | — | — | — | — | — |
+| llama32-3b-r16-replikasi | 2 / 894 | 2,1522 | 2,3453 / 2,3509 | 5/5 | 0/5 | 4/5 | 0/5 |
 | qwen25-05b-r16-pembanding | 2 / 894 | 2,5945 | 2,7199 / 2,6861 | 5/5 | 0/5 | 4/5 | 0/5 |
 
 Qwen memakai microbatch 4 dan akumulasi 4; Llama memakai 1 dan 16. Keduanya batch
@@ -25,6 +25,23 @@ mentah tidak dipakai sebagai perbandingan kecepatan yang adil.
 Temuan Qwen: format empat baris konsisten pada lima sampel, tetapi seluruh rima
 gagal. Contoh bertema alam justru berisi nasihat belajar; sebagian diksi janggal.
 Kandidat deployment historis Llama v1 belum diganti otomatis berdasarkan lima sampel ini.
+
+Pada Llama, val loss naik tipis dari 2,3453 ke 2,3509 pada epoch kedua; tambahan
+epoch tidak memperbaiki loss validasi. Kedua adapter baru menghasilkan 0/5 pantun
+valid menurut pemeriksa struktur. Hasil ini tidak mendukung klaim peningkatan
+kualitas atau penggantian kandidat historis. Replikasi memakai konfigurasi v1,
+tetapi bukan pemulihan checkpoint lama dan tidak diklaim identik bobotnya.
+
+## Bukti Llama replikasi
+
+- [Log training](../training_logs/log_history_replikasi.json)
+- [Keluaran lima prompt](../eval/adapter_llama32-3b-r16-replikasi.jsonl)
+- [Kurva loss](../figures/kurva_loss_replikasi.png)
+- [Manifest cadangan](../training_logs/backup_llama32-3b-r16-replikasi.json)
+
+Cadangan Llama baru 229.302.807 byte dalam tiga potongan. Ukuran dan SHA-256 Drive
+cocok; reader privat Haikal, Alif dan Taura diverifikasi. Penyatuan lokal berhasil,
+dan seluruh 19 file arsip cocok sumber. Ini bukan cadangan checkpoint historis v1.
 
 ## Bukti Qwen
 

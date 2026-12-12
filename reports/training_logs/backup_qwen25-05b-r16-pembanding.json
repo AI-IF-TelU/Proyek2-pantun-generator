@@ -33,5 +33,9 @@
       "tmuhammadsanubari-cell"
     ],
     "publik": false
-  }
+  },
+  "config_sha256_lf": "66d144f5bd3c4cc558478d48e868622a64deeee29f935df6186361d85ec7e79c",
+  "log_sha256_lf": "67c012457fa5735e78fa3cdff098f092a215feb7839284d97a7b2147df127390",
+  "train_sha256_lf": "4348b8c60cc73c5d9077671bd2409c8b32c62fa8d8124457186ba7947939063e",
+  "val_sha256_lf": "443ac7c3990c5216ffe9b4da0c24403b896400283850eb15d4a065b721b6beaf"
 }

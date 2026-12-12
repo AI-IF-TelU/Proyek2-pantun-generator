@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "nama": "adapter-checkpoint.tar.gz.part01",
+      "byte": 103809024,
+      "sha256": "57fb8b7c352215b748f94929e4513c56740c91718de985f7468c6e2bacdab1a6",
+      "url": "https://drive.google.com/file/d/1aTbHwPM-EKivDgzmaEB1ztHncZV7oT22/view?usp=drivesdk",
+      "drive_id": "1aTbHwPM-EKivDgzmaEB1ztHncZV7oT22"
+    },
+    {
+      "nama": "adapter-checkpoint.tar.gz.part02",
+      "byte": 103809024,
+      "sha256": "8ea3e2dac66669ad77d460daefc137d8943a098758d0666237565e58d5f7e680",
+      "url": "https://drive.google.com/file/d/1T5Cx0sy0lP38NMoACuvYJOUi5TDP-NOH/view?usp=drivesdk",
+      "drive_id": "1T5Cx0sy0lP38NMoACuvYJOUi5TDP-NOH"
+    },
+    {
+      "nama": "adapter-checkpoint.tar.gz.part03",
+      "byte": 21684759,
+      "sha256": "87e650ee7944fb477d2a78d821727d0237047ab321b93bb1340390094cbb9824",
+      "url": "https://drive.google.com/file/d/1HtVL-eDYyOR3zyF3_307NxjIbS1R56TY/view?usp=drivesdk",
+      "drive_id": "1HtVL-eDYyOR3zyF3_307NxjIbS1R56TY"
+    }
+  ],
+  "shards": [
+    {
+      "nama": "adapter-checkpoint.tar.gz",
+      "jumlah_bagian": 3,
+      "byte": 229302807,
+      "sha256": "c9c4b842883a297257c371414456cf58b9cc3b3933584a26742e49f324a849cd"
+    }
+  ],
+  "kandidat": "llama32-3b-r16-replikasi",
+  "config": "configs/train_replikasi.yaml",
+  "global_step": 894,
+  "epoch": 2,
+  "status_training": "selesai",
+  "config_sha256": "ea1665c888752cd5805aaaa2586b50a7d0a96b9e370506eb6d7ba86b9594b1fd",
+  "log_sha256": "d10e833dbd7816ceb1ae8ed088d348687e9fb53fc258e355c62877562e764c4b",
+  "train_sha256": "cc4030a7f3272636d03022bb26b0ba4e4a414073d17bd322c6e9ae4593281d16",
+  "val_sha256": "09181ede0b0a9c6e5b6cd65eef9023246cd3873285bbc0fcc6c6b10712a1471a",
+  "verifikasi_drive": {
+    "ukuran_dan_sha256_cocok": true,
+    "reader_terverifikasi": [
+      "haikal56",
+      "alifitaliano",
+      "tmuhammadsanubari-cell"
+    ],
+    "publik": false
+  },
+  "config_sha256_lf": "1409e75c293dd2ee73a94b5619e4784e15e86c11ba9416d3cf22697b3caf3de8",
+  "log_sha256_lf": "d10e833dbd7816ceb1ae8ed088d348687e9fb53fc258e355c62877562e764c4b",
+  "train_sha256_lf": "4348b8c60cc73c5d9077671bd2409c8b32c62fa8d8124457186ba7947939063e",
+  "val_sha256_lf": "443ac7c3990c5216ffe9b4da0c24403b896400283850eb15d4a065b721b6beaf"
+}

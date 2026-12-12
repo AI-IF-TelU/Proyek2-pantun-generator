@@ -5,6 +5,19 @@ Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa
 
 ## Tindak lanjut artefak Fajri: replikasi dan pembanding kecil
 
+Hasil akhir 13 Desember 2026: kedua training selesai 894 langkah/2 epoch. Replikasi
+Llama: train loss 2,1522; val loss epoch 1/2 2,3453/2,3509. Qwen: train loss 2,5945;
+val loss 2,7199/2,6861. Keduanya 0/5 valid pada suite eksploratif. Tidak ada dasar
+untuk mengganti kandidat GGUF historis dari sampel kecil ini. Tabel lengkap dan
+tautan bukti: `reports/metrics/perbandingan_adapter_fajri.md`.
+
+Cadangan Llama baru 229.302.807 byte (3 potongan), Qwen 86.171.491 byte (1 potongan).
+SHA-256 dan ukuran Drive cocok, reader privat ketiga anggota lain terverifikasi.
+Masing-masing arsip dipulihkan lokal dan 19 file diperiksa terhadap sumber, termasuk
+adapter, optimizer/checkpoint akhir, konfigurasi dan log. Manifest ber-URL ada di
+`reports/training_logs/backup_<nama-eksperimen>.json`. Tidak mengklaim penerima telah
+mengunduh atau menjalankan model.
+
 Adapter/checkpoint penuh historis v1 belum ditemukan pada clone proyek, home WSL atau
 Drive yang diperiksa. GGUF historis dan checksum handoff tetap tersedia. Adapter smoke
 30 langkah bukan pengganti adapter training penuh. Karena itu dibuat run replikasi

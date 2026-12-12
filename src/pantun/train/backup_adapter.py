@@ -83,6 +83,14 @@ def main() -> None:
                      "log_sha256": hashlib.sha256(resolve(cfg["output"]["log_history"]).read_bytes()).hexdigest(),
                      "train_sha256": hashlib.sha256(resolve(cfg["training"]["train_file"]).read_bytes()).hexdigest(),
                      "val_sha256": hashlib.sha256(resolve(cfg["training"]["val_file"]).read_bytes()).hexdigest()})
+    # Hash mentah mencatat sumber run; hash LF memeriksa isi lintas checkout Git.
+    for label, path in {"config": resolve(args.config),
+                        "log": resolve(cfg["output"]["log_history"]),
+                        "train": resolve(cfg["training"]["train_file"]),
+                        "val": resolve(cfg["training"]["val_file"])}.items():
+        manifest[f"{label}_sha256_lf"] = hashlib.sha256(
+            path.read_bytes().replace(b"\r\n", b"\n")
+        ).hexdigest()
     out = TRAIN_LOGS / f"backup_{name}.json"
     write_json(out, manifest)
     print(f"[ok] Cadangan dan checksum dibuat: {out}")
