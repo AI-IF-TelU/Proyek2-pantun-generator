@@ -2,6 +2,14 @@
 
 Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
 
+## deploy/GGUF_HANDOFF.json (manifest serah terima bobot)
+
+`kandidat`, `model_dasar`, `chat_template_unsloth`, `keluarga_template_ollama`, `format`,
+`jumlah_tensor`, `total_byte` menjelaskan model. `shards` berisi `nama`, `jumlah_bagian`,
+`byte`, `sha256`; `files` berisi `nama`, URL Drive privat, `byte`, `sha256` per potongan
+dan README. `penerima_github`, `izin`, `sumber_kontak` mencatat bukti handoff tanpa token.
+`pantun.deploy.restore_gguf` memeriksa manifest, ukuran dan hash sebelum menyimpan shard.
+
 ## reports/training_logs/runtime_*.json (lingkungan notebook)
 
 Dibuat oleh `python -m pantun.train.runtime_info --output <path>`.

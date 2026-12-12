@@ -491,6 +491,11 @@ Model dasar adalah `unsloth/Llama-3.2-3B-Instruct`, dengan template chat keluarg
 
 ### 3.2 Jalankan Python di VS Code/WSL
 
+**Serah terima bobot v1:** tautan privat per potongan, checksum, keluarga template dan
+perintah penyatuan tersedia di [panduan Anggota 3](../deploy/HANDOFF_ANGGOTA3.md).
+Gunakan `python -m pantun.deploy.restore_gguf --bagian <folder-unduhan>`; file rusak
+atau tidak lengkap ditolak dan file hasil yang sudah ada tidak ditimpa.
+
 **Jalur lokal tim (12 Desember 2026):** gunakan `notebooks/finetune_vscode.ipynb`
 dan [panduan VS Code](../docs/06_VSCODE.md). Kode, config, data dan laporan dibagikan
 melalui repo; Docker tidak diperlukan. Jalur Colab di bawah menjadi alternatif.
