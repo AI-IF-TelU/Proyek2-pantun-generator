@@ -10,7 +10,9 @@ notebook VS Code lokal tanpa Docker/Colab wajib. `docs/06_VSCODE.md` menjelaskan
 Windows untuk inspeksi dan Linux/WSL2 GPU untuk training. Smoke test memakai config/output
 terpisah dari training penuh. Tes memastikan path tetap merujuk root repo ketika modul
 dipanggil dari direktori lain. Versi paket aktual disimpan oleh
-`pantun.train.runtime_info`; instalasi GPU baru belum diklaim tervalidasi.
+`pantun.train.runtime_info`. Verifikasi 12 Desember: sel notebook CPU berjalan pada kernel
+Jupyter Windows (38 tes), perintah smoke GPU 30 langkah berhasil di WSL dengan train loss
+2,9415 dan val loss 2,7640 (455 detik). Hasil smoke memverifikasi jalur eksekusi, bukan kualitas akhir model.
 
 ## Validasi status training sebelum ekspor (2026-12-11, Anggota 2)
 

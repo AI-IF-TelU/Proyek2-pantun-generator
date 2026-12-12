@@ -67,5 +67,9 @@ atau menimpa branch pekerjaan anggota lain.
 ## Status validasi
 
 Notebook lokal ditambahkan untuk mengganti ketergantungan wajib pada Colab. Hasil training
-WSL lama tetap merupakan bukti eksperimen sebelumnya. Eksekusi GPU notebook lokal yang baru
-harus dibuktikan dengan `log_history_smoke.json`; penambahan notebook bukan bukti eksekusi GPU.
+WSL lama tetap merupakan bukti eksperimen sebelumnya. Sel pemeriksaan repo/runtime/pytest telah dieksekusi melalui kernel Jupyter Windows (38 tes lolos).
+Perintah smoke dari notebook telah dijalankan di WSL: 30 langkah, evaluasi 1.018 contoh,
+455 detik, train loss 2,9415 dan val loss 2,7640. Log final berstatus selesai ada di
+`reports/training_logs/log_history_smoke.json`; adapter smoke tersimpan lokal di models/lora/.
+Cache model lengkap Windows digunakan dari WSL untuk menghindari unduh ulang; lokasi cache
+khusus laptop diatur pada kernelspec lokal dan tidak ditanam dalam notebook bersama.

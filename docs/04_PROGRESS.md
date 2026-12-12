@@ -3,7 +3,7 @@
 Diperbarui setiap kali tugas selesai. AI agent membaca file ini untuk tahu harus melanjutkan dari mana.
 Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
-**Perubahan lingkup (2026-12-12):** jalur utama kini VS Code/WSL lokal tanpa Docker. Versi runtime baru dicatat dan issue #6 Done. Smoke test baru sedang diverifikasi. Catatan Colab pada status historis di bawah tidak lagi menjadi syarat wajib.
+**Perubahan lingkup (2026-12-12):** jalur utama kini VS Code/WSL lokal tanpa Docker. Versi runtime baru dicatat dan issue #6 Done. Smoke test WSL baru selesai 30 langkah (455 detik), train loss 2,9415 dan val loss 2,7640; log `log_history_smoke.json`. Issue #5/#6 selesai dalam lingkup VS Code/WSL yang disepakati. Catatan Colab pada status historis di bawah tidak lagi menjadi syarat wajib.
 
 **Status historis Anggota 2 (2026-12-11):** Bab 3, dua eksperimen QLoRA, pemilihan kandidat sementara v1, dan ekspor/validasi GGUF F16 selesai. Smoke test 30 langkah dan versi paket yang tersedia berasal dari WSL/RTX 4050 6 GB, bukan Colab; issue #5/#6 tetap terbuka sampai runtime Colab T4 dijalankan dan versinya dicatat. GGUF F16 dua shard lolos validasi GGUFReader (v3, 255 tensor); 63 potongannya sudah terunggah ke My Drive, tetapi folder belum dibagikan kepada Anggota 3 karena alamat Google penerima belum ditemukan. Issue #29 tetap terbuka sampai akses handoff terverifikasi. Q4_K_M dan uji Ollama belum berhasil dilakukan. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; angka kecil ini bukan klaim kualitas umum. Runtime WSL: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Runner kini menulis status `berjalan` sebelum proses, menolak ekspor dari log yang belum `selesai`, dan memvalidasi batas langkah; `pytest` terakhir 37 passed. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
@@ -51,7 +51,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
 ## Crosscheck Anggota 2 (2026-12-12)
 - [x] Tambahkan notebook VS Code bersama, rekomendasi ekstensi, pencatat runtime dan config smoke terpisah; panduan `docs/06_VSCODE.md`. Docker/Matwona dikeluarkan dari lingkup.
-- [ ] Jalankan smoke test GPU notebook VS Code baru dan simpan log aktual; menggantikan kebutuhan Colab wajib sesuai arahan pengguna 12 Desember.
+- [x] Smoke test GPU dengan perintah notebook VS Code: 30 langkah, 455 detik, train loss 2,9415, val loss 2,7640; `reports/training_logs/log_history_smoke.json`.
 - [x] Verifikasi pytest pada clone lokal: 37 tes lolos; bagian Fajri dicatat pada issue #3, checklist anggota lain tetap menunggu.
 - [x] Review silang Bab 2 tutorial: menemukan keluaran pytest contoh yang usang (24 tes); diperbarui agar mencerminkan verifikasi 37 tes dan tidak mengunci jumlah tes. Bagian Fajri dicatat pada issue #47.
 - [ ] Penilaian manual model oleh Fajri: belum dapat dinilai karena output evaluasi final base/ft dan lembar penilaian bersama dari Anggota 4 belum tersedia (issue #37).
