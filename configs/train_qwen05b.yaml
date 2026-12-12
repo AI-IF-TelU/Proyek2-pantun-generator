@@ -1,0 +1,47 @@
+# Pembanding kecil: microbatch 4 x akumulasi 4, batch efektif tetap 16.
+nama_eksperimen: qwen25-05b-r16-pembanding
+runtime:
+  fraksi_memori_gpu: 0.3
+model:
+  base: unsloth/Qwen2.5-0.5B-Instruct-unsloth-bnb-4bit
+  chat_template: qwen-2.5
+  max_seq_length: 256
+  load_in_4bit: true
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0.0
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+training:
+  train_file: data/processed/train.jsonl
+  val_file: data/processed/val.jsonl
+  epochs: 2
+  learning_rate: 0.0002
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  lr_scheduler: linear
+  logging_steps: 10
+  eval_steps: 50
+  seed: 3407
+  train_on_responses_only: true
+  penanda_user: '<|im_start|>user
+
+    '
+  penanda_asisten: '<|im_start|>assistant
+
+    '
+output:
+  folder_checkpoint: models/checkpoints
+  folder_lora: models/lora
+  folder_gguf: models/gguf
+  kuantisasi_gguf: q4_k_m
+  log_history: reports/training_logs/log_history_qwen05b.json

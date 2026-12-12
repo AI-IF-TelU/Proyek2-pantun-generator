@@ -2,6 +2,24 @@
 
 Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
 
+## Cadangan adapter dan uji lintas model (Anggota 2)
+
+`reports/training_logs/backup_<eksperimen>.json` memakai `files` dan `shards` dengan
+nama, ukuran byte dan SHA-256 seperti manifest GGUF, tetapi shard adalah arsip tar.gz
+berisi `adapter/` dan `checkpoint/` akhir. Metadata mencatat `kandidat`, `config`,
+`global_step`, `epoch`, `status_training`. URL Drive dan hasil verifikasi unggah
+ditambahkan setelah unggah selesai. Arsip/potongan tetap berada di models/ (di-ignore).
+Ukuran potongan diatur `configs/backup.yaml`.
+
+`configs/adapter_suite.yaml` berisi kasus tema/sampiran dan parameter generasi bersama,
+tanpa teks prompt instruksi. `pantun.train.uji_adapter` menggunakan build_messages dari
+prompts.py dan menulis `adapter_<eksperimen>.jsonl`: mode, input, raw, pantun, checks,
+latensi_detik, seed, eksperimen. Uji lima kasus tetap eksploratif.
+
+`reports/eval/draft_penilaian_adapter_fajri.csv` memisahkan usulan skor AI dari persetujuan
+Fajri. Kolom `asal_penilaian` dan `disetujui_fajri` wajib dipertahankan; file tersebut
+bukan lembar penilaian manual final base/ft dan tidak boleh dipakai sebagai hasil manusia.
+
 ## deploy/GGUF_HANDOFF.json (manifest serah terima bobot)
 
 `kandidat`, `model_dasar`, `chat_template_unsloth`, `keluarga_template_ollama`, `format`,

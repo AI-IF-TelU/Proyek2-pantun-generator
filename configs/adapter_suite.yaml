@@ -1,0 +1,17 @@
+# Uji eksploratif yang sama untuk kedua adapter; bukan evaluasi final 100 prompt.
+seed: 3407
+generasi:
+  max_new_tokens: 120
+  temperature: 0.8
+  top_p: 0.9
+kasus:
+  - mode: tema
+    tema: persahabatan
+  - mode: tema
+    tema: alam
+  - mode: tema
+    tema: pendidikan
+  - mode: sampiran
+    sampiran: ["Pergi ke taman melihat bunga,", "Burung bernyanyi di atas dahan,"]
+  - mode: sampiran
+    sampiran: ["Pagi cerah menanam melati,", "Air mengalir di tepi kali,"]
