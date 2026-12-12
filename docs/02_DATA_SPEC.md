@@ -7,7 +7,7 @@ Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
 `reports/training_logs/backup_<eksperimen>.json` memakai `files` dan `shards` dengan
 nama, ukuran byte dan SHA-256 seperti manifest GGUF, tetapi shard adalah arsip tar.gz
 berisi `adapter/` dan `checkpoint/` akhir. Metadata mencatat `kandidat`, `config`,
-`global_step`, `epoch`, `status_training`. URL Drive dan hasil verifikasi unggah
+`global_step`, `epoch`, `status_training`, `config_sha256`, `log_sha256`. URL Drive dan hasil verifikasi unggah
 ditambahkan setelah unggah selesai. Arsip/potongan tetap berada di models/ (di-ignore).
 Ukuran potongan diatur `configs/backup.yaml`.
 

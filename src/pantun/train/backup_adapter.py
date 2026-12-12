@@ -5,12 +5,24 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import tarfile
 from pathlib import Path
 
 import yaml
 
 from pantun.paths import TRAIN_LOGS, resolve, write_json
+
+
+def _pastikan_penuh(cfg: dict, state: dict) -> None:
+    """Tolak checkpoint smoke untuk kontrak training penuh satu GPU proyek ini."""
+    t = cfg["training"]
+    with resolve(t["train_file"]).open(encoding="utf-8") as src:
+        jumlah = sum(1 for line in src if line.strip())
+    efektif = t["per_device_batch_size"] * t["gradient_accumulation_steps"]
+    wajib = math.ceil(math.ceil(jumlah / efektif) * t["epochs"])
+    if state["global_step"] < wajib:
+        raise ValueError(f"Checkpoint belum memenuhi training penuh: {state['global_step']}/{wajib} langkah.")
 
 
 def buat_arsip(sumber: dict[str, Path], tujuan: Path, batas_byte: int) -> dict:
@@ -56,12 +68,15 @@ def main() -> None:
         raise FileNotFoundError("Adapter/checkpoint akhir tidak ditemukan.")
     final = checkpoints[-1]
     state = json.loads((final / "trainer_state.json").read_text(encoding="utf-8"))
+    _pastikan_penuh(cfg, state)
     if state["global_step"] != max(x.get("step", 0) for x in log["log_history"]):
         raise ValueError("Checkpoint akhir tidak sesuai langkah terakhir log.")
     manifest = buat_arsip({"adapter": adapter, "checkpoint": final},
                           resolve(backup["folder"]) / name, backup["ukuran_bagian_mib"] * 1024 * 1024)
     manifest.update({"kandidat": name, "config": args.config, "global_step": state["global_step"],
-                     "epoch": state.get("epoch"), "status_training": log["status"]})
+                     "epoch": state.get("epoch"), "status_training": log["status"],
+                     "config_sha256": hashlib.sha256(resolve(args.config).read_bytes()).hexdigest(),
+                     "log_sha256": hashlib.sha256(resolve(cfg["output"]["log_history"]).read_bytes()).hexdigest()})
     out = TRAIN_LOGS / f"backup_{name}.json"
     write_json(out, manifest)
     print(f"[ok] Cadangan dan checksum dibuat: {out}")
