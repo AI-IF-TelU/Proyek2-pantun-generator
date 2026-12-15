@@ -130,10 +130,26 @@ def jalankan(model: str, mode: str, tema: str, s1: str, s2: str, suhu: float | N
     return tampilkan(out, mode, sampiran, time.perf_counter() - mulai)
 
 
+def pesan_memuat(model: str) -> str:
+    return (f"⏳ **Sedang memuat model `{model}` dan membuat pantun…**  \n"
+            "_Bisa ±1 menit: jika kedua model tidak muat bersamaan di GPU, Ollama memuat ulang "
+            "model setiap kali kolom berganti. Jangan refresh halaman._")
+
+
+def pesan_menunggu(model: str) -> str:
+    return f"⏸️ Menunggu giliran: `{model}` dijalankan setelah kolom kiri selesai."
+
+
 def bangkitkan(mode, tema, s1, s2, suhu, model_base, model_ft):
-    """Model dijalankan bergantian (bukan paralel) agar keduanya tidak berebut VRAM."""
-    return (jalankan(model_base, mode, tema, s1, s2, suhu),
-            jalankan(model_ft, mode, tema, s1, s2, suhu))
+    """Model dijalankan bergantian (bukan paralel) agar keduanya tidak berebut VRAM.
+
+    Generator: tiap `yield` memperbarui kedua kolom, jadi pengguna melihat status memuat
+    sebelum jawaban model datang.
+    """
+    yield pesan_memuat(model_base), pesan_menunggu(model_ft)
+    kiri = jalankan(model_base, mode, tema, s1, s2, suhu)
+    yield kiri, pesan_memuat(model_ft)
+    yield kiri, jalankan(model_ft, mode, tema, s1, s2, suhu)
 
 
 def status_ollama() -> tuple[str, list[str]]:
@@ -205,7 +221,8 @@ def buat_ui():
         segarkan.click(muat_status, None, [status, model_base, model_ft])
         mode.change(lambda m: (gr.update(visible=m == MODE_TEMA), gr.update(visible=m == MODE_SAMPIRAN)),
                     mode, [grup_tema, grup_sampiran])
-        tombol.click(bangkitkan, [mode, tema, s1, s2, suhu, model_base, model_ft], [out_base, out_ft])
+        tombol.click(bangkitkan, [mode, tema, s1, s2, suhu, model_base, model_ft], [out_base, out_ft],
+                     show_progress="minimal")
     return ui
 
 

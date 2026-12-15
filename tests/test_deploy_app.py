@@ -129,3 +129,19 @@ def test_contoh_input_dari_prompt_uji():
     tema, smp = app.contoh_input()
     assert tema and all(len(t) == 1 and t[0] for t in tema)
     assert smp and all(len(s) == 2 for s in smp)
+
+
+def test_bangkitkan_tampilkan_status_memuat_bergantian(monkeypatch):
+    dipanggil = []
+
+    def palsu(model, *a, **k):
+        dipanggil.append(model)
+        return PANTUN
+
+    monkeypatch.setattr(app, "chat", palsu)
+    langkah = list(app.bangkitkan("tema", "", "", "", None, "base", "ft"))
+    assert len(langkah) == 3
+    assert "Sedang memuat model `base`" in langkah[0][0] and "Menunggu giliran" in langkah[0][1]
+    assert "Sedang memuat model `ft`" in langkah[1][1] and "Pantun valid" in langkah[1][0]
+    assert "Pantun valid" in langkah[2][1]
+    assert dipanggil == ["base", "ft"]  # bergantian, kiri dulu

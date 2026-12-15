@@ -728,6 +728,9 @@ Rancangan UI (`src/pantun/app/gradio_app.py`):
 - Pesan error yang jelas: Ollama tidak berjalan, *timeout*, dan model belum ada (dengan perintah
   `ollama create`/`ollama pull` yang perlu dijalankan).
 - Contoh input yang bisa langsung diklik diambil dari `data/eval/prompts_uji.jsonl`, ditambah satu tema di luar data.
+- Status bertahap: selama menunggu, kolom yang sedang diproses menampilkan **"⏳ Sedang memuat model …"**, sedangkan
+  kolom berikutnya menampilkan "⏸️ Menunggu giliran". Dengan begitu, jeda ±1 menit saat model berganti tidak terlihat
+  seperti UI macet.
 
 ### 4.5 Waktu respons
 
@@ -828,7 +831,9 @@ Angka ⏱️ di UI adalah waktu satu panggilan, **termasuk** waktu memuat model.
 model dasar (Bab 4.3), sehingga Ollama memuat ulang bobot setiap kali UI berganti kolom. Di skenario demo, satu
 panggilan ft memakan 48–88 detik dan satu panggilan model dasar 21–44 detik, jauh di atas angka model yang sudah
 dimuat di Bab 4.5 (rata-rata 3,7 dan 3,1 detik). Untuk presentasi, jalankan satu prompt pemanasan sebelum
-mulai, dan sampaikan bahwa jeda itu berasal dari pemuatan model, bukan dari proses generasi.
+mulai, dan sampaikan bahwa jeda itu berasal dari pemuatan model, bukan dari proses generasi. UI menampilkan status memuat selama jeda tersebut:
+
+![Status memuat model di UI](../reports/figures/demo_status_memuat.png)
 
 ### 5.5 Keterbatasan demo
 
