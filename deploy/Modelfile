@@ -1,0 +1,18 @@
+FROM ../models/gguf/llama32-3b-r16-v1
+
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>{{ end }}{{ if .Prompt }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}<|eot_id|>"""
+
+SYSTEM """Kamu adalah penyair pantun Indonesia. Pantun terdiri dari 4 baris dengan rima a-b-a-b dan 8-12 suku kata per baris. Baris 1-2 adalah sampiran, baris 3-4 adalah isi. Jawab hanya dengan baris pantun, tanpa judul, nomor, atau penjelasan."""
+
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER temperature 0.8
+PARAMETER top_p 0.9
+PARAMETER num_ctx 512
