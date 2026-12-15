@@ -55,3 +55,11 @@ Koreksi pembagian peran dari pengguna: Haikal adalah Anggota 3 (deployment),
 Alif adalah Anggota 4 (QA/penulis). Handoff sebelumnya ke Alif dikoreksi; akses
 reader Haikal diverifikasi pada 64 file. Alif tetap memiliki akses untuk QA.
 Notifikasi handoff kepada Haikal dan email koreksi kepada Alif berhasil dikirim (SENT).
+
+## Konfirmasi penerima (Anggota 3, 16 Desember 2026)
+
+Seluruh 64 file diunduh lewat "Dibagikan kepada saya" (4 zip), dengan ukuran setiap potongan sesuai manifest.
+`python -m pantun.deploy.restore_gguf --bagian models/handoff_parts` melaporkan SHA-256 cocok untuk
+`model-f16-00001-of-00002.gguf` (3.967.111.840 B) dan `model-f16-00002-of-00002.gguf` (2.466.576.928 B).
+Model `pantun-llama32` dibuat dari folder kedua shard (Ollama 0.40.22). Hash layer di Ollama sama dengan SHA-256
+shard. Langkah dan kendala unduh dicatat di `deploy/README.md` dan Bab 4 tutorial.

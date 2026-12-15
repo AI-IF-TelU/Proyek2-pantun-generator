@@ -20,23 +20,23 @@ sebelum vs sesudah fine-tuning, dan memimpin demo saat presentasi.
 
 ## Checklist
 **Minggu 1**
-- [ ] Pasang Ollama, `ollama pull llama3.2:3b`, `ollama run llama3.2:3b` lalu minta pantun → screenshot (bukti "sebelum")
-- [ ] `pip install -r requirements.txt`, jalankan `python -m pantun.app.gradio_app` (kolom ft akan error, itu wajar)
+- [x] Pasang Ollama, `ollama pull llama3.2:3b`, `ollama run llama3.2:3b` lalu minta pantun → screenshot (bukti "sebelum")
+- [x] `pip install -r requirements.txt`, jalankan `python -m pantun.app.gradio_app` (kolom ft akan error, itu wajar)
 
 **Minggu 2**
-- [ ] Rapikan UI: contoh input siap klik, tampilan rapi, pesan error yang jelas
-- [ ] Ukur waktu respons model dasar di laptop (CPU vs GPU, jika ada)
+- [x] Rapikan UI: contoh input siap klik, tampilan rapi, pesan error yang jelas
+- [x] Ukur waktu respons model dasar di laptop (CPU vs GPU, jika ada)
 
 **Minggu 3**
-- [ ] Terima GGUF → taruh di `models/gguf/<eksperimen>/` → `python -m pantun.deploy.make_modelfile`
-- [ ] `ollama create pantun-llama32 -f deploy/Modelfile` → `ollama run pantun-llama32` → screenshot
-- [ ] UI menampilkan base vs ft dengan lencana rima
+- [x] Terima GGUF → taruh di `models/gguf/<eksperimen>/` → `python -m pantun.deploy.make_modelfile`
+- [x] `ollama create pantun-llama32 -f deploy/Modelfile` → `ollama run pantun-llama32` → screenshot
+- [x] UI menampilkan base vs ft dengan lencana rima
 - [ ] (Opsional) Coba juga di LM Studio sebagai alternatif, dokumentasikan
-- [ ] Tulis bab **4. Deployment Lokal** dan **5. Demo** di tutorial
+- [x] Tulis bab **4. Deployment Lokal** dan **5. Demo** di tutorial
 
 **Minggu 4**
-- [ ] Siapkan skenario demo: 3 tema + 2 sampiran yang hasilnya bagus DAN 1 contoh kegagalan (jujur lebih dihargai)
-- [ ] Rekam video demo (cadangan kalau demo langsung gagal)
+- [x] Siapkan skenario demo: 3 tema + 2 sampiran yang hasilnya bagus DAN 1 contoh kegagalan (jujur lebih dihargai) — tutorial Bab 5.1–5.3; hanya 2 tema dan 1 sampiran yang benar-benar valid
+- [ ] Rekam video demo (cadangan kalau demo langsung gagal) — belum; butuh perekaman layar oleh Haikal
 
 ## Isi wajib bab tutorial kamu
 - Instalasi Ollama (Windows/macOS/Linux) dengan screenshot
