@@ -147,3 +147,14 @@ def test_bangkitkan_tampilkan_status_memuat_bergantian(monkeypatch):
     assert "Sedang memuat model `ft`" in langkah[1][1] and "Pantun valid" in langkah[1][0]
     assert "Pantun valid" in langkah[2][1]
     assert dipanggil == ["base", "ft"]  # bergantian, kiri dulu
+
+
+def test_kandidat_skenario_lewati_tanpa_tumpang_tindih():
+    from pantun.deploy.skenario_demo import kandidat
+
+    prompts = [{"id": f"t{i}", "mode": "tema", "tema": f"tema{i % 4}"} for i in range(8)]
+    prompts += [{"id": f"s{i}", "mode": "sampiran", "sampiran": ["a", "b"]} for i in range(6)]
+    awal = kandidat(prompts, 2, 3)
+    lanjut = kandidat(prompts, 2, 3, lewati_tema=2, lewati_sampiran=3)
+    assert [p["id"] for p in awal] == ["t0", "t1", "s0", "s1", "s2"]
+    assert [p["id"] for p in lanjut] == ["t2", "t3", "s3", "s4", "s5"]  # tema unik, tanpa duplikat

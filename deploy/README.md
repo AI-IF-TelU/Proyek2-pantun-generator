@@ -73,8 +73,9 @@ python -m pantun.deploy.ukur_latensi --model llama3.2:3b          # GPU (default
 python -m pantun.deploy.ukur_latensi --model llama3.2:3b --cpu    # paksa CPU
 python -m pantun.deploy.ukur_latensi --model pantun-llama32
 python -m pantun.deploy.skenario_demo --tema 8 --sampiran 5       # semua hasil disimpan apa adanya
+python -m pantun.deploy.skenario_demo --lewati-tema 8 --tema 5 --lewati-sampiran 5 --sampiran 10 --nama skenario_demo_2
 ```
-Hasil: `reports/metrics/latensi_*.json`, `reports/eval/skenario_demo.{jsonl,md}`.
+Hasil: `reports/metrics/latensi_*.json`, `reports/eval/skenario_demo{,_2}.{jsonl,md}`.
 
 ## Masalah umum (yang benar-benar ditemui ditandai ✔)
 | Gejala | Penyebab & solusi |

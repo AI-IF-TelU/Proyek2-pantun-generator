@@ -819,6 +819,39 @@ pantun, sedangkan model dasar menulis puisi bebas. Meski begitu, sebagian besar 
 jumlah suku kata, dan maknanya kadang janggal. Sampel 13 prompt ini hanya untuk memilih contoh demo, bukan
 evaluasi; angka resmi dari 100 prompt uji ada di Bab 6.
 
+Catatan koreksi parser: setelah perbaikan parser sampiran (5.3), replay output batch pertama menghasilkan
+**base 0/13** dan ft 3/13. Angka 1/13 di atas adalah hasil historis sebelum koreksi.
+
+**Batch kedua (16 Desember 2026).** Batch pertama hanya menghasilkan 2 tema dan 1 sampiran yang valid, padahal
+skenario demo membutuhkan 3 tema dan 2 sampiran. Karena itu, kandidat **berikutnya** dari `prompts_uji.jsonl`
+dijalankan sekali dengan cara yang sama: 5 tema unik sisanya dan 10 sampiran berikutnya. Prompt yang sudah
+dicoba tidak diulang. File batch pertama tidak ditimpa:
+
+```bash
+python -m pantun.deploy.skenario_demo --lewati-tema 8 --tema 5 --lewati-sampiran 5 --sampiran 10 --nama skenario_demo_2
+# [ok] base: 0/15 valid
+# [ok] ft: 3/15 valid
+```
+
+Hasil lengkapnya ada di `reports/eval/skenario_demo_2.md`. Di batch ini setiap model dijalankan untuk semua prompt
+sekaligus, sehingga angka detik adalah waktu model yang sudah termuat, kecuali panggilan pertama.
+
+**Skenario demo final.** Total 28 kandidat dari dua batch, dengan model ft valid 6/28 dan base 0/28 (setelah koreksi parser).
+
+| # | Prompt | Sesudah (`pantun-llama32`) | Sebelum (`llama3.2:3b`) | Catatan jujur |
+|---|---|---|---|---|
+| 1 | tema pendidikan | valid, a-i-a-i | ❌ a-a-i-a | isi tentang ilmu, sesuai tema |
+| 2 | tema jenaka | valid, u-a-u-a | ❌ i-it-ah-a | sesuai tema |
+| 3 | tema kesehatan | valid, i-a-i-a, [8,9,8,9] | ❌ suku kata 15 | **lolos aturan, tetapi isinya tentang anak pandai, bukan kesehatan** |
+| 4 | sampiran "Kucing bermain mengejar tali, / Kera terbelalak melihat setan," | valid, i-an-i-an | ❌ i-an-i-a | makna isi janggal ("sanggupun") |
+| 5 | sampiran "Makan bakso tambah cuka, / Tumpah airnya jadi basah," | valid, a-ah-a-ah | ❌ a-ah-am-a | rima rapi, tetapi "bau asam sekolah" tidak bermakna |
+| 6 | tema nasihat (**contoh gagal**) | ❌ suku kata 14, "sekitang" | ❌ a-a-u-i | kedua model gagal |
+
+Sampiran "Pohon selasih tumbuh melata, / Tumbuh perdu jauh di sana," juga valid (rima a-a-a-a). Contoh ini
+dijadikan cadangan karena pola a-b-a-b-nya kurang terlihat. "Valid" di tabel berarti lolos aturan otomatis
+`rules.py` (4 baris, rima akhir, suku kata), **bukan** jaminan makna atau kesesuaian tema. Hal itu dinilai manual
+di Bab 6.
+
 ### 5.2 Screenshot sebelum vs sesudah
 
 **Mode tema** ("jenaka"): model dasar menulis 4 baris tanpa rima a-b-a-b, sedangkan model ft menulis pantun dengan
