@@ -45,7 +45,7 @@ def main() -> None:
         with torch.inference_mode():
             out = model.generate(**encoded, **suite["generasi"])
         teks = tok.decode(out[0][encoded["input_ids"].shape[1]:], skip_special_tokens=True)
-        baris, _ = parse_output(teks, mode)
+        baris, _ = parse_output(teks, mode, sampiran=kasus.get("sampiran"))
         lengkap = list(kasus.get("sampiran", [])) + baris
         hasil.append({"mode": mode, "input": {k: v for k, v in kasus.items() if k != "mode"},
                       "raw": teks, "pantun": lengkap, "checks": cek_pantun(lengkap).to_dict(),

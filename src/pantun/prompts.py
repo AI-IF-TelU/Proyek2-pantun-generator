@@ -5,7 +5,8 @@ dan make_modelfile (SYSTEM di Ollama). Kalau format prompt saat training berbeda
 dengan saat inferensi, kualitas model turun drastis. Jadi JANGAN menulis ulang
 prompt di file lain; selalu impor dari sini.
 
-Kalau file ini diubah setelah training, model harus di-training ulang.
+Kalau format pesan prompt diubah setelah training, model harus di-training ulang.
+Perubahan parser keluaran saja tidak mengubah pesan training atau inferensi.
 """
 
 from __future__ import annotations
@@ -70,15 +71,39 @@ def _baris_puisi(baris: str) -> bool:
     return not awal.startswith(("berikut", "tentu", "baik", "ini dia", "pantun", "sampiran", "isi", "catatan"))
 
 
-def parse_output(teks: str, mode: str) -> tuple[list[str], bool]:
+def _pisah_output(teks: str) -> tuple[list[str], list[str]]:
+    mentah = [b for b in teks.strip().splitlines() if b.strip()]
+    bersih = [_RE_KUTIP.sub("", _RE_NOMOR.sub("", b)).strip() for b in mentah]
+    return mentah, [b for b in bersih if _baris_puisi(b)]
+
+
+def _awalan_sampiran(baris: list[str], sampiran: list[str] | None) -> bool:
+    if not sampiran or len(sampiran) != 2 or len(baris) < 2:
+        return False
+    # Abaikan kapital, spasi, nomor dan tanda baca pada pengulangan kedua baris.
+    norm = lambda b: re.sub(r"[\W_]+", "", b.casefold())
+    return all(norm(b) for b in sampiran) and [norm(b) for b in baris[:2]] == [norm(b) for b in sampiran]
+
+
+def sampiran_diulang(teks: str, sampiran: list[str] | None) -> bool:
+    """Apakah output model diawali salinan dua baris sampiran pengguna?"""
+    return _awalan_sampiran(_pisah_output(teks)[1], sampiran)
+
+
+def parse_output(
+    teks: str, mode: str, *, sampiran: list[str] | None = None,
+) -> tuple[list[str], bool]:
     """Ambil baris pantun dari output model.
 
     Return (baris, format_patuh). `format_patuh` = True jika output HANYA berisi
-    baris pantun (tanpa teks tambahan) dengan jumlah baris yang tepat.
+    baris pantun (tanpa teks tambahan) dengan jumlah baris yang tepat. Untuk mode
+    sampiran, berikan dua baris input agar salinannya tidak dihitung sebagai isi.
     """
     target = 4 if mode == MODE_TEMA else 2
-    mentah = [b for b in teks.strip().splitlines() if b.strip()]
-    bersih = [_RE_KUTIP.sub("", _RE_NOMOR.sub("", b)).strip() for b in mentah]
-    puisi = [b for b in bersih if _baris_puisi(b)]
+    mentah, puisi = _pisah_output(teks)
     format_patuh = len(mentah) == target and len(puisi) == target
+    if mode == MODE_SAMPIRAN:
+        while _awalan_sampiran(puisi, sampiran):
+            puisi = puisi[2:]
+            format_patuh = False
     return puisi[:target], format_patuh

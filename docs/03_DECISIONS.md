@@ -3,6 +3,29 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+### [2026-12-16] Review deployment dan koreksi parsing sampiran — oleh Fajri, Anggota 2
+
+Branch deployment terbaru saat fetch adalah `359b7190`, lebih baru daripada commit
+di pesan handoff. Digabung ke `train/tindaklanjut-fajri`; konflik entri keputusan
+diselesaikan dengan mempertahankan kedua catatan anggota. Perubahan lokal pengguna
+di AGENTS.md dipertahankan di luar commit.
+
+Kasus nyata `uji-smp-003` base membuktikan sampiran yang diulang terbaca sebagai isi.
+`parse_output` kini menerima konteks `sampiran` opsional: salinan pasangan dua baris
+di awal dibuang, dua baris isi sesudahnya dipakai; jika hanya salinan, isi kosong.
+Pengulangan tetap dianggap tidak patuh format. Kapital/tanda baca/penomoran diabaikan
+dalam pendeteksian. Ini koreksi parsing, bukan perubahan SYSTEM_PROMPT, pesan user,
+template, dataset atau bobot; AST fungsi pembangun pesan dan konstanta system cocok
+dengan versi deployment, sehingga tidak memerlukan training ulang.
+
+Pemanggil pada UI, score dan dua alat uji adapter meneruskan sampiran input. UI memakai
+pendeteksi bersama dari prompts.py dan tetap memperingatkan pengguna. Replay 26 output
+mentah demo (tanpa memanggil model) mengubah satu hasil: base 1/13 menjadi 0/13 valid;
+ft tetap 3/13. Seluruh sepuluh keluaran dua adapter tambahan Fajri tidak berubah.
+Artefak historis demo tidak ditimpa. Bukti koreksi terpisah:
+`reports/eval/review_sampiran_fajri.json`; panduan balik ke Haikal:
+`reports/eval/REVIEW_HANDOFF_FAJRI.md`. Ini tetap sampel demo, bukan evaluasi final.
+
 ### [2026-12-16] Deploy GGUF F16 v1 ke Ollama: FROM folder, template tertanam — oleh Anggota 3
 Konteks: GGUF historis `llama32-3b-r16-v1` (F16, dua shard) dipulihkan dari handoff Drive, dan kedua shard
 cocok dengan SHA-256 di manifest. `FROM` yang menunjuk shard pertama ditolak Ollama 0.40.22

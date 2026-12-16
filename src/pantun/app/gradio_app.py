@@ -17,7 +17,7 @@ import requests
 
 from pantun.eval.ollama_client import chat, model_tersedia
 from pantun.paths import load_config, read_jsonl
-from pantun.prompts import MODE_SAMPIRAN, MODE_TEMA, build_messages, parse_output
+from pantun.prompts import MODE_SAMPIRAN, MODE_TEMA, build_messages, parse_output, sampiran_diulang
 from pantun.rules import HasilCek, cek_pantun
 
 CFG = load_config("eval")
@@ -57,7 +57,7 @@ def pesan_error(e: Exception, model: str) -> str:
 
 def periksa(out: str, mode: str, sampiran: list[str] | None) -> tuple[list[str], HasilCek, bool]:
     """Parse output model lalu cek pantun utuh (sampiran pengguna + isi model untuk mode sampiran)."""
-    baris, patuh = parse_output(out, mode)
+    baris, patuh = parse_output(out, mode, sampiran=sampiran)
     lengkap = (sampiran + baris) if sampiran else baris
     return lengkap, cek_pantun(lengkap), patuh
 
@@ -76,24 +76,12 @@ def lencana(cek: HasilCek, patuh: bool) -> str:
     ])
 
 
-def _norm(baris: str) -> str:
-    return " ".join("".join(c for c in baris.lower() if c.isalnum() or c.isspace()).split())
-
-
-def mengulang_sampiran(lengkap: list[str], sampiran: list[str] | None) -> bool:
-    """True jika 'isi' dari model hanyalah salinan sampiran pengguna (cek valid jadi tidak bermakna)."""
-    if not sampiran or len(lengkap) < 2 * len(sampiran):
-        return False
-    isi = lengkap[len(sampiran):]
-    return [_norm(b) for b in isi[:len(sampiran)]] == [_norm(b) for b in sampiran]
-
-
 def tampilkan(out: str, mode: str, sampiran: list[str] | None, latensi: float) -> str:
     lengkap, cek, patuh = periksa(out, mode, sampiran)
     status = "🟢 **Pantun valid**" if cek.valid else "🔴 **Belum memenuhi aturan pantun**"
-    if mengulang_sampiran(lengkap, sampiran):
-        status += ("  \n⚠️ **Model mengulang sampiran sebagai isi.** Status valid di atas tidak bermakna: "
-                   "`parse_output` mengambil baris sampiran yang ditulis ulang model.")
+    if mode == MODE_SAMPIRAN and sampiran_diulang(out, sampiran):
+        status += ("  \n⚠️ **Model mengulang sampiran.** Pengulangan tidak dihitung sebagai isi. "
+                   "Periksa hasil dan output mentah.")
     bagian = []
     if lengkap:
         n_sampiran = len(sampiran) if sampiran else 0

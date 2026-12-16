@@ -42,7 +42,7 @@ def set_pantun_train(path) -> set[str]:
 
 
 def nilai_output(row: dict, train_set: set[str]) -> dict:
-    baris, patuh = parse_output(row["output"], row["mode"])
+    baris, patuh = parse_output(row["output"], row["mode"], sampiran=row.get("sampiran"))
     if row["mode"] == MODE_SAMPIRAN:
         baris = list(row["sampiran"]) + baris
     cek = cek_pantun(baris)

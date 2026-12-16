@@ -91,9 +91,11 @@ def test_jalankan_sampiran_diulang_diberi_peringatan(monkeypatch):
     s1, s2 = "Gemuruh tubuh bukan kepalang,", "Diasah lembing berkilat-kilat,"
     out = f"Sampiran:\n{s1}\n{s2}\n\nIsi:\nBunyi pedih mengguncang jiwa,\nMata memandang sang pemenang."
     monkeypatch.setattr(app, "chat", lambda *a, **k: out)
-    assert "mengulang sampiran" in app.jalankan("m", "sampiran", "", s1, s2)
-    assert not app.mengulang_sampiran(["a", "b", "c", "d"], ["a", "x"])
-    assert not app.mengulang_sampiran(["a", "b", "c", "d"], None)
+    hasil = app.jalankan("m", "sampiran", "", s1, s2)
+    assert "mengulang sampiran" in hasil
+    assert "🟢 **Pantun valid**" not in hasil
+    assert app.periksa(out, "sampiran", [s1, s2])[0][2:] == [
+        "Bunyi pedih mengguncang jiwa,", "Mata memandang sang pemenang."]
 
 
 def test_jalankan_sampiran_kosong_tidak_memanggil(monkeypatch):

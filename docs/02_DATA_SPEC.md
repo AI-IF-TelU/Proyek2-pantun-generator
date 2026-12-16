@@ -106,6 +106,18 @@ Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, 
 
 Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
 
+Parsing mode sampiran harus meneruskan dua baris `sampiran` input ke
+`parse_output(output, mode, sampiran=...)`. Salinan pasangan sampiran di awal output
+tidak dihitung sebagai isi; jika tidak tersisa isi, pantun gabungan kurang dari empat
+baris. Output mentah tidak berubah. Pengulangan membuat `format_patuh=False` meskipun
+dua isi sesudahnya dapat diambil. Metrik struktur dan kepatuhan format tetap terpisah.
+
+`reports/eval/review_sampiran_fajri.json` adalah replay keluaran demo historis:
+`tanggal`, `jenis`, `sumber`, hash byte/LF sumber, `commit_deploy_direview`,
+`prompt_training_tetap`, `ringkasan` per tag dan `detail` per pasangan ID/tag.
+Detail memuat pantun/cek sebelum-sesudah dan `berubah`. Bukan output generasi baru
+atau lembar penilaian manusia final.
+
 ## Angka data v3 (2026-12-02, penyeimbangan tema)
 
 Sama dengan v2 di bawah, kecuali hal-hal berikut:

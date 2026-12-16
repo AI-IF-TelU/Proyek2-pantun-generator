@@ -850,6 +850,15 @@ isinya hanya salinan sampiran. UI kini menampilkan peringatan **"Model mengulang
 `mengulang_sampiran`, diuji di `tests/test_deploy_app.py`). `parse_output` sendiri tidak diubah karena juga dipakai
 evaluasi; temuan ini diteruskan ke Anggota 4 agar skor sampiran dari evaluasi otomatis tidak terlalu tinggi.
 
+**Koreksi Fajri, 16 Desember 2026:** penjelasan di atas dan screenshot di bawah adalah
+bukti historis sebelum perbaikan. Parser sekarang menerima sampiran input, membuang
+salinannya dari awal output, lalu mengambil isi setelahnya. Jika model hanya menyalin
+sampiran, tidak ada isi dan hasil bukan pantun empat baris. UI tetap memperingatkan
+pengulangan; parser yang sama dipakai score dan uji adapter. Prompt training/inferensi
+tidak berubah. Replay output demo lama menghasilkan base **0/13**, ft tetap **3/13**
+valid; tidak ada generasi baru atau perubahan output mentah. Lihat
+[bukti dan cara memeriksa](../reports/eval/REVIEW_HANDOFF_FAJRI.md).
+
 ![Contoh gagal mode sampiran](../reports/figures/demo_gagal_sampiran_diulang.png)
 
 ### 5.4 Waktu respons saat demo

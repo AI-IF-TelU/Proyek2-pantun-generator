@@ -39,6 +39,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 - [x] Ekspor dan validasi GGUF F16 v1 (dua shard; Q4_K_M gagal di WSL)
 - [x] Serahkan GGUF kepada Anggota 3: 64 file mendapat akses reader privat, checksum potongan/shard cocok, Gmail terkirim; deploy/HANDOFF_ANGGOTA3.md (#29).
 - [x] Tulis bab **3. Fine-Tuning** di tutorial (hasil WSL dan status Colab dibedakan)
+- [x] Review balik handoff Haikal (16 Desember): sinkronkan deployment terbaru, koreksi parsing sampiran bersama tanpa mengubah prompt training, uji regresi dan replay output demo. Lihat `reports/eval/REVIEW_HANDOFF_FAJRI.md`.
 
 ## Panduan hyperparameter (titik awal)
 | Parameter | Nilai | Alasan |

@@ -50,6 +50,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split perlu ditangani Anggota 1 sebelum skor final. Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
 
 ## Crosscheck Anggota 2 (2026-12-12)
+- [x] Tindak lanjut handoff Haikal — Fajri — 2026-12-16: branch terbaru deployment `359b7190` digabung ke branch Fajri, konflik keputusan diselesaikan tanpa membuang entri anggota lain. Baseline gabungan 59 tes lolos. Parser sampiran diperbaiki dan semua pemanggil terkait diselaraskan; 65 tes lolos. Replay 26 output demo: base terkoreksi 1/13 menjadi 0/13, ft tetap 3/13; sepuluh hasil adapter Fajri tidak berubah. Bukti/petunjuk: `reports/eval/REVIEW_HANDOFF_FAJRI.md`. Bagian teknis Fajri selesai; penilaian final #37 tetap menunggu bahan bersama Alif.
 - [x] Verifikasi akhir tindak lanjut — Fajri — 2026-12-13: 43 tes lolos di workspace dan checkout Git terpisah; hash config/log/data ternormalisasi cocok lintas checkout. Manifest, suite, lima output tiap adapter, langkah akhir 894, serta seluruh 19 file tiap arsip diperiksa. Model/checkpoint tidak masuk Git. Issue final bersama #37 tetap menunggu bahan Alif; 10 skor eksploratif Fajri sudah disetujui.
 - [x] Cadangan penuh baru — Fajri — 2026-12-13: replikasi konfigurasi v1 selesai 894 langkah/2 epoch. Arsip 229.302.807 byte dalam 3 potongan tersimpan di Drive; ukuran/SHA-256 dan reader privat Haikal, Alif, Taura terverifikasi. Restore lokal dan 19 file cocok sumber. Manifest: `reports/training_logs/backup_llama32-3b-r16-replikasi.json`. Adapter historis tetap belum ditemukan; ini cadangan run baru, bukan checkpoint asli v1.
 - [x] Eksperimen pembanding #28 — Fajri — 2026-12-13: Qwen2.5 0.5B selesai 894 langkah/2 epoch, uji 3 tema + 2 sampiran dan kurva tersedia. Kedua adapter baru 0/5 valid; kandidat historis dipertahankan. Tabel: `reports/metrics/perbandingan_adapter_fajri.md`. Cadangan Qwen privat juga diverifikasi dan dipulihkan (19 file).
@@ -93,10 +94,10 @@ Bukti di branch `deploy/ollama-gradio-demo`. Rinciannya ada di tutorial Bab 4–
 - [x] GGUF v1 dari handoff: 64/64 file lengkap; `restore_gguf` melaporkan SHA-256 kedua shard cocok.
 - [x] `make_modelfile` mendukung GGUF terpecah (`FROM` = folder shard) dan diberi tes. Model `pantun-llama32` dibuat dan dijalankan; screenshot di `reports/figures/deploy_ollama_ft_run.png`.
 - [x] UI Gradio sebelum vs sesudah: dua mode, lencana `rules.py`, prompt dari `prompts.py`, parameter generasi sama dengan `eval/generate.py`, pesan error jelas, peringatan jika model mengulang sampiran.
-- [x] Waktu respons (`reports/metrics/latensi_*.json`, n=10, tanpa pemanasan): base GPU rata-rata 3,12 dtk, base CPU 5,23 dtk, ft F16 3,68 dtk (16%/84% CPU/GPU).
+- [x] Waktu respons (`reports/metrics/latensi_*.json`, n=10, setelah satu panggilan pemanasan yang dikecualikan dari rata-rata): base GPU rata-rata 3,12 dtk, base CPU 5,23 dtk, ft F16 3,68 dtk (16%/84% CPU/GPU).
 - [x] Skenario demo 8 tema + 5 sampiran (`reports/eval/skenario_demo.md`): ft 3/13 valid, base 1/13. Valid milik base ternyata false positive karena sampiran diulang. Ini sampel pemilihan demo, bukan evaluasi.
 - [x] Bab 4–5 tutorial dan baris Troubleshooting 8–8c. `pytest`: 55 passed.
 - [ ] Q4_K_M: `ollama create -q` ditolak untuk impor GGUF; belum dicoba dengan llama.cpp.
 - [ ] (Opsional) LM Studio belum dicoba.
 - [ ] Video demo cadangan belum direkam (#43).
-- Untuk Anggota 4: `parse_output` dapat mengambil sampiran yang diulang model sebagai isi, sehingga skor valid mode sampiran bisa terlalu tinggi. Perlu diperiksa sebelum `score` final.
+- Tindak lanjut Fajri 16 Desember: kasus parser tersebut sudah diperbaiki pada branch `train/tindaklanjut-fajri`; bukti replay terpisah di `reports/eval/review_sampiran_fajri.json`. Angka demo di atas adalah bukti historis sebelum koreksi. Untuk score final, Alif perlu memakai versi parser terkoreksi dan meneruskan sampiran input.
