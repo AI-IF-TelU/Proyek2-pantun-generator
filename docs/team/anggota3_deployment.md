@@ -37,6 +37,7 @@ sebelum vs sesudah fine-tuning, dan memimpin demo saat presentasi.
 **Minggu 4**
 - [x] Siapkan skenario demo: 3 tema + 2 sampiran yang hasilnya bagus DAN 1 contoh kegagalan (jujur lebih dihargai) — tutorial Bab 5.1–5.3; dua batch (28 kandidat): 3 tema + 2 sampiran lolos aturan otomatis (makna dicatat jujur) + contoh gagal tema nasihat
 - [x] Rekam video demo (cadangan kalau demo langsung gagal) — 2026-12-16, [Google Drive](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing)
+- [x] Slide bagian Deployment & Demo untuk presentasi — 2026-12-16, [Google Drive](https://docs.google.com/presentation/d/1n0i5Hdmfkg2NVKP9dhH8XGtd0bU4pLxZ/edit?usp=sharing); digabung Anggota 4 ke deck utama
 
 ## Isi wajib bab tutorial kamu
 - Instalasi Ollama (Windows/macOS/Linux) dengan screenshot
