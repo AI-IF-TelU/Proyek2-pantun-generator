@@ -99,6 +99,6 @@ Bukti di branch `deploy/ollama-gradio-demo`. Rinciannya ada di tutorial Bab 4–
 - [x] Bab 4–5 tutorial dan baris Troubleshooting 8–8c. `pytest`: 55 passed.
 - [ ] Q4_K_M: `ollama create -q` ditolak untuk impor GGUF; belum dicoba dengan llama.cpp.
 - [ ] (Opsional) LM Studio belum dicoba.
-- [ ] Video demo cadangan belum direkam (#43).
+- [x] Video demo cadangan direkam dan diunggah ke Google Drive: https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing (#43; slide tetap bagian Anggota 4) — Anggota 3 — 2026-12-16
 - Tindak lanjut Fajri 16 Desember: kasus parser tersebut sudah diperbaiki pada branch `train/tindaklanjut-fajri`; bukti replay terpisah di `reports/eval/review_sampiran_fajri.json`. Angka demo di atas adalah bukti historis sebelum koreksi. Untuk score final, Alif perlu memakai versi parser terkoreksi dan meneruskan sampiran input.
 - [x] Perbaikan parser Fajri (`7b7109a`, `9f1dd81`) diambil ke branch deploy lewat fast-forward; `pytest` 65 passed. Uji ulang di UI sungguhan dengan sampiran `uji-smp-003` (generasi baru, seed 42): base kini tidak valid karena isi asli yang diambil dan peringatan tampil; ft tidak berubah. Screenshot: `reports/figures/demo_sampiran_diulang_setelah_fix.png` — Anggota 3 — 2026-12-16

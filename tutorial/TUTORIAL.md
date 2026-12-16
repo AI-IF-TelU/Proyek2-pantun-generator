@@ -3,7 +3,7 @@
 > Dari dataset mentah sampai model pantun yang jalan di laptop sendiri.
 
 **Kelompok:** [nama kelompok] · **Anggota:** Taura Muhammad Sanubari (103012330280), Muhammad Fajri (103012300062), Muhammad Alif Italiano Syaiza (103012400321), Muchammad Izza Haikal Rochman (103012300092)
-**Repo:** [link GitHub] · **Video demo:** [link, jika ada]
+**Repo:** [link GitHub] · **Video demo:** [DemoPantun_GEN AI.mp4 (Google Drive)](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing)
 
 <!--
 PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
@@ -886,7 +886,7 @@ mulai, dan sampaikan bahwa jeda itu berasal dari pemuatan model, bukan dari pros
 - Seed tetap membuat demo bisa diulang, tetapi satu prompt bukan ukuran kualitas.
 - Hanya diuji di satu laptop Windows dengan GPU NVIDIA 8 GB. Laptop tanpa GPU akan lebih lambat (lihat baris CPU
   di Bab 4.5).
-- Video demo cadangan belum direkam.
+- Video demo cadangan direkam Anggota 3 (16 Desember 2026) dengan alur 5.2–5.3: [tonton di Google Drive](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing).
 
 ## 6. Evaluasi
 *Pemilik: Anggota 4*
