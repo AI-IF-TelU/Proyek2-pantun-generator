@@ -11,6 +11,8 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 ## QA Anggota 4 — pemeriksaan sesi 2026-12-16
 - [x] Checkout diperiksa: bersih pada awal sesi, `main` di `84881b9`, remote `origin` menunjuk repo organisasi.
 - [x] Fetch/status PR #61 dan backlog GitHub: fetch read-only berhasil setelah akses Git lokal ditingkatkan. PR #61 `train/tindaklanjut-fajri` masih open, belum tergabung, meminta review Haikal dan Alif. PR #62 deployment juga open. Issue #25 masih open (Taura + Alif); #37, #36, #39, #38, #46, #45, #44, #43, #49, #48, #23, #22, #11, #10, dan #9 masih open dan ditugaskan/berbagi tugas dengan Alif. Status GitHub diperiksa 2026-12-16.
+- [x] PR Anggota 4 dibuat: [#63](https://github.com/AI-IF-TelU/Proyek2-pantun-generator/pull/63), commit `3a9f1e0` plus pembaruan tutorial Bab 0–1; status open, review diminta ke Fajri. Issue #37 dan #25 diberi komentar bukti; keduanya tetap open.
+- [ ] Project board #1: status item tidak diperbarui, endpoint API Project mengembalikan 404 untuk token saat ini. Item yang belum memenuhi acceptance dibiarkan pada status sebelumnya.
 - [x] Prompt uji tervalidasi lokal: 100 baris JSONL, 100 ID unik, 50 tema dan 50 sampiran.
 - [x] `score.py` diperkuat agar menolak keluaran parsial, ID duplikat/tidak cocok/berurutan beda, prompt berubah, tag/model/output/latensi tak valid; lembar manual dipasangkan menurut ID.
 - [x] Verifikasi handoff Haikal: branch `deploy/ollama-gradio-demo` di commit `cfaedf3` mencatat 64/64 file GGUF dipulihkan dengan checksum cocok, `pantun-llama32` (F16 v1) dibuat dan dijalankan, serta model dasar `llama3.2:3b` berjalan pada Ollama 0.40.22. Screenshot perintah base/ft tersedia. Ini bukti pada lingkungan Haikal dan branch deployment, bukan di mesin QA atau di `main`; PR #62 masih open.

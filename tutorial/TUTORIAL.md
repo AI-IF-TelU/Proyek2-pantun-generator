@@ -2,8 +2,8 @@
 
 > Dari dataset mentah sampai model pantun yang jalan di laptop sendiri.
 
-**Kelompok:** [nama kelompok] · **Anggota:** Taura Muhammad Sanubari (103012330280), Muhammad Fajri (103012300062), Muhammad Alif Italiano Syaiza (103012400321), Muchammad Izza Haikal Rochman (103012300092)
-**Repo:** [link GitHub] · **Video demo:** [link, jika ada]
+**Kelompok:** Kelompok 2 · **Anggota:** Taura Muhammad Sanubari (103012330280), Muhammad Fajri (103012300062), Muchammad Izza Haikal Rochman (103012300092), Muhammad Alif Italiano Syaiza (103012400321)
+**Repo:** [AI-IF-TelU/Proyek2-pantun-generator](https://github.com/AI-IF-TelU/Proyek2-pantun-generator) · **Video demo:** belum tersedia; lihat bukti screenshot UI pada [PR deployment #62](https://github.com/AI-IF-TelU/Proyek2-pantun-generator/pull/62).
 
 <!--
 PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
@@ -29,18 +29,38 @@ PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
 ---
 
 ## 0. Hasil Akhir
-TODO (Anggota 4): satu screenshot UI + satu contoh pantun sebelum vs sesudah + tabel metrik singkat.
-Tujuannya agar pembaca langsung tahu apa yang akan mereka buat.
+
+Proyek ini menghasilkan generator pantun Indonesia lokal dengan dua masukan: tema untuk membuat satu pantun, atau dua baris sampiran untuk dilanjutkan dengan dua baris isi. Target bentuknya empat baris, rima a-b-a-b, dan 8–12 suku kata per baris. Model dasar dan model hasil QLoRA didemokan berdampingan melalui Gradio.
+
+![Contoh UI model dasar dan fine-tuned pada prompt tema](https://raw.githubusercontent.com/AI-IF-TelU/Proyek2-pantun-generator/deploy/ollama-gradio-demo/reports/figures/demo_tema_jenaka.png)
+
+Cuplikan di atas berasal dari bukti UI pada branch deployment Haikal. Itu contoh demo, bukan hasil 100 prompt. Tabel evaluasi terkontrol dan penilaian manual belum tersedia; hasil otomatis harus diisi setelah Bab 6 dijalankan sampai selesai.
 
 ## 1. Pendahuluan & Arsitektur
 *Pemilik: Anggota 4*
-- 1.1 Apa itu pantun dan aturannya (4 baris, a-b-a-b, sampiran–isi, 8–12 suku kata)
-- 1.2 Kenapa LLM biasa kesulitan membuat pantun → tampilkan contoh output model dasar
-- 1.3 Apa itu fine-tuning, LoRA, QLoRA (penjelasan singkat + diagram)
-- 1.4 Arsitektur sistem → diagram dari `docs/01_ARCHITECTURE.md`
-- 1.5 Kebutuhan: VS Code, Python 3.10+, Git, Ollama; Linux/WSL2 dan GPU NVIDIA untuk training
 
-TODO
+Pantun umumnya terdiri dari empat baris. Dua baris pertama menjadi sampiran, dua baris terakhir menyampaikan isi, dan pola bunyi yang dituju adalah a-b-a-b. Proyek ini juga memeriksa 8–12 suku kata per baris sebagai aturan praktis. Pengecek repo menghitung rima dari ejaan dan suku kata secara perkiraan, sehingga penilaian otomatis tidak menggantikan pembacaan manusia.
+
+Model bahasa umum dilatih untuk melanjutkan teks yang masuk akal, bukan untuk memenuhi semua batas bentuk sekaligus. Ia dapat memberi pengantar, membuat jumlah baris yang salah, atau kehilangan rima ketika mengejar tema. Fine-tuning mengajarkan pola dari contoh pantun yang telah disiapkan. LoRA menambahkan parameter kecil yang dilatih di atas bobot model dasar; QLoRA memuat bobot dasar dalam kuantisasi 4-bit selama training agar pemakaian VRAM lebih rendah. Ekspor kandidat proyek ke Ollama menggunakan GGUF F16.
+
+```mermaid
+flowchart LR
+    A[Dataset Sampiran] --> B[Pembersihan dan label tema]
+    B --> C[Train / val / test dan prompt uji]
+    C --> D[QLoRA pada Llama 3.2 3B]
+    D --> E[Adapter dan ekspor GGUF F16]
+    E --> F[Ollama: pantun-llama32]
+    G[llama3.2:3b] --> H[Gradio: sebelum vs sesudah]
+    F --> H
+    C --> I[generate.py: 100 prompt tetap]
+    G --> I
+    F --> I
+    I --> J[score.py dan penilaian manusia]
+```
+
+Prompt inferensi, demo, dan training dibangun dari `src/pantun/prompts.py`. Aturan bentuk yang dipakai pembersihan, UI, dan evaluasi terpusat di `src/pantun/rules.py`. Parameter dan path disimpan di YAML agar pengulangan tidak bergantung pada angka tersebar di kode. Detail alur ada di [arsitektur](../docs/01_ARCHITECTURE.md).
+
+Untuk pipeline data dan QA CPU, siapkan Git dan Python 3.10 atau lebih baru. Evaluasi/inferensi memerlukan Ollama dan kedua model tersedia. Fine-tuning memerlukan Linux/WSL2 (atau Colab alternatif), GPU NVIDIA, driver CUDA yang sesuai, dan paket training pada [panduan VS Code](../docs/06_VSCODE.md). Laptop tanpa GPU tetap dapat menyiapkan data, menjalankan tes, membaca hasil, dan membuat grafik. Langkah instalasi yang dapat disalin ada di Bab 2 dan Bab 3; deployment lokal ada di Bab 4.
 
 ## 2. Persiapan Dataset
 *Pemilik: Anggota 1 (Taura Muhammad Sanubari)*
@@ -629,7 +649,7 @@ Hasil harus dibaca per metrik dan per mode; fine-tuning tidak diasumsikan lebih 
 | Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
 | Muhammad Fajri (103012300062) | Fine-Tuning Engineer | Dua eksperimen QLoRA, log dan kurva loss, ekspor serta handoff GGUF F16 | 3 |
 | Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | Penerima GGUF; deployment Ollama dan demo Gradio menunggu verifikasi runtime | 4, 5 |
-| Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
+| Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | Evaluasi base/ft, metrik dan koordinasi penilaian manual; QA suite; tutorial dan troubleshooting | 0, 1, 6, 7, 8 |
 
 ## 9. Referensi
 - Siallagan, E. A., & Alfina, I. (2023). Poetry Generation for Indonesian Pantun: Comparison Between SeqGAN and GPT-2. *JIKI*, 16(1), 59–67. https://doi.org/10.21609/jiki.v16i1.1113
