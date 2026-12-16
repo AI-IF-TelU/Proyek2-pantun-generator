@@ -68,9 +68,51 @@ def ringkas(nilai: list[dict]) -> dict:
     return out
 
 
+def validasi_output(
+    rows: list[dict], prompts: list[dict], tag: str, model_diharapkan: str | None = None
+) -> None:
+    """Tolak keluaran parsial/tidak selaras sebelum metrik dihitung."""
+    ids_prompt = [p.get("id") for p in prompts]
+    ids_hasil = [r.get("id") for r in rows]
+    if len(ids_hasil) != len(set(ids_hasil)):
+        raise ValueError(f"Output {tag}: ID duplikat.")
+    if ids_hasil != ids_prompt:
+        raise ValueError(
+            f"Output {tag}: ID/jumlah/urutan tidak cocok dengan prompt uji "
+            f"({len(ids_hasil)} keluaran, {len(ids_prompt)} prompt)."
+        )
+    for i, (row, prompt) in enumerate(zip(rows, prompts), 1):
+        if any(row.get(k) != prompt.get(k) for k in ("mode", "tema", "sampiran")):
+            raise ValueError(f"Output {tag}: prompt baris {i} tidak cocok dengan sumber.")
+        if row.get("tag") != tag or not isinstance(row.get("model"), str) or not row["model"]:
+            raise ValueError(f"Output {tag}: tag/model baris {i} tidak valid.")
+        if model_diharapkan is not None and row["model"] != model_diharapkan:
+            raise ValueError(f"Output {tag}: model baris {i} tidak cocok dengan configs/eval.yaml.")
+        if not isinstance(row.get("output"), str) or not row["output"].strip():
+            raise ValueError(f"Output {tag}: keluaran kosong/tidak valid pada {row.get('id')}.")
+        if not isinstance(row.get("latensi_detik"), (int, float)) or row["latensi_detik"] < 0:
+            raise ValueError(f"Output {tag}: latensi tidak valid pada {row.get('id')}.")
+
+
+def buat_penilaian_manual(
+    rows_base: list[dict], nilai_base: list[dict], nilai_ft: list[dict]
+) -> list[list[str]]:
+    """Siapkan empat slot penilai kosong untuk tiap pasangan output dengan ID sama."""
+    ft_by_id = {n["id"]: n for n in nilai_ft}
+    hasil = []
+    for rb, nb in zip(rows_base, nilai_base):
+        nf = ft_by_id[rb["id"]]
+        prompt = rb.get("tema") or " / ".join(rb.get("sampiran", []))
+        pasangan = [rb["id"], rb["mode"], prompt, "\n".join(nb["pantun"]),
+                    "\n".join(nf["pantun"])]
+        hasil.extend([pasangan + ["", "", "", "", "", ""] for _ in range(4)])
+    return hasil
+
+
 def main() -> None:
     cfg = load_config("eval")
     folder = resolve(cfg["folder_output"])
+    prompts = read_jsonl(cfg["file_prompt"])
     train_set = set_pantun_train(cfg["file_train"])
 
     ringkasan, per_tag = {}, {}
@@ -80,6 +122,7 @@ def main() -> None:
             print(f"[lewati] {path} belum ada (jalankan generate --tag {tag})")
             continue
         rows = read_jsonl(path)
+        validasi_output(rows, prompts, tag, cfg["models"][tag])
         nilai = [nilai_output(r, train_set) for r in rows]
         per_tag[tag] = {"rows": rows, "nilai": nilai}
         ringkasan[tag] = ringkas(nilai)
@@ -103,10 +146,10 @@ def main() -> None:
             w.writerow(["id", "mode", "prompt", "pantun_base", "pantun_ft",
                         "skor_tema_base(1-5)", "skor_tema_ft(1-5)",
                         "skor_makna_base(1-5)", "skor_makna_ft(1-5)", "penilai", "catatan"])
-            for rb, nb, nf in zip(per_tag["base"]["rows"], per_tag["base"]["nilai"], per_tag["ft"]["nilai"]):
-                prompt = rb.get("tema") or " / ".join(rb.get("sampiran", []))
-                w.writerow([rb["id"], rb["mode"], prompt, "\n".join(nb["pantun"]), "\n".join(nf["pantun"]),
-                            "", "", "", "", "", ""])
+            for row in buat_penilaian_manual(
+                per_tag["base"]["rows"], per_tag["base"]["nilai"], per_tag["ft"]["nilai"]
+            ):
+                w.writerow(row)
         print(f"[ok] lembar penilaian manual -> {path_csv}")
 
 

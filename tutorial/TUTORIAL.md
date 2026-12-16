@@ -576,14 +576,34 @@ TODO
 
 ## 6. Evaluasi
 *Pemilik: Anggota 4*
-- 6.1 Metode: 100 prompt uji, metrik otomatis (`rules.py`), penilaian manual 4 anggota
-- 6.2 Hasil: tabel dari `reports/metrics/perbandingan.md`
-- 6.3 Penilaian manual: rata-rata skor tema & makna
-- 6.4 Contoh terbaik dan contoh gagal, beserta analisisnya
-- 6.5 Perbandingan dengan penelitian sebelumnya
-- 6.6 Keterbatasan (rima berbasis ejaan, bahasa gaul di data, label tema)
 
-TODO
+Jalankan kedua model dengan set prompt dan parameter yang sama:
+
+```bash
+python -m pantun.eval.generate --tag base
+python -m pantun.eval.generate --tag ft
+python -m pantun.eval.score
+```
+
+`prompts_uji.jsonl` berisi 100 kasus tetap: 50 tema (termasuk tema di luar data) dan 50 sampiran dari test set. `generate.py` membentuk pesan melalui `build_messages()` di `src/pantun/prompts.py`; parameter temperatur, top-p, batas token, seed, dan timeout diambil dari `configs/eval.yaml`. Output mentah berada di `reports/eval/output_{base,ft}.jsonl`.
+
+`score.py` memakai aturan bersama di `src/pantun/rules.py`: format, empat baris, rima ABAB, suku kata 8–12, validitas gabungan, dan orisinalitas terhadap jawaban mode tema di train. Untuk mode sampiran, dua baris masukan digabung dengan dua baris jawaban. Latensi diukur dari panggilan Ollama. Sebelum skor, skrip memastikan seluruh ID dan prompt cocok dengan sumber, output tidak kosong, serta model/tag/latensi tersedia. Ringkasan dan rincian ditulis ke `reports/metrics/eval_{tag}.json` dan `perbandingan.md`.
+
+| Metrik | Base | Fine-tuned |
+|---|---:|---:|
+| format_patuh (%) | menunggu keluaran final | menunggu keluaran final |
+| empat_baris (%) | menunggu keluaran final | menunggu keluaran final |
+| rima_abab (%) | menunggu keluaran final | menunggu keluaran final |
+| suku_kata_ok (%) | menunggu keluaran final | menunggu keluaran final |
+| valid (%) | menunggu keluaran final | menunggu keluaran final |
+| orisinal (%) | menunggu keluaran final | menunggu keluaran final |
+| latensi rata-rata (detik) | menunggu keluaran final | menunggu keluaran final |
+
+Setelah kedua output 100 kasus lolos validasi, `score.py` membuat `reports/eval/penilaian_manual.csv` dengan empat slot kosong per ID (400 baris), dan base/ft dipasangkan berdasarkan ID. Tiap anggota memakai satu slot per kasus, memasukkan nama sendiri, dan menilai tema serta makna secara terpisah untuk base dan ft. Rubrik: **1** tidak sesuai/tidak masuk akal, **2** banyak masalah, **3** sebagian sesuai atau cukup masuk akal, **4** sesuai dengan masalah kecil, **5** sangat sesuai dan koheren. Isi catatan bila memberi nilai 1–2 atau bila ada perbedaan tafsir. Rata-rata hanya dihitung dari nilai yang benar-benar diisi; jangan memberi nilai atas nama anggota lain. Sepuluh skor eksploratif Fajri dari draft AI tetap dicatat sebagai eksploratif dan tidak dipindahkan ke kasus final.
+
+Hasil harus dibaca per metrik dan per mode; fine-tuning tidak diasumsikan lebih baik. Skor struktur bukan ukuran estetika atau ketepatan makna. Label tema berbasis kata kunci tercatat 68% benar pada lembar uji buta, dan `umum` sebesar 26%, sehingga kepatuhan tema dipengaruhi label yang keliru. Audit sebelumnya menemukan 21 sampiran beririsan train–val dan 31 train–test; skor sampiran tidak boleh disebut bebas kebocoran. Rima dihitung dari ejaan dan jumlah suku kata hanya perkiraan. Orisinalitas menguji kecocokan teks persis setelah normalisasi, bukan kemiripan parafrasa. Penilaian manusia tetap diperlukan untuk tema, makna, dan mutu bahasa.
+
+**Status hasil saat tutorial diperbarui:** belum ada tabel angka, contoh keluaran, atau rata-rata penilaian manusia yang dapat dilaporkan. Ollama tidak terpasang pada lingkungan QA sesi ini dan handoff menyatakan penerima belum mengonfirmasi unduhan atau uji Ollama. Isi bagian hasil setelah keluaran final tersedia, bukan dengan skor eksploratif.
 
 ## 7. Troubleshooting
 *Pemilik: Anggota 4, isi dari semua anggota*
@@ -594,21 +614,21 @@ TODO
 | 2 | Data | `No module named pytest` padahal sudah `pip install -r requirements.txt` | Perintah `python` mengarah ke Python di luar venv (laptop punya beberapa versi Python) | Aktifkan venv, atau panggil `.venv\Scripts\python.exe -m ...` langsung. Jangan lupa `pip install -e .` |
 | 3 | Data | Kata rusak setelah pembersihan: "cincin" → "cin-cin", "pegangan" → "pegan-gan" | Perbaikan kata ulang menganggap pengulangan huruf sebagai kata ulang | Kata ulang berimbuhan hanya diperbaiki jika kata dasarnya ≥ 4 huruf. Kata ulang palsu dimasukkan ke `kata_ulang_kecuali` di `configs/data.yaml` |
 | 4 | Data | Banyak pantun berisi "setiap" berlabel persahabatan | Kata kunci dicocokkan sebagai awalan bebas (`setia` cocok "setiap") | Cocokkan kata dasar + imbuhan (`label_tema.py`), lalu jalankan ulang mulai dari `label_tema` |
-| 5 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
-| 6 | Training | TODO | | |
+| 5 | Training | `CUDA out of memory` | VRAM tak cukup untuk model atau batch yang dimuat | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps`, lalu catat konfigurasi/runtime |
+| 6 | Evaluasi | `No module named pantun` | Paket belum dipasang editable atau Python menunjuk ke environment lain | Dari root repo jalankan `python -m pip install -e .`, lalu pakai interpreter yang sama untuk modul |
 | 7 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |
-| 8 | Deploy | TODO | | |
-| 9 | Evaluasi | TODO | | |
-| 10 | | | | |
-| 11 | | | | |
+| 8 | Deploy | `model 'pantun-llama32' not found` | Model belum dibuat atau nama di config berbeda | Ikuti handoff, buat Modelfile dan `ollama create`; samakan nama di `configs/eval.yaml` |
+| 9 | Evaluasi | Koneksi Ollama ditolak | Ollama belum berjalan atau alamat host/port salah | Jalankan Ollama, cek `OLLAMA_HOST` dan pastikan model tampil pada `ollama list` |
+| 10 | Evaluasi | Skor menolak ID/jumlah output | Generasi parsial, kasus berubah, atau keluaran tertukar | Jalankan ulang kedua tag terhadap prompt uji committed; jangan mengubah ID agar validasi lolos |
+| 11 | Evaluasi | Output kosong atau bukan format pantun | Model berhenti terlalu awal atau menambah penjelasan | Periksa output mentah dan parameter config; catat sebagai kegagalan format, jangan sunting prompt bersama untuk menaikkan skor |
 
 ## 8. Pembagian Peran
 
 | Anggota | Peran | Kontribusi utama | Bab yang ditulis |
 |---|---|---|---|
 | Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
-| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | TODO | 3 |
-| Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | TODO | 4, 5 |
+| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | Dua eksperimen QLoRA, log dan kurva loss, ekspor serta handoff GGUF F16 | 3 |
+| Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | Penerima GGUF; deployment Ollama dan demo Gradio menunggu verifikasi runtime | 4, 5 |
 | Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
 
 ## 9. Referensi

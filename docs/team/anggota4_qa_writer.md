@@ -32,8 +32,8 @@ direplikasi. Kamu juga koordinator: menjaga `docs/04_PROGRESS.md` dan tenggat wa
 - [ ] Tulis bab **1. Pendahuluan & Arsitektur** (pakai diagram di `docs/01_ARCHITECTURE.md`)
 
 **Minggu 3**
-- [ ] `generate --tag ft` → `score` → masukkan `perbandingan.md` ke tutorial
-- [ ] Bagikan `penilaian_manual.csv`: **keempat anggota** menilai, hitung rata-rata (bukti kerja kelompok)
+- [ ] `generate --tag ft` → `score` → masukkan `perbandingan.md` ke tutorial (menunggu Ollama + kedua model terverifikasi; jangan isi skor tanpa keluaran nyata)
+- [ ] Bagikan `penilaian_manual.csv`: **keempat anggota** menilai, hitung rata-rata (menunggu keluaran final base/ft dan alamat Gmail terverifikasi)
 - [ ] Pilih 3 contoh terbaik + 2 kegagalan untuk dibahas
 - [ ] Tulis bab **6. Evaluasi**
 
