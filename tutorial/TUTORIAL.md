@@ -861,6 +861,15 @@ valid; tidak ada generasi baru atau perubahan output mentah. Lihat
 
 ![Contoh gagal mode sampiran](../reports/figures/demo_gagal_sampiran_diulang.png)
 
+**Uji ulang di UI setelah perbaikan (Haikal, 16 Desember 2026):** branch deploy di-fast-forward ke commit Fajri
+`9f1dd81`, lalu `pytest` lolos 65 tes. Prompt yang sama dijalankan lagi di UI sungguhan dengan kedua model.
+Ini generasi baru, bukan replay. Dengan seed 42, model dasar kembali menulis ulang sampiran berlabel
+"Sampiran:/Isi:". Bedanya, parser kini membuang salinan itu dan mengambil isi aslinya ("Bunyi pedih mengguncang
+jiwa, / Mata memandang sang pemenang."). Hasilnya: rima ang-at-a-ang ❌, status **belum memenuhi aturan pantun**,
+peringatan "Model mengulang sampiran" tampil, dan format bersih ⚠️. Kolom model ft tidak berubah (rima ang-at-i-a ❌).
+
+![Sampiran diulang setelah perbaikan parser](../reports/figures/demo_sampiran_diulang_setelah_fix.png)
+
 ### 5.4 Waktu respons saat demo
 
 Angka ⏱️ di UI adalah waktu satu panggilan, **termasuk** waktu memuat model. Model F16 tidak muat di VRAM bersama
