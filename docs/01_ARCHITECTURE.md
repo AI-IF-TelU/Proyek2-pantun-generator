@@ -13,7 +13,7 @@ flowchart LR
     subgraph A2[Anggota 2 - VS Code/WSL GPU]
         B -->|train/val.jsonl| T[train_unsloth.py<br/>QLoRA r=16]
         T --> PL[plot_loss.py]
-        T --> E[export_gguf.py<br/>q4_k_m]
+        T --> E[export_gguf.py<br/>target q4_k_m; fallback F16]
     end
     subgraph A3[Anggota 3 · Laptop]
         E -->|.gguf| M[make_modelfile.py] --> O[(Ollama<br/>pantun-llama32)]
@@ -37,8 +37,9 @@ flowchart LR
 
 ## Keputusan desain
 
-- **Model dasar** Llama 3.2 3B Instruct: muat di T4 dengan QLoRA, training cepat (< 30 menit), dan model dasarnya
-  lemah membuat pantun sehingga peningkatan setelah fine-tuning terlihat jelas.
+- **Model dasar** Llama 3.2 3B Instruct: QLoRA dipakai untuk menyesuaikan kebutuhan memori;
+  run lokal telah berjalan pada RTX 4050 6 GB. Durasi aktual dicatat pada log eksperimen.
+  Peningkatan kualitas harus diuji terhadap model dasar; tidak diasumsikan dari loss saja.
 - **Dua mode dalam satu model**: data yang sama dipakai dua kali (tema→pantun, sampiran→isi) tanpa menambah pengumpulan data.
 - **Split per pantun sebelum dibuat contoh**: pantun di test set tidak pernah terlihat saat training dalam mode apa pun.
 - **Model dasar diberi SYSTEM_PROMPT yang sama saat evaluasi**: perbandingan adil, perbedaan murni karena fine-tuning.

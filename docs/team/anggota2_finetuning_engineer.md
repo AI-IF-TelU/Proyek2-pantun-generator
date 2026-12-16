@@ -27,18 +27,19 @@ dan menghasilkan file GGUF untuk Anggota 3.
 
 **Minggu 2**
 - [x] Training penuh eksperimen #1 (config default) selesai di WSL; log tersimpan di `reports/training_logs/log_history.json`
-- [ ] Cadangkan checkpoint/adapter training penuh #1 ke penyimpanan model tim untuk akses lintas laptop
+- [x] Cadangkan adapter/checkpoint penuh run replikasi konfigurasi #1 (894 langkah/2 epoch) ke Drive privat tim; checksum dan restore 19 file terverifikasi. Manifest `reports/training_logs/backup_llama32-3b-r16-replikasi.json`. Checkpoint historis #1 belum ditemukan; cadangan ini run baru, bukan bobot asli GGUF lama.
 - [x] `plot_loss` → simpan kurva v1 (`reports/figures/kurva_loss_v1.png`)
 - [x] `coba_lora` untuk 3 tema + 2 sampiran; output tersimpan untuk perbandingan di `reports/eval/`
 - [x] Isi tabel eksperimen di `docs/03_DECISIONS.md`
 
 **Minggu 3**
 - [x] Eksperimen #2 (mengubah satu variabel: LR 1e-4); bandingkan val loss dan validitas pada 5 prompt eksploratif
-- [ ] (Opsional) Eksperimen pembanding dengan model lain (Gemma 2 9B / Qwen 2.5 7B); ingat ganti `chat_template` + penanda
+- [x] (Opsional) Pembanding Qwen2.5 0.5B agar muat GPU 6 GB: 894 langkah/2 epoch, template dan penanda sesuai Qwen, lima prompt bersama, tabel/kurva dan cadangan terverifikasi. Lihat `reports/metrics/perbandingan_adapter_fajri.md` (#28).
 - [x] Pilih kandidat sementara v1 dan catat alasan/perbandingannya di `docs/03_DECISIONS.md`
 - [x] Ekspor dan validasi GGUF F16 v1 (dua shard; Q4_K_M gagal di WSL)
 - [x] Serahkan GGUF kepada Anggota 3: 64 file mendapat akses reader privat, checksum potongan/shard cocok, Gmail terkirim; deploy/HANDOFF_ANGGOTA3.md (#29).
 - [x] Tulis bab **3. Fine-Tuning** di tutorial (hasil WSL dan status Colab dibedakan)
+- [x] Review balik handoff Haikal (16 Desember): sinkronkan deployment terbaru, koreksi parsing sampiran bersama tanpa mengubah prompt training, uji regresi dan replay output demo. Lihat `reports/eval/REVIEW_HANDOFF_FAJRI.md`.
 
 ## Panduan hyperparameter (titik awal)
 | Parameter | Nilai | Alasan |
@@ -47,7 +48,7 @@ dan menghasilkan file GGUF untuk Anggota 3.
 | learning_rate | 2e-4 | Standar QLoRA; turunkan ke 1e-4 jika loss naik-turun tajam |
 | epochs | 2 | ~8K contoh; lebih banyak epoch berisiko menghafal (cek metrik `orisinal`) |
 | max_seq_length | 256 | Pantun + prompt < 150 token |
-| batch efektif | 8 × 2 = 16 | Muat di T4 |
+| batch efektif | 1 × 16 = 16 (Llama); 4 × 4 = 16 (Qwen pembanding) | Setelan aktual GPU lokal 6 GB; lihat config tiap eksperimen |
 
 Tanda bahaya: val loss naik sementara train loss terus turun (overfitting), atau loss di bawah ~0.5 (kemungkinan menghafal).
 

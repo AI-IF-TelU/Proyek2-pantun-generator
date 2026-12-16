@@ -3,7 +3,7 @@
 > Dari dataset mentah sampai model pantun yang jalan di laptop sendiri.
 
 **Kelompok:** [nama kelompok] · **Anggota:** Taura Muhammad Sanubari (103012330280), Muhammad Fajri (103012300062), Muhammad Alif Italiano Syaiza (103012400321), Muchammad Izza Haikal Rochman (103012300092)
-**Repo:** [link GitHub] · **Video demo:** [link, jika ada]
+**Repo:** [link GitHub] · **Video demo:** [DemoPantun_GEN AI.mp4 (Google Drive)](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing)
 
 <!--
 PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
@@ -481,7 +481,7 @@ training (Bab 3), langkah-langkah di bab ini tidak wajib dijalankan ulang.
 ## 3. Fine-Tuning dengan QLoRA
 *Pemilik: Anggota 2 (Muhammad Fajri, 103012300062)*
 
-> Eksperimen Anggota 2 sudah dijalankan secara lokal di WSL dengan RTX 4050 6 GB, bukan di Colab. Log, kurva loss, evaluasi adapter, dan GGUF F16 tersedia sebagaimana dirangkum di bawah. Notebook Colab sudah disiapkan, tetapi belum dieksekusi pada runtime Colab T4; versi paket Colab dan hasil smoke test khusus Colab belum tersedia.
+> Training dan smoke test dijalankan secara lokal di VS Code/WSL dengan RTX 4050 6 GB. Kode, konfigurasi, log dan kurva berada di repo; bobot disimpan terpisah. Bukti smoke test terbaru: 30 langkah, status selesai, 455 detik. Colab tidak menjadi syarat eksekusi.
 
 ### 3.1 Mengapa QLoRA dan Llama 3.2 3B
 
@@ -498,7 +498,7 @@ atau tidak lengkap ditolak dan file hasil yang sudah ada tidak ditimpa.
 
 **Jalur lokal tim (12 Desember 2026):** gunakan `notebooks/finetune_vscode.ipynb`
 dan [panduan VS Code](../docs/06_VSCODE.md). Kode, config, data dan laporan dibagikan
-melalui repo; Docker tidak diperlukan. Jalur Colab di bawah menjadi alternatif.
+melalui repo; Docker dan Colab tidak diperlukan untuk jalur lokal ini.
 
 Buka repo di VS Code (Remote WSL/Linux untuk training), pasang paket sesuai panduan,
 lalu pilih interpreter lingkungan GPU. Modul Python ada di `src/pantun/train/` dan
@@ -531,7 +531,7 @@ Kurva v2:
 
 Uji eksploratif dengan seed 3407 pada 3 tema dan 2 sampiran menghasilkan 1/5 pantun valid untuk v1 dan 0/5 untuk v2 menurut `rules.py`. Kandidat sementara adalah v1, tetapi hasil ini belum memenuhi sasaran dan lima prompt tidak cukup untuk klaim kualitas umum. Hasil lengkap ada di `reports/eval/adapter_llama32-3b-r16-v1.jsonl` dan `adapter_llama32-3b-r16-lr1e4-v2.jsonl`. Kurva loss v1 ditampilkan di bawah; loss validasi relatif datar dari epoch 1 ke 2. Rima dicek dari ejaan dan merupakan perkiraan. Duplikasi sampiran lintas split (21 train-val, 31 train-test) harus ditangani sebelum metrik evaluasi final ditafsirkan.
 
-Ekspor Q4_K_M gagal di WSL karena quantizer prebuilt llama.cpp tidak dapat dijalankan dan installer otomatis gagal. Sebagai fallback, converter resmi llama.cpp menghasilkan GGUF F16 dalam dua shard: `model-f16-00001-of-00002.gguf` (3.967.111.840 byte) dan `model-f16-00002-of-00002.gguf` (2.466.576.928 byte). Keduanya lolos pembacaan GGUFReader: format v3 dan 255 tensor total. Q4_K_M gagal karena quantizer prebuilt tidak dapat dijalankan di WSL. Unggah langsung ke Drive ditolak karena batas connector 100 MiB per file, sehingga handoff belum tuntas; jangan lanjutkan deployment sebelum kedua shard tersedia bagi Anggota 3. F16 jauh lebih besar daripada Q4_K_M dan belum diuji dengan Ollama. Model dan checkpoint tidak dimasukkan Git.
+Ekspor Q4_K_M sebelumnya gagal karena quantizer prebuilt llama.cpp tidak berjalan di WSL. Converter resmi menghasilkan dua shard GGUF F16: model-f16-00001-of-00002.gguf (3.967.111.840 byte) dan model-f16-00002-of-00002.gguf (2.466.576.928 byte), tervalidasi GGUFReader v3 dengan 255 tensor total. Batas unggah connector 100 MiB diatasi dengan 63 potongan. Handoff ke Haikal (Anggota 3) sudah selesai dari sisi pengirim: akses reader privat terverifikasi, checksum tiap potongan dan penyatuan cocok, serta Gmail terkirim. Panduan dan manifest ada di deploy/HANDOFF_ANGGOTA3.md. Model F16 belum diklaim lolos Ollama; pengujian deployment dilanjutkan Haikal. Adapter, checkpoint, dan GGUF tidak dimasukkan Git.
 ### 3.3 Parameter eksperimen pertama
 
 Semua nilai ada di `configs/train.yaml`.
@@ -558,6 +558,33 @@ Serahkan folder GGUF melalui Drive kepada Anggota 3 dengan nama eksperimen `llam
 
 Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard sudah diekspor dan divalidasi; 63 potongannya sudah diunggah ke Drive, akses reader privat seluruh file sudah diberikan kepada Anggota 3 dan notifikasi Gmail sudah terkirim (12 Desember 2026). Untuk replikasi lokal, ikuti `docs/06_VSCODE.md`, jalankan Python dari VS Code/WSL dan catat versi runtime aktual. Jika muncul CUDA out-of-memory, turunkan batch per perangkat dan sesuaikan akumulasi gradien di `configs/train.yaml`, lalu catat sebagai eksperimen baru. Jika versi TRL menolak nama argumen, skrip menyaring opsi berdasarkan signature versi terpasang; simpan output error dan versi paket untuk catatan troubleshooting.
 
+### 3.6 Cadangan penuh dan eksperimen pembanding tambahan
+
+Pada 13 Desember 2026 Fajri menjalankan ulang konfigurasi v1 dengan nama terpisah
+`llama32-3b-r16-replikasi`, karena adapter/checkpoint historis tidak ditemukan.
+Run baru selesai 894 langkah/2 epoch. Pembanding Qwen2.5 0.5B juga selesai penuh
+dengan batch efektif 16, template dan penanda chat sesuai keluarga Qwen.
+
+![Kurva replikasi Llama](../reports/figures/kurva_loss_replikasi.png)
+![Kurva pembanding Qwen](../reports/figures/kurva_loss_qwen05b.png)
+
+Lihat [tabel hasil dan keluaran aktual](../reports/metrics/perbandingan_adapter_fajri.md).
+Keduanya 0/5 valid pada lima prompt eksploratif yang sama. Loss validasi Llama
+naik tipis pada epoch kedua; loss Qwen turun, tetapi loss lintas tokenizer tidak
+dibandingkan langsung. Hasil ini tidak mendukung penggantian kandidat deployment
+historis atau klaim peningkatan kualitas umum.
+
+Cadangan adapter dan checkpoint akhir kedua run sudah diunggah privat ke Drive,
+checksum cocok, reader Haikal/Alif/Taura terverifikasi. Uji restore dan pemeriksaan
+19 file setiap arsip berhasil. Manifest ber-URL: [Llama](../reports/training_logs/backup_llama32-3b-r16-replikasi.json)
+dan [Qwen](../reports/training_logs/backup_qwen25-05b-r16-pembanding.json).
+Perintah training, uji adapter, backup dan pemulihan ada di [panduan VS Code](../docs/06_VSCODE.md).
+Bobot replikasi baru berbeda artefak dari GGUF historis yang telah diserahkan.
+
+Sepuluh catatan/skor eksploratif dari draft AI sudah ditinjau dan disetujui Fajri;
+[provenance dan persetujuannya dicatat](../reports/eval/CATATAN_FAJRI.md). Penilaian
+final base/ft issue #37 tetap memakai bahan bersama dari Alif setelah tersedia.
+
 ## 4. Deployment Lokal dengan Ollama
 *Pemilik: Anggota 3*
 - 4.1 Instalasi Ollama
@@ -565,14 +592,374 @@ Training selesai dijalankan di WSL dengan RTX 4050 6 GB. GGUF F16 dua shard suda
 - 4.3 `ollama create` dan `ollama run`
 - 4.4 Menjalankan UI Gradio
 
-TODO
+Semua langkah di bab ini dijalankan Anggota 3 pada 15–16 Desember 2026 di laptop uji berikut:
+Windows 11 Pro 10.0.26100, Intel Core i5-12400F (6 core/12 thread), RAM 15,8 GB, NVIDIA GeForce RTX 5060 8 GB
+(driver 616.92), Python 3.12.10, Ollama 0.40.22, Gradio 6.33.1. Ringkasan perintah juga ada di `deploy/README.md`.
+
+### 4.0 Menerima GGUF dari Anggota 2
+
+Bobot yang dipakai adalah kandidat historis `llama32-3b-r16-v1` (GGUF F16, dua shard), bukan adapter replikasi
+atau model pembanding lain. File ini dibagikan lewat Drive sebagai 63 potongan. Ukuran dan SHA-256 setiap potongan
+tercatat di `deploy/GGUF_HANDOFF.json`.
+
+1. Buka drive.google.com → **Dibagikan kepada saya** dengan akun penerima, pilih semua potongan `model-f16-*`,
+   lalu **Download**. Drive mengirim empat zip (±1,6 GB per zip).
+2. Ekstrak semua potongan ke `models/handoff_parts/` (folder `models/` di-ignore Git).
+3. Satukan dan verifikasi:
+
+```bash
+python -m pantun.deploy.restore_gguf --bagian models/handoff_parts
+```
+
+Pada laptop uji, ke-64 file (63 potongan + README) lengkap dengan ukuran sesuai manifest. Penyatuan memakan waktu
+±2 menit, dan kedua shard dilaporkan `SHA-256 cocok`: `model-f16-00001-of-00002.gguf` (3.967.111.840 B) dan
+`model-f16-00002-of-00002.gguf` (2.466.576.928 B).
+
+Jalur unduh lain yang dicoba gagal, dan kegagalan itu dicatat di Bab 7: tautan unduh langsung menghasilkan
+`403`, dan rclone ditolak Google dengan `Error 403: rate_limit_exceeded`. Siapkan ±20 GB ruang kosong.
+
+### 4.1 Instalasi Ollama
+
+- **Windows:** unduh installer dari https://ollama.com/download atau jalankan `winget install Ollama.Ollama`.
+- **macOS:** unduh aplikasi dari halaman yang sama.
+- **Linux:** `curl -fsSL https://ollama.com/install.sh | sh`.
+
+Langkah Windows di atas sudah diuji. Langkah macOS dan Linux belum diuji tim.
+
+Sesudah instalasi, buka **terminal baru**. Terminal yang sudah terbuka sebelumnya belum membaca PATH baru, sehingga
+muncul error `ollama : The term 'ollama' is not recognized`:
+
+![Error PATH tepat setelah instalasi](../reports/figures/deploy_error_ollama_path.png)
+
+Drive C: laptop uji hanya punya ±15 GB ruang kosong, jadi lokasi model Ollama dipindahkan **sebelum** mengunduh model:
+
+```powershell
+[Environment]::SetEnvironmentVariable('OLLAMA_MODELS','D:\OllamaModels','User')
+# keluar dari Ollama (ikon tray → Quit), lalu buka lagi
+```
+
+Ambil model dasar dan coba minta pantun. Ini adalah bukti "sebelum fine-tuning":
+
+```bash
+ollama pull llama3.2:3b
+ollama run --verbose llama3.2:3b "Buatkan satu pantun bertema persahabatan."
+```
+
+![Model dasar di Ollama](../reports/figures/deploy_ollama_base_run.png)
+
+Model dasar berjalan 100% di GPU dengan kecepatan ±135 token/detik. Namun jawabannya 12 baris dan bukan pantun
+4 baris. Panggilan pertama memakan 1 menit 35 detik total, 46 detik di antaranya untuk memuat model.
+
+### 4.2 Membuat Modelfile
+
+Modelfile tidak ditulis tangan. File ini dibuat dari config dan `prompts.py` supaya sama dengan saat training:
+
+```bash
+python -m pantun.deploy.make_modelfile
+# [ok] D:\Project GEN AI\deploy\Modelfile
+# Langkah berikutnya:
+#   ollama create pantun-llama32 -f deploy/Modelfile
+```
+
+Isi `deploy/Modelfile` (dipersingkat):
+
+```
+FROM ../models/gguf/llama32-3b-r16-v1
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|> ... <|eot_id|>"""
+SYSTEM """Kamu adalah penyair pantun Indonesia. Pantun terdiri dari 4 baris ..."""
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER temperature 0.8
+PARAMETER top_p 0.9
+PARAMETER num_ctx 512
+```
+
+| Baris | Arti | Sumber |
+|---|---|---|
+| `FROM` | Bobot model. Untuk GGUF terpecah, isinya **folder** yang memuat semua shard (lihat di bawah). | hasil `restore_gguf` |
+| `TEMPLATE` | Cara pesan system/user/assistant dirangkai menjadi teks. Formatnya harus sama dengan template saat training; kalau berbeda, model menerima format yang belum pernah dilihatnya, sehingga muncul token aneh atau jawaban yang tidak berhenti. | `configs/eval.yaml: modelfile.template` = `llama3` |
+| `SYSTEM` | Instruksi tetap untuk setiap percakapan. | `SYSTEM_PROMPT` di `src/pantun/prompts.py` (sama dengan training) |
+| `PARAMETER stop` | Token penanda akhir giliran keluarga Llama 3, supaya model berhenti setelah menjawab. | dipasangkan dengan template |
+| `PARAMETER temperature/top_p/num_ctx` | Pengaturan bawaan sampling dan panjang konteks. | `configs/eval.yaml: modelfile.parameter` |
+
+**Temuan 1: GGUF terpecah harus dirujuk sebagai folder.** Percobaan pertama memakai
+`FROM .../model-f16-00001-of-00002.gguf` dan gagal dengan pesan berikut:
+
+```
+Error: invalid split GGUF: split GGUF "model-f16-00001-of-00002.gguf" has 1 shards, expected 2
+```
+
+Penyebabnya, Ollama 0.40.22 hanya menyalin file yang disebut di `FROM`. Masalah ini selesai setelah `FROM` diganti
+menjadi folder yang berisi kedua shard. Perbaikan itu kini dilakukan otomatis oleh `make_modelfile`, yang juga
+menolak shard yang hilang dan folder yang berisi GGUF lain (diuji di `tests/test_deploy_app.py`).
+
+**Temuan 2: Ollama memakai template yang tertanam di GGUF.** GGUF hasil ekspor Unsloth membawa chat template sendiri.
+Karena itu `ollama show pantun-llama32` melaporkan `template source gguf_chat_template`, dan Ollama memakai template
+Jinja `llama-3.1` dari Unsloth (template yang sama dengan saat training) alih-alih `TEMPLATE` di Modelfile.
+`SYSTEM` dan `PARAMETER` tetap dipakai. Hasilnya bisa diperiksa dengan:
+
+```bash
+ollama show pantun-llama32 --template
+ollama show pantun-llama32 --system
+ollama show pantun-llama32 --parameters
+```
+
+### 4.3 `ollama create` dan `ollama run`
+
+```bash
+ollama create pantun-llama32 -f deploy/Modelfile   # ±3 menit: menyalin 6,4 GB
+ollama run --verbose pantun-llama32 "Buatkan satu pantun bertema persahabatan."
+```
+
+![Model hasil fine-tuning di Ollama](../reports/figures/deploy_ollama_ft_run.png)
+
+Model `pantun-llama32` (F16, 6,4 GB) berhasil dibuat. Hash kedua layer GGUF di Ollama sama dengan SHA-256 shard
+di manifest handoff. Pada contoh di atas model menjawab dalam 4 baris dengan kecepatan ±32 token/detik:
+
+```
+Hari panas mengenakan kain,
+Ambil papan dan jahitlah,
+Meski kau pergi jajan,
+Semua tetap tetap sahabat tua.
+```
+
+Bentuknya sudah 4 baris, tetapi rima dan maknanya belum sempurna. Kualitas model dinilai di Bab 6, bukan dari
+satu contoh ini.
+
+**Ukuran vs VRAM.** Model F16 3B berukuran 6,4 GB, dan bersama KV cache tidak muat penuh di GPU 8 GB. Hasil
+`ollama ps` menunjukkan `16%/84% CPU/GPU`. Konsekuensinya, model dasar dan model fine-tuning tidak bisa berada di
+VRAM bersamaan; setiap kali UI berganti model, Ollama memuat ulang bobotnya. Hasil pengukuran alternatif
+kuantisasi ada di 4.5.
+
+### 4.4 Menjalankan UI Gradio
+
+```bash
+python -m pantun.app.gradio_app              # http://127.0.0.1:7860
+python -m pantun.app.gradio_app --port 7861  # jika port 7860 dipakai
+python -m pantun.app.gradio_app --share      # link publik sementara untuk presentasi
+```
+
+Rancangan UI (`src/pantun/app/gradio_app.py`):
+
+- Prompt dibuat dengan `build_messages` dari `prompts.py`. Pemisahan baris dilakukan dengan `parse_output`, dan
+  pemeriksaan pantun dengan `cek_pantun` dari `rules.py`. UI tidak menyalin logika keduanya.
+- **Perbandingan yang adil:** kedua model menerima prompt yang sama dan parameter generasi yang sama dari
+  `configs/eval.yaml: generasi` (temperature 0,8, top_p 0,9, num_predict 120, seed 42), yaitu pengaturan yang juga
+  dipakai `eval/generate.py`. Slider suhu boleh diubah saat demo, tetapi nilainya selalu sama untuk kedua kolom.
+  Kedua model dipanggil bergantian, bukan paralel, supaya keduanya tidak berebut GPU dan waktu responsnya bisa
+  dibandingkan.
+- Untuk mode `sampiran`, kedua baris dari pengguna digabung dengan 2 baris isi dari model sebelum diperiksa.
+- Lencana: jumlah baris, rima a-b-a-b (dengan akhiran setiap baris), suku kata per baris, status valid, dan
+  waktu respons. Output mentah tetap bisa dibuka untuk diperiksa.
+- Pesan error yang jelas: Ollama tidak berjalan, *timeout*, dan model belum ada (dengan perintah
+  `ollama create`/`ollama pull` yang perlu dijalankan).
+- Contoh input yang bisa langsung diklik diambil dari `data/eval/prompts_uji.jsonl`, ditambah satu tema di luar data.
+- Status bertahap: selama menunggu, kolom yang sedang diproses menampilkan **"⏳ Sedang memuat model …"**, sedangkan
+  kolom berikutnya menampilkan "⏸️ Menunggu giliran". Dengan begitu, jeda ±1 menit saat model berganti tidak terlihat
+  seperti UI macet.
+
+### 4.5 Waktu respons
+
+Diukur dengan `python -m pantun.deploy.ukur_latensi --model <nama> [--cpu]`. Setiap pengukuran memakai
+10 prompt uji (5 tema dan 5 sampiran), dan panggilan pemanasan (memuat model) tidak dihitung. Hasil lengkap ada
+di `reports/metrics/latensi_*.json`.
+
+| Model | Perangkat (`ollama ps`) | Pemanasan | Rata-rata | Median | Rentang |
+|---|---|---|---|---|---|
+| `llama3.2:3b` (Q4_K_M, 2,0 GB) | 100% GPU | 7,5 dtk | 3,1 dtk | 2,3 dtk | 2,2–10,4 dtk |
+| `llama3.2:3b` | 100% CPU (`num_gpu: 0`) | 30,4 dtk | 5,2 dtk | 5,5 dtk | 4,1–7,0 dtk |
+| `pantun-llama32` (F16, 6,4 GB) | 16%/84% CPU/GPU | 49,7 dtk | 3,7 dtk | 3,1 dtk | 2,7–5,6 dtk |
+
+Waktu respons bergantung pada panjang jawaban. Model dasar sering menulis lebih dari 4 baris, sedangkan batas
+120 token membatasi kedua model. Karena itu angka di atas mengukur pengalaman demo, bukan kecepatan per token.
+Sampelnya hanya 10 prompt di satu laptop. Saat UI berganti model, ada tambahan waktu muat ulang (contoh di Bab 5).
+
+**Alternatif kuantisasi belum tersedia.** Q4_K_M akan membuat model ft (±2 GB) muat penuh di GPU bersama model dasar.
+Namun `ollama create pantun-llama32-q4 -q q4_K_M -f deploy/Modelfile` ditolak Ollama 0.40.22 dengan pesan
+`Error: create-time quantization is only supported for safetensors imports; quantize GGUF models before importing`.
+Upaya Q4_K_M saat ekspor oleh Anggota 2 juga gagal (Bab 3). Kuantisasi harus dilakukan dengan `llama-quantize` dari
+llama.cpp sebelum impor, lalu dievaluasi ulang karena kualitasnya bisa berbeda dari F16. Demo dan evaluasi resmi
+memakai F16.
+
+### 4.6 Alternatif: LM Studio (opsional)
+
+GGUF yang sama juga bisa dijalankan di [LM Studio](https://lmstudio.ai) tanpa mengubah bobot. Langkah ini diuji
+pada 16 Desember 2026 di laptop yang sama dengan LM Studio 0.4.31 (`winget install ElementLabs.LMStudio`).
+CLI `lms` ada di folder instalasi (`resources\app\.webpack\lms.exe`). Buka aplikasinya sekali agar folder
+`~/.lmstudio` terbentuk.
+
+1. **Folder model.** Bawaan LM Studio adalah `~/.lmstudio/models` di drive C:. Karena C: sempit, `downloadsFolder` di
+   `~/.lmstudio/settings.json` diganti ke `D:\LMStudioModels` saat aplikasi ditutup (atau lewat menu My Models di
+   aplikasi).
+2. **Impor tanpa menyalin.** Kedua shard di-*hard link* ke folder model, sehingga tidak ada salinan 6,4 GB tambahan.
+   Hard link hanya bisa dibuat di drive yang sama.
+
+```powershell
+lms import -y -L --user-repo pantun/llama32-3b-r16-v1 models\gguf\llama32-3b-r16-v1\model-f16-00001-of-00002.gguf
+lms import -y -L --user-repo pantun/llama32-3b-r16-v1 models\gguf\llama32-3b-r16-v1\model-f16-00002-of-00002.gguf
+lms load llama32-3b-r16-v1 --context-length 512 --gpu max -y   # "Model loaded successfully in 56.00s. (5.99 GiB)"
+lms server start                                               # API kompatibel OpenAI di port 1234
+python -m pantun.deploy.uji_lmstudio --model "llama32-3b-r16-v1:2"   # identifier dari `lms ps`
+```
+
+`uji_lmstudio` menjalankan 6 prompt skenario demo final (Bab 5.1) dengan prompt dari `prompts.py`, parameter
+generasi dari `configs/eval.yaml`, dan pengecekan yang sama dengan UI. Hasilnya disimpan di
+`reports/eval/lmstudio_uji.jsonl`.
+
+![Model ft di LM Studio](../reports/figures/deploy_lmstudio_run.png)
+
+Hasil: **2/6 valid** (jenaka, kesehatan). Output bersih tanpa token `<|eot_id|>` dan berbentuk pantun empat baris
+atau dua baris isi. Artinya, LM Studio juga memakai chat template yang tertanam di GGUF. Teks yang dihasilkan
+**berbeda** dari Ollama walaupun seed dan parameternya sama, karena implementasi sampler dan versi llama.cpp kedua
+aplikasi berbeda. Satu prompt dengan seed tetap hanya bisa diulang di runtime yang sama. Demo dan evaluasi resmi tetap
+memakai Ollama, sesuai kontrak `pantun-llama32`.
+
+**Kendala yang ditemui:** pemuatan pertama tertahan lebih dari 5 menit di baris `load_model: loading model …`.
+Saat itu proses `llama-server` memakai runtime lama `llama.cpp-win-x86_64-nvidia-cuda-avx2@2.86.1` (CPU sibuk, VRAM
+tidak bertambah), padahal runtime terpilih sudah `nvidia-cuda12-avx2@2.87.0` hasil pembaruan otomatis. Setelah proses
+itu dihentikan dan model dimuat ulang dengan runtime `cuda12`, pemuatan selesai dalam 56 detik. Cek runtime dengan
+`lms runtime ls`, dan pilih dengan `lms runtime select`. Penyebab pastinya belum diketahui; kemungkinan runtime lama
+belum memiliki kernel untuk GPU RTX 50-series.
 
 ## 5. Demo: Sebelum vs Sesudah
 *Pemilik: Anggota 3*
 - Screenshot UI berdampingan untuk 3 tema dan 2 sampiran
 - Spesifikasi laptop uji dan waktu respons
 
-TODO
+Laptop uji dan versi runtime sama dengan Bab 4. Semua screenshot di bab ini diambil dari UI yang benar-benar
+berjalan (`python -m pantun.app.gradio_app`) dengan model `llama3.2:3b` (kiri) dan `pantun-llama32` (kanan), memakai
+parameter generasi dari `configs/eval.yaml` dengan seed 42.
+
+### 5.1 Memilih skenario demo dengan jujur
+
+Contoh demo tidak dipilih dengan mencoba berulang kali sampai hasilnya bagus. Kandidat dijalankan sekali untuk
+kedua model, dan semua hasilnya disimpan apa adanya:
+
+```bash
+python -m pantun.deploy.skenario_demo --tema 8 --sampiran 5
+# [ok] base: 1/13 valid
+# [ok] ft: 3/13 valid
+```
+
+Hasil lengkap ada di `reports/eval/skenario_demo.md` dan `reports/eval/skenario_demo.jsonl`. Ringkasannya:
+
+| Prompt | Sebelum (`llama3.2:3b`) | Sesudah (`pantun-llama32`) |
+|---|---|---|
+| tema pendidikan | rima a-a-i-a, suku [13,11,11,9] ❌ | **valid**: a-i-a-i, [8,10,8,9] |
+| tema jenaka | rima i-it-ah-a, suku [9,8,9,7] ❌ | **valid**: u-a-u-a, [8,8,10,10] |
+| tema ramadan_lebaran | bukan pola sampiran-isi ❌ | struktur sampiran-isi, rima a-ur-a-ar, baris 3 kelebihan suku kata ❌ |
+| sampiran "Kucing bermain mengejar tali, / Kera terbelalak melihat setan," | rima i-an-i-a ❌ | **valid**: i-an-i-an |
+| sampiran "Siapa orang melukis batik, / Kainnya bagus dari pekalongan," | rima ik-an-ik-an, baris 3 kurang suku kata ❌ | rima ik-an-at-an ❌ |
+| tema nasihat (contoh gagal) | rima a-a-u-i ❌ | kata tidak bermakna ("sekitang", "sembari sembari") ❌ |
+
+Dari 13 kandidat, model ft valid 3 kali dan model dasar 1 kali. Satu-satunya "valid" milik model dasar ternyata
+salah hitung, dijelaskan di 5.3. Pada skenario ini, model ft lebih sering menulis struktur sampiran-isi bergaya
+pantun, sedangkan model dasar menulis puisi bebas. Meski begitu, sebagian besar output ft masih melanggar rima atau
+jumlah suku kata, dan maknanya kadang janggal. Sampel 13 prompt ini hanya untuk memilih contoh demo, bukan
+evaluasi; angka resmi dari 100 prompt uji ada di Bab 6.
+
+Catatan koreksi parser: setelah perbaikan parser sampiran (5.3), replay output batch pertama menghasilkan
+**base 0/13** dan ft 3/13. Angka 1/13 di atas adalah hasil historis sebelum koreksi.
+
+**Batch kedua (16 Desember 2026).** Batch pertama hanya menghasilkan 2 tema dan 1 sampiran yang valid, padahal
+skenario demo membutuhkan 3 tema dan 2 sampiran. Karena itu, kandidat **berikutnya** dari `prompts_uji.jsonl`
+dijalankan sekali dengan cara yang sama: 5 tema unik sisanya dan 10 sampiran berikutnya. Prompt yang sudah
+dicoba tidak diulang. File batch pertama tidak ditimpa:
+
+```bash
+python -m pantun.deploy.skenario_demo --lewati-tema 8 --tema 5 --lewati-sampiran 5 --sampiran 10 --nama skenario_demo_2
+# [ok] base: 0/15 valid
+# [ok] ft: 3/15 valid
+```
+
+Hasil lengkapnya ada di `reports/eval/skenario_demo_2.md`. Di batch ini setiap model dijalankan untuk semua prompt
+sekaligus, sehingga angka detik adalah waktu model yang sudah termuat, kecuali panggilan pertama.
+
+**Skenario demo final.** Total 28 kandidat dari dua batch, dengan model ft valid 6/28 dan base 0/28 (setelah koreksi parser).
+
+| # | Prompt | Sesudah (`pantun-llama32`) | Sebelum (`llama3.2:3b`) | Catatan jujur |
+|---|---|---|---|---|
+| 1 | tema pendidikan | valid, a-i-a-i | ❌ a-a-i-a | isi tentang ilmu, sesuai tema |
+| 2 | tema jenaka | valid, u-a-u-a | ❌ i-it-ah-a | sesuai tema |
+| 3 | tema kesehatan | valid, i-a-i-a, [8,9,8,9] | ❌ suku kata 15 | **lolos aturan, tetapi isinya tentang anak pandai, bukan kesehatan** |
+| 4 | sampiran "Kucing bermain mengejar tali, / Kera terbelalak melihat setan," | valid, i-an-i-an | ❌ i-an-i-a | makna isi janggal ("sanggupun") |
+| 5 | sampiran "Makan bakso tambah cuka, / Tumpah airnya jadi basah," | valid, a-ah-a-ah | ❌ a-ah-am-a | rima rapi, tetapi "bau asam sekolah" tidak bermakna |
+| 6 | tema nasihat (**contoh gagal**) | ❌ suku kata 14, "sekitang" | ❌ a-a-u-i | kedua model gagal |
+
+Sampiran "Pohon selasih tumbuh melata, / Tumbuh perdu jauh di sana," juga valid (rima a-a-a-a). Contoh ini
+dijadikan cadangan karena pola a-b-a-b-nya kurang terlihat. "Valid" di tabel berarti lolos aturan otomatis
+`rules.py` (4 baris, rima akhir, suku kata), **bukan** jaminan makna atau kesesuaian tema. Hal itu dinilai manual
+di Bab 6.
+
+### 5.2 Screenshot sebelum vs sesudah
+
+**Mode tema** ("jenaka"): model dasar menulis 4 baris tanpa rima a-b-a-b, sedangkan model ft menulis pantun dengan
+sampiran buah-buahan dan rima u-a-u-a.
+
+![Demo mode tema](../reports/figures/demo_tema_jenaka.png)
+
+**Mode sampiran**: kedua model melanjutkan sampiran yang sama. Model ft menjaga rima i-an-i-an, sedangkan baris
+ke-4 model dasar berakhiran "a".
+
+![Demo mode sampiran](../reports/figures/demo_sampiran_kucing.png)
+
+Tampilan saat model ft belum dibuat (kolom kanan memberi petunjuk perintah `ollama create`):
+
+![UI sebelum model ft tersedia](../reports/figures/demo_base_tema_ft_belum_ada.png)
+
+### 5.3 Contoh kegagalan
+
+**Tema "nasihat":** kedua model gagal. Model ft tetap memakai bentuk pantun, tetapi baris ke-3 berisi 14 suku kata
+dan muncul kata yang tidak ada artinya ("sekitang"). Fine-tuning dengan 2 epoch pada model 3B belum menjamin
+makna yang baik.
+
+![Contoh gagal mode tema](../reports/figures/demo_gagal_tema_nasihat.png)
+
+**Sampiran "Gemuruh tubuh bukan kepalang, / Diasah lembing berkilat-kilat,":** model dasar menulis ulang sampiran
+dengan label "Sampiran:" dan "Isi:". `parse_output` (`prompts.py`) membuang label, lalu mengambil dua baris
+pertama, yaitu sampiran yang diulang, sebagai isi. Akibatnya `cek_pantun` menyatakan "valid" untuk pantun yang
+isinya hanya salinan sampiran. UI kini menampilkan peringatan **"Model mengulang sampiran sebagai isi"** (fungsi
+`mengulang_sampiran`, diuji di `tests/test_deploy_app.py`). `parse_output` sendiri tidak diubah karena juga dipakai
+evaluasi; temuan ini diteruskan ke Anggota 4 agar skor sampiran dari evaluasi otomatis tidak terlalu tinggi.
+
+**Koreksi Fajri, 16 Desember 2026:** penjelasan di atas dan screenshot di bawah adalah
+bukti historis sebelum perbaikan. Parser sekarang menerima sampiran input, membuang
+salinannya dari awal output, lalu mengambil isi setelahnya. Jika model hanya menyalin
+sampiran, tidak ada isi dan hasil bukan pantun empat baris. UI tetap memperingatkan
+pengulangan; parser yang sama dipakai score dan uji adapter. Prompt training/inferensi
+tidak berubah. Replay output demo lama menghasilkan base **0/13**, ft tetap **3/13**
+valid; tidak ada generasi baru atau perubahan output mentah. Lihat
+[bukti dan cara memeriksa](../reports/eval/REVIEW_HANDOFF_FAJRI.md).
+
+![Contoh gagal mode sampiran](../reports/figures/demo_gagal_sampiran_diulang.png)
+
+**Uji ulang di UI setelah perbaikan (Haikal, 16 Desember 2026):** branch deploy di-fast-forward ke commit Fajri
+`9f1dd81`, lalu `pytest` lolos 65 tes. Prompt yang sama dijalankan lagi di UI sungguhan dengan kedua model.
+Ini generasi baru, bukan replay. Dengan seed 42, model dasar kembali menulis ulang sampiran berlabel
+"Sampiran:/Isi:". Bedanya, parser kini membuang salinan itu dan mengambil isi aslinya ("Bunyi pedih mengguncang
+jiwa, / Mata memandang sang pemenang."). Hasilnya: rima ang-at-a-ang ❌, status **belum memenuhi aturan pantun**,
+peringatan "Model mengulang sampiran" tampil, dan format bersih ⚠️. Kolom model ft tidak berubah (rima ang-at-i-a ❌).
+
+![Sampiran diulang setelah perbaikan parser](../reports/figures/demo_sampiran_diulang_setelah_fix.png)
+
+### 5.4 Waktu respons saat demo
+
+Angka ⏱️ di UI adalah waktu satu panggilan, **termasuk** waktu memuat model. Model F16 tidak muat di VRAM bersama
+model dasar (Bab 4.3), sehingga Ollama memuat ulang bobot setiap kali UI berganti kolom. Di skenario demo, satu
+panggilan ft memakan 48–88 detik dan satu panggilan model dasar 21–44 detik, jauh di atas angka model yang sudah
+dimuat di Bab 4.5 (rata-rata 3,7 dan 3,1 detik). Untuk presentasi, jalankan satu prompt pemanasan sebelum
+mulai, dan sampaikan bahwa jeda itu berasal dari pemuatan model, bukan dari proses generasi. UI menampilkan status memuat selama jeda tersebut:
+
+![Status memuat model di UI](../reports/figures/demo_status_memuat.png)
+
+### 5.5 Keterbatasan demo
+
+- Rima dan suku kata diperiksa berdasarkan ejaan (`rules.py`), jadi hasilnya perkiraan.
+- Seed tetap membuat demo bisa diulang, tetapi satu prompt bukan ukuran kualitas.
+- Hanya diuji di satu laptop Windows dengan GPU NVIDIA 8 GB. Laptop tanpa GPU akan lebih lambat (lihat baris CPU
+  di Bab 4.5).
+- Video demo cadangan direkam Anggota 3 (16 Desember 2026) dengan alur 5.2–5.3: [tonton di Google Drive](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing).
 
 ## 6. Evaluasi
 *Pemilik: Anggota 4*
@@ -594,10 +981,14 @@ TODO
 | 2 | Data | `No module named pytest` padahal sudah `pip install -r requirements.txt` | Perintah `python` mengarah ke Python di luar venv (laptop punya beberapa versi Python) | Aktifkan venv, atau panggil `.venv\Scripts\python.exe -m ...` langsung. Jangan lupa `pip install -e .` |
 | 3 | Data | Kata rusak setelah pembersihan: "cincin" → "cin-cin", "pegangan" → "pegan-gan" | Perbaikan kata ulang menganggap pengulangan huruf sebagai kata ulang | Kata ulang berimbuhan hanya diperbaiki jika kata dasarnya ≥ 4 huruf. Kata ulang palsu dimasukkan ke `kata_ulang_kecuali` di `configs/data.yaml` |
 | 4 | Data | Banyak pantun berisi "setiap" berlabel persahabatan | Kata kunci dicocokkan sebagai awalan bebas (`setia` cocok "setiap") | Cocokkan kata dasar + imbuhan (`label_tema.py`), lalu jalankan ulang mulai dari `label_tema` |
-| 5 | Training | `CUDA out of memory` | TODO | turunkan `per_device_batch_size`, naikkan `gradient_accumulation_steps` |
-| 6 | Training | TODO | | |
+| 5 | Training | GPU lokal hanya 6 GB | Batch awal terlalu besar untuk VRAM yang tersedia | Batch per perangkat 1, akumulasi 16 (batch efektif 16), dicatat di configs/train.yaml; gunakan WSL GPU |
+| 6 | Training | xformers tidak cocok dengan build torch | Versi binary tidak kompatibel | Runtime yang terukur memakai attention PyTorch; simpan versi aktual dan jangan mengklaim xformers aktif |
 | 7 | Deploy | Output berisi token `<|eot_id|>` | template Modelfile tidak sesuai | lihat `deploy/README.md` |
-| 8 | Deploy | TODO | | |
+| 8 | Deploy | `ollama : The term 'ollama' is not recognized` tepat setelah instalasi | Terminal yang sudah terbuka belum membaca PATH baru dari installer | Buka terminal baru, atau muat ulang `$env:Path` dari registry (Bab 4.1) |
+| 8a | Deploy | `Error: invalid split GGUF: split GGUF "model-f16-00001-of-00002.gguf" has 1 shards, expected 2` | `FROM` menunjuk shard pertama; Ollama 0.40.22 hanya menyalin file itu | `FROM` diisi folder yang berisi semua shard; `make_modelfile` melakukannya otomatis (Bab 4.2) |
+| 8b | Deploy | Unduh GGUF dari Drive: `403 … tidak memiliki akses` (tautan langsung) atau rclone `Error 403: rate_limit_exceeded` | Tautan langsung tidak memakai sesi akun penerima; klien OAuth bersama rclone dibatasi Google | Unduh dari **Dibagikan kepada saya** di browser yang login dengan akun penerima, lalu `restore_gguf` (Bab 4.0) |
+| 8c | Deploy | Model ft lambat dimuat; `ollama ps` menunjukkan `16%/84% CPU/GPU` | GGUF F16 6,4 GB + KV cache tidak muat penuh di VRAM 8 GB; model dasar dan ft bergantian dimuat ulang | Wajar untuk F16. Hitung waktu pemanasan sebelum demo, atau lihat alternatif kuantisasi di Bab 4.5 |
+| 8d | Deploy | LM Studio: `lms load` tertahan >5 menit di `load_model: loading model …`, VRAM tidak bertambah | Proses `llama-server` memakai runtime lama `cuda-avx2@2.86.1` walaupun `cuda12-avx2@2.87.0` sudah terpilih | Hentikan proses lama, pastikan runtime dengan `lms runtime ls`, lalu `lms load` ulang (56 dtk) (Bab 4.6) |
 | 9 | Evaluasi | TODO | | |
 | 10 | | | | |
 | 11 | | | | |
@@ -607,7 +998,7 @@ TODO
 | Anggota | Peran | Kontribusi utama | Bab yang ditulis |
 |---|---|---|---|
 | Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
-| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | TODO | 3 |
+| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | Konfigurasi dan runner QLoRA, dua eksperimen Llama, log/kurva, uji adapter, ekspor/validasi GGUF dan handoff privat; notebook serta Python lokal VS Code | 3 |
 | Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | TODO | 4, 5 |
 | Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
 

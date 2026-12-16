@@ -1,0 +1,98 @@
+{
+  "model": "llama3.2:3b",
+  "perangkat_diminta": "gpu",
+  "pemanasan_detik": 7.51,
+  "terukur": {
+    "n": 10,
+    "rata_detik": 3.12,
+    "median_detik": 2.33,
+    "min_detik": 2.17,
+    "maks_detik": 10.42
+  },
+  "per_mode": {
+    "tema": {
+      "n": 5,
+      "rata_detik": 3.95,
+      "median_detik": 2.34,
+      "min_detik": 2.3,
+      "maks_detik": 10.42
+    },
+    "sampiran": {
+      "n": 5,
+      "rata_detik": 2.28,
+      "median_detik": 2.21,
+      "min_detik": 2.17,
+      "maks_detik": 2.45
+    }
+  },
+  "generasi": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "num_predict": 120,
+    "seed": 42
+  },
+  "lingkungan": {
+    "ollama": "0.40.22",
+    "os": "Windows-11-10.0.26100-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 5060, 8151 MiB"
+  },
+  "rincian": [
+    {
+      "id": "uji-tema-000",
+      "mode": "tema",
+      "latensi_detik": 7.51
+    },
+    {
+      "id": "uji-tema-001",
+      "mode": "tema",
+      "latensi_detik": 10.42
+    },
+    {
+      "id": "uji-tema-002",
+      "mode": "tema",
+      "latensi_detik": 2.34
+    },
+    {
+      "id": "uji-tema-003",
+      "mode": "tema",
+      "latensi_detik": 2.3
+    },
+    {
+      "id": "uji-tema-004",
+      "mode": "tema",
+      "latensi_detik": 2.37
+    },
+    {
+      "id": "uji-tema-005",
+      "mode": "tema",
+      "latensi_detik": 2.33
+    },
+    {
+      "id": "uji-smp-000",
+      "mode": "sampiran",
+      "latensi_detik": 2.36
+    },
+    {
+      "id": "uji-smp-001",
+      "mode": "sampiran",
+      "latensi_detik": 2.17
+    },
+    {
+      "id": "uji-smp-002",
+      "mode": "sampiran",
+      "latensi_detik": 2.2
+    },
+    {
+      "id": "uji-smp-003",
+      "mode": "sampiran",
+      "latensi_detik": 2.45
+    },
+    {
+      "id": "uji-smp-004",
+      "mode": "sampiran",
+      "latensi_detik": 2.21
+    }
+  ],
+  "catatan": "Latensi wall-clock dari klien; panggilan pertama (memuat model) tidak dirata-rata."
+}
