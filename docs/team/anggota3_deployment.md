@@ -31,7 +31,7 @@ sebelum vs sesudah fine-tuning, dan memimpin demo saat presentasi.
 - [x] Terima GGUF → taruh di `models/gguf/<eksperimen>/` → `python -m pantun.deploy.make_modelfile`
 - [x] `ollama create pantun-llama32 -f deploy/Modelfile` → `ollama run pantun-llama32` → screenshot
 - [x] UI menampilkan base vs ft dengan lencana rima
-- [ ] (Opsional) Coba juga di LM Studio sebagai alternatif, dokumentasikan
+- [x] (Opsional) Coba juga di LM Studio sebagai alternatif, dokumentasikan — 2026-12-16, tutorial Bab 4.6; 2/6 valid, teks berbeda dari Ollama walau seed sama
 - [x] Tulis bab **4. Deployment Lokal** dan **5. Demo** di tutorial
 
 **Minggu 4**

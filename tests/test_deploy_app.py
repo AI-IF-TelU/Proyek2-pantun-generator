@@ -158,3 +158,16 @@ def test_kandidat_skenario_lewati_tanpa_tumpang_tindih():
     lanjut = kandidat(prompts, 2, 3, lewati_tema=2, lewati_sampiran=3)
     assert [p["id"] for p in awal] == ["t0", "t1", "s0", "s1", "s2"]
     assert [p["id"] for p in lanjut] == ["t2", "t3", "s3", "s4", "s5"]  # tema unik, tanpa duplikat
+
+
+def test_payload_lmstudio_memakai_parameter_generasi_bersama():
+    from pantun.deploy.uji_lmstudio import ID_DEFAULT, payload_openai
+    from pantun.paths import read_jsonl
+
+    opsi = app.opsi_generasi()
+    p = payload_openai("m", [{"role": "user", "content": "x"}], opsi)
+    g = load_config("eval")["generasi"]
+    assert (p["temperature"], p["top_p"], p["max_tokens"], p["seed"]) == (
+        g["temperature"], g["top_p"], g["num_predict"], g["seed"])
+    ada = {r["id"] for r in read_jsonl(load_config("eval")["file_prompt"])}
+    assert set(ID_DEFAULT) <= ada

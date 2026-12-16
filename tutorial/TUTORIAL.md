@@ -782,6 +782,46 @@ Upaya Q4_K_M saat ekspor oleh Anggota 2 juga gagal (Bab 3). Kuantisasi harus dil
 llama.cpp sebelum impor, lalu dievaluasi ulang karena kualitasnya bisa berbeda dari F16. Demo dan evaluasi resmi
 memakai F16.
 
+### 4.6 Alternatif: LM Studio (opsional)
+
+GGUF yang sama juga bisa dijalankan di [LM Studio](https://lmstudio.ai) tanpa mengubah bobot. Langkah ini diuji
+pada 16 Desember 2026 di laptop yang sama dengan LM Studio 0.4.31 (`winget install ElementLabs.LMStudio`).
+CLI `lms` ada di folder instalasi (`resources\app\.webpack\lms.exe`). Buka aplikasinya sekali agar folder
+`~/.lmstudio` terbentuk.
+
+1. **Folder model.** Bawaan LM Studio adalah `~/.lmstudio/models` di drive C:. Karena C: sempit, `downloadsFolder` di
+   `~/.lmstudio/settings.json` diganti ke `D:\LMStudioModels` saat aplikasi ditutup (atau lewat menu My Models di
+   aplikasi).
+2. **Impor tanpa menyalin.** Kedua shard di-*hard link* ke folder model, sehingga tidak ada salinan 6,4 GB tambahan.
+   Hard link hanya bisa dibuat di drive yang sama.
+
+```powershell
+lms import -y -L --user-repo pantun/llama32-3b-r16-v1 models\gguf\llama32-3b-r16-v1\model-f16-00001-of-00002.gguf
+lms import -y -L --user-repo pantun/llama32-3b-r16-v1 models\gguf\llama32-3b-r16-v1\model-f16-00002-of-00002.gguf
+lms load llama32-3b-r16-v1 --context-length 512 --gpu max -y   # "Model loaded successfully in 56.00s. (5.99 GiB)"
+lms server start                                               # API kompatibel OpenAI di port 1234
+python -m pantun.deploy.uji_lmstudio --model "llama32-3b-r16-v1:2"   # identifier dari `lms ps`
+```
+
+`uji_lmstudio` menjalankan 6 prompt skenario demo final (Bab 5.1) dengan prompt dari `prompts.py`, parameter
+generasi dari `configs/eval.yaml`, dan pengecekan yang sama dengan UI. Hasilnya disimpan di
+`reports/eval/lmstudio_uji.jsonl`.
+
+![Model ft di LM Studio](../reports/figures/deploy_lmstudio_run.png)
+
+Hasil: **2/6 valid** (jenaka, kesehatan). Output bersih tanpa token `<|eot_id|>` dan berbentuk pantun empat baris
+atau dua baris isi. Artinya, LM Studio juga memakai chat template yang tertanam di GGUF. Teks yang dihasilkan
+**berbeda** dari Ollama walaupun seed dan parameternya sama, karena implementasi sampler dan versi llama.cpp kedua
+aplikasi berbeda. Satu prompt dengan seed tetap hanya bisa diulang di runtime yang sama. Demo dan evaluasi resmi tetap
+memakai Ollama, sesuai kontrak `pantun-llama32`.
+
+**Kendala yang ditemui:** pemuatan pertama tertahan lebih dari 5 menit di baris `load_model: loading model …`.
+Saat itu proses `llama-server` memakai runtime lama `llama.cpp-win-x86_64-nvidia-cuda-avx2@2.86.1` (CPU sibuk, VRAM
+tidak bertambah), padahal runtime terpilih sudah `nvidia-cuda12-avx2@2.87.0` hasil pembaruan otomatis. Setelah proses
+itu dihentikan dan model dimuat ulang dengan runtime `cuda12`, pemuatan selesai dalam 56 detik. Cek runtime dengan
+`lms runtime ls`, dan pilih dengan `lms runtime select`. Penyebab pastinya belum diketahui; kemungkinan runtime lama
+belum memiliki kernel untuk GPU RTX 50-series.
+
 ## 5. Demo: Sebelum vs Sesudah
 *Pemilik: Anggota 3*
 - Screenshot UI berdampingan untuk 3 tema dan 2 sampiran
@@ -948,6 +988,7 @@ TODO
 | 8a | Deploy | `Error: invalid split GGUF: split GGUF "model-f16-00001-of-00002.gguf" has 1 shards, expected 2` | `FROM` menunjuk shard pertama; Ollama 0.40.22 hanya menyalin file itu | `FROM` diisi folder yang berisi semua shard; `make_modelfile` melakukannya otomatis (Bab 4.2) |
 | 8b | Deploy | Unduh GGUF dari Drive: `403 … tidak memiliki akses` (tautan langsung) atau rclone `Error 403: rate_limit_exceeded` | Tautan langsung tidak memakai sesi akun penerima; klien OAuth bersama rclone dibatasi Google | Unduh dari **Dibagikan kepada saya** di browser yang login dengan akun penerima, lalu `restore_gguf` (Bab 4.0) |
 | 8c | Deploy | Model ft lambat dimuat; `ollama ps` menunjukkan `16%/84% CPU/GPU` | GGUF F16 6,4 GB + KV cache tidak muat penuh di VRAM 8 GB; model dasar dan ft bergantian dimuat ulang | Wajar untuk F16. Hitung waktu pemanasan sebelum demo, atau lihat alternatif kuantisasi di Bab 4.5 |
+| 8d | Deploy | LM Studio: `lms load` tertahan >5 menit di `load_model: loading model …`, VRAM tidak bertambah | Proses `llama-server` memakai runtime lama `cuda-avx2@2.86.1` walaupun `cuda12-avx2@2.87.0` sudah terpilih | Hentikan proses lama, pastikan runtime dengan `lms runtime ls`, lalu `lms load` ulang (56 dtk) (Bab 4.6) |
 | 9 | Evaluasi | TODO | | |
 | 10 | | | | |
 | 11 | | | | |
