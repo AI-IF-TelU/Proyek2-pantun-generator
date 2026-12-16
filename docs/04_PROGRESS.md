@@ -18,7 +18,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] Smoke test runner 30 langkah — Anggota 2 — 2026-12-06 — lokal WSL/RTX 4050, bukan Colab
 - [x] Smoke test VS Code/WSL 30 langkah selesai; log_history_smoke.json; issue #5 (scope lokal disepakati 12 Desember).
 - [x] Catat versi aktual VS Code/WSL; runtime_wsl_vscode.json dan snapshot paket; issue #6.
-- [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
+- [x] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3 — 2026-12-15 — Ollama 0.40.22, RTX 5060; `reports/figures/deploy_ollama_base_run.png`
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 
 ## Minggu 2 — Data final & training pertama
@@ -27,13 +27,13 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
 - [x] Audit label final v3 — Anggota 1 — 2026-12-02 — akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
 - [x] Training penuh eksperimen #1 + kurva loss — Anggota 2 — 2026-12-06 — WSL RTX 4050; log `reports/training_logs/log_history.json`
-- [ ] UI Gradio jalan dengan model dasar — Anggota 3
+- [x] UI Gradio jalan dengan model dasar — Anggota 3 — 2026-12-15 — dua mode diuji di browser; `reports/figures/demo_base_tema_ft_belum_ada.png`
 - [ ] Draf bab 1–3 tutorial — Anggota 4
 
 ## Minggu 3 — Iterasi & deploy
 - [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan — Anggota 2 — 2026-12-06 — `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
 - [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; handoff reader privat dan notifikasi Gmail selesai 12 Desember 2026 (#29).
-- [ ] Deploy Ollama dan UI model ft — Anggota 3
+- [x] Deploy Ollama dan UI model ft — Anggota 3 — 2026-12-16 — `pantun-llama32` (F16 v1, SHA-256 cocok); branch `deploy/ollama-gradio-demo`
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
@@ -86,3 +86,17 @@ Semua anggota dapat mengambil main untuk menjalankan Python lokal.
 - Reader privat Haikal telah diverifikasi pada seluruh 64 file handoff.
 - Penugasan issue terbuka diselaraskan; pekerjaan/kontribusi historis tetap dipertahankan.
 - Notifikasi Gmail handoff ke Haikal dan koreksi peran ke Alif berhasil terkirim (SENT).
+
+## Deployment & demo Anggota 3 (2026-12-16)
+
+Bukti di branch `deploy/ollama-gradio-demo`. Rinciannya ada di tutorial Bab 4–5 dan `deploy/README.md`.
+- [x] GGUF v1 dari handoff: 64/64 file lengkap; `restore_gguf` melaporkan SHA-256 kedua shard cocok.
+- [x] `make_modelfile` mendukung GGUF terpecah (`FROM` = folder shard) dan diberi tes. Model `pantun-llama32` dibuat dan dijalankan; screenshot di `reports/figures/deploy_ollama_ft_run.png`.
+- [x] UI Gradio sebelum vs sesudah: dua mode, lencana `rules.py`, prompt dari `prompts.py`, parameter generasi sama dengan `eval/generate.py`, pesan error jelas, peringatan jika model mengulang sampiran.
+- [x] Waktu respons (`reports/metrics/latensi_*.json`, n=10, tanpa pemanasan): base GPU rata-rata 3,12 dtk, base CPU 5,23 dtk, ft F16 3,68 dtk (16%/84% CPU/GPU).
+- [x] Skenario demo 8 tema + 5 sampiran (`reports/eval/skenario_demo.md`): ft 3/13 valid, base 1/13. Valid milik base ternyata false positive karena sampiran diulang. Ini sampel pemilihan demo, bukan evaluasi.
+- [x] Bab 4–5 tutorial dan baris Troubleshooting 8–8c. `pytest`: 55 passed.
+- [ ] Q4_K_M: `ollama create -q` ditolak untuk impor GGUF; belum dicoba dengan llama.cpp.
+- [ ] (Opsional) LM Studio belum dicoba.
+- [ ] Video demo cadangan belum direkam (#43).
+- Untuk Anggota 4: `parse_output` dapat mengambil sampiran yang diulang model sebagai isi, sehingga skor valid mode sampiran bisa terlalu tinggi. Perlu diperiksa sebelum `score` final.

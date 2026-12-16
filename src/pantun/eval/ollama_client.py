@@ -22,11 +22,16 @@ def chat(
     num_predict: int = 120,
     seed: int | None = None,
     timeout: int = 120,
+    opsi_tambahan: dict | None = None,
 ) -> str:
-    """Kirim percakapan ke Ollama, kembalikan teks jawaban."""
+    """Kirim percakapan ke Ollama, kembalikan teks jawaban.
+
+    `opsi_tambahan` diteruskan ke `options` Ollama (mis. `{"num_gpu": 0}` untuk memaksa CPU).
+    """
     opsi = {"temperature": temperature, "top_p": top_p, "num_predict": num_predict}
     if seed is not None:
         opsi["seed"] = seed
+    opsi.update(opsi_tambahan or {})
     r = requests.post(
         f"{_host().rstrip('/')}/api/chat",
         json={"model": model, "messages": messages, "stream": False, "options": opsi},

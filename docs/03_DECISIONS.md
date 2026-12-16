@@ -3,6 +3,26 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+### [2026-12-16] Deploy GGUF F16 v1 ke Ollama: FROM folder, template tertanam — oleh Anggota 3
+Konteks: GGUF historis `llama32-3b-r16-v1` (F16, dua shard) dipulihkan dari handoff Drive, dan kedua shard
+cocok dengan SHA-256 di manifest. `FROM` yang menunjuk shard pertama ditolak Ollama 0.40.22
+(`invalid split GGUF … has 1 shards, expected 2`).
+Keputusan:
+- `make_modelfile` menulis `FROM` sebagai **folder** shard untuk GGUF terpecah. Kalau shard hilang atau folder
+  berisi GGUF lain, prosesnya ditolak.
+- Template: GGUF Unsloth membawa chat template `llama-3.1` sendiri, dan Ollama memakainya
+  (`template source gguf_chat_template`) alih-alih `TEMPLATE` di Modelfile. Ini diterima karena template itu sama
+  dengan yang dipakai saat training. `SYSTEM` (dari `prompts.py`) dan `PARAMETER` (dari `configs/eval.yaml`) tetap
+  berlaku. Tidak ada prompt atau config training yang diubah.
+- Demo dan evaluasi memakai F16. `ollama create -q q4_K_M` ditolak untuk impor GGUF, sedangkan kuantisasi lewat
+  llama.cpp butuh evaluasi ulang, jadi belum dilakukan.
+- `ollama_client.chat` diberi argumen opsional `opsi_tambahan` (default tidak mengubah perilaku) agar pengukuran
+  CPU bisa mengirim `num_gpu: 0`.
+Alternatif yang ditolak: menggabungkan shard menjadi satu file (butuh 6,4 GB tambahan dan alat llama.cpp; FROM
+folder sudah cukup).
+Dampak: model `pantun-llama32` siap dipakai `generate --tag ft`. Model F16 (6,4 GB) tidak muat penuh di GPU
+8 GB (16%/84% CPU/GPU), jadi berganti model di UI memicu muat ulang (lihat Bab 4–5 tutorial).
+
 ## Tindak lanjut artefak Fajri: replikasi dan pembanding kecil
 
 Hasil akhir 13 Desember 2026: kedua training selesai 894 langkah/2 epoch. Replikasi
