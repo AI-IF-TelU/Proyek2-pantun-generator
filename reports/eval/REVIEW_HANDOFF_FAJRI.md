@@ -49,6 +49,14 @@ pekerjaan tersebut dan selesaikan penggabungan biasa; jangan force push.
 
 Fajri memperoleh **65 passed**. Uji kasus khusus:
 
+Hasil yang sama diperoleh dari checkout Git terpisah pada commit `7b7109ab`;
+hash LF sumber demo cocok dan seluruh 26 hasil replay lengkap. Tidak ada pemanggilan
+Ollama baru dalam review ini. Uji konstruksi UI Windows dengan Gradio 6.33.1 di
+virtualenv terpisah tertahan saat impor DLL `meteorjson` oleh Application Control
+Windows. Kebijakan keamanan tidak diubah; tes unit/replay tidak diklaim sebagai
+uji UI browser atau runtime model pada laptop Fajri. Bukti runtime deployment milik
+Haikal tetap menjadi rujukan, dan Haikal diminta mencoba UI setelah mengambil fix.
+
 ```bash
 python -m pytest tests/test_prompts.py tests/test_score_sampiran.py tests/test_deploy_app.py -q
 ```
