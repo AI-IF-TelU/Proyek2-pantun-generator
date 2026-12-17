@@ -1,0 +1,1509 @@
+{
+  "tanggal": "2026-12-16",
+  "jenis": "replay parsing keluaran demo historis; bukan generasi atau evaluasi final baru",
+  "sumber": "reports/eval/skenario_demo.jsonl",
+  "sumber_sha256": "9c486da99b61454058f1fc163149eba43df4663165d375c448ab46d292d84c86",
+  "sumber_sha256_lf": "58031e5e336c028a3e32cae519d1c3f9b7d75c8edf73b6c5234b52bbfe8080b5",
+  "commit_deploy_direview": "359b7190d3a7f1c0e663b6dd33719d45fbef73e6",
+  "prompt_training_tetap": true,
+  "ringkasan": {
+    "base": {
+      "n": 13,
+      "valid_sebelum": 1,
+      "valid_sesudah": 0
+    },
+    "ft": {
+      "n": 13,
+      "valid_sebelum": 3,
+      "valid_sesudah": 3
+    }
+  },
+  "detail": [
+    {
+      "id": "uji-tema-000",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Kemenangan tak terlupakan",
+          "Hari raya ini penuh semangat",
+          "Kemenangan hati bersinar",
+          "Kemenangan hidup kembali"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "an",
+            "at",
+            "ar",
+            "i"
+          ],
+          "suku_kata": [
+            9,
+            11,
+            9,
+            9
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Kemenangan tak terlupakan",
+          "Hari raya ini penuh semangat",
+          "Kemenangan hati bersinar",
+          "Kemenangan hidup kembali"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "an",
+            "at",
+            "ar",
+            "i"
+          ],
+          "suku_kata": [
+            9,
+            11,
+            9,
+            9
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-000",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Berjalan-jalan ke pasar raya,",
+          "Membeli bumbu dan juga sayur,",
+          "Selamat berpuasa kawan-kawan semua,",
+          "Semoga puasanya selalu lancar."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "a",
+            "ur",
+            "a",
+            "ar"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            14,
+            12
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Berjalan-jalan ke pasar raya,",
+          "Membeli bumbu dan juga sayur,",
+          "Selamat berpuasa kawan-kawan semua,",
+          "Semoga puasanya selalu lancar."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "a",
+            "ur",
+            "a",
+            "ar"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            14,
+            12
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-001",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Dengan doa yang tulus hati",
+          "Maka roh tak terlihat",
+          "Di sorga yang indah tempat",
+          "Rahmat Allah sama-sama"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "i",
+            "at",
+            "at",
+            "a"
+          ],
+          "suku_kata": [
+            9,
+            7,
+            8,
+            8
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Dengan doa yang tulus hati",
+          "Maka roh tak terlihat",
+          "Di sorga yang indah tempat",
+          "Rahmat Allah sama-sama"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "i",
+            "at",
+            "at",
+            "a"
+          ],
+          "suku_kata": [
+            9,
+            7,
+            8,
+            8
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-001",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak lelaki namanya rahmat,",
+          "Jikalau kau ingin mempertahankan akhlak,",
+          "Rajinlah membaca dan berpuasa."
+        ],
+        "cek": {
+          "empat_baris": false,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [],
+          "suku_kata": [],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak lelaki namanya rahmat,",
+          "Jikalau kau ingin mempertahankan akhlak,",
+          "Rajinlah membaca dan berpuasa."
+        ],
+        "cek": {
+          "empat_baris": false,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [],
+          "suku_kata": [],
+          "valid": false
+        },
+        "format_patuh": false
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-002",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Ketika hati masih muda dan ceria",
+          "Di sekolah sains dan matematika",
+          "Hati belajar berjiwa, bermimpi",
+          "Dan menjadi ilmu yang mulya"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "a",
+            "a",
+            "i",
+            "a"
+          ],
+          "suku_kata": [
+            13,
+            11,
+            11,
+            9
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Ketika hati masih muda dan ceria",
+          "Di sekolah sains dan matematika",
+          "Hati belajar berjiwa, bermimpi",
+          "Dan menjadi ilmu yang mulya"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "a",
+            "a",
+            "i",
+            "a"
+          ],
+          "suku_kata": [
+            13,
+            11,
+            11,
+            9
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-002",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak raja bermain kuda,",
+          "Mereka pergi membeli roti,",
+          "Banyaknya ilmu baik guna,",
+          "Pula yang baik bagaikan hati."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "a",
+            "i",
+            "a",
+            "i"
+          ],
+          "suku_kata": [
+            8,
+            10,
+            8,
+            9
+          ],
+          "valid": true
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak raja bermain kuda,",
+          "Mereka pergi membeli roti,",
+          "Banyaknya ilmu baik guna,",
+          "Pula yang baik bagaikan hati."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "a",
+            "i",
+            "a",
+            "i"
+          ],
+          "suku_kata": [
+            8,
+            10,
+            8,
+            9
+          ],
+          "valid": true
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-003",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Kau pergi, aku tinggal sendiri",
+          "Di ruang kosong, hati berduka",
+          "Aku masih ingat senyummu",
+          "Dan saat kita bertemu lagi"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "i",
+            "a",
+            "u",
+            "i"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            9,
+            10
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Kau pergi, aku tinggal sendiri",
+          "Di ruang kosong, hati berduka",
+          "Aku masih ingat senyummu",
+          "Dan saat kita bertemu lagi"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "i",
+            "a",
+            "u",
+            "i"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            9,
+            10
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-003",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak jalan bermain layang-layang,",
+          "Hari gembira di hari raya,",
+          "Perpisahan selalu membuat sayang,",
+          "Tapi ingatlah kita akan bertemu lagi."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ang",
+            "a",
+            "ang",
+            "i"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            12,
+            14
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak jalan bermain layang-layang,",
+          "Hari gembira di hari raya,",
+          "Perpisahan selalu membuat sayang,",
+          "Tapi ingatlah kita akan bertemu lagi."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ang",
+            "a",
+            "ang",
+            "i"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            12,
+            14
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-004",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Persahabatan seperti angin yang bebas",
+          "Kita saling menemani setiap hari",
+          "Bersama kita segala beban ringan",
+          "Persahabatan yang abadi selamanya"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "as",
+            "i",
+            "an",
+            "a"
+          ],
+          "suku_kata": [
+            13,
+            13,
+            12,
+            13
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Persahabatan seperti angin yang bebas",
+          "Kita saling menemani setiap hari",
+          "Bersama kita segala beban ringan",
+          "Persahabatan yang abadi selamanya"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "as",
+            "i",
+            "an",
+            "a"
+          ],
+          "suku_kata": [
+            13,
+            13,
+            12,
+            13
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-004",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak laki-laki memakai baju,",
+          "Lari terus-terus ke sawah,",
+          "Sahabat di malam minggu,",
+          "Berbagi cerita dan rambut panjang."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "u",
+            "ah",
+            "u",
+            "ang"
+          ],
+          "suku_kata": [
+            11,
+            9,
+            8,
+            11
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak laki-laki memakai baju,",
+          "Lari terus-terus ke sawah,",
+          "Sahabat di malam minggu,",
+          "Berbagi cerita dan rambut panjang."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "u",
+            "ah",
+            "u",
+            "ang"
+          ],
+          "suku_kata": [
+            11,
+            9,
+            8,
+            11
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-005",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Ayam lompat tinggi sekali",
+          "Tiba-tiba naik ke langit",
+          "Jadi kupu-kupu tak pernah",
+          "Lupa bentuk tubuhnya"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "i",
+            "it",
+            "ah",
+            "a"
+          ],
+          "suku_kata": [
+            9,
+            8,
+            9,
+            7
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Ayam lompat tinggi sekali",
+          "Tiba-tiba naik ke langit",
+          "Jadi kupu-kupu tak pernah",
+          "Lupa bentuk tubuhnya"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "i",
+            "it",
+            "ah",
+            "a"
+          ],
+          "suku_kata": [
+            9,
+            8,
+            9,
+            7
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-005",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Buah jeruk buah duku,",
+          "Tidak lupa buah nangka,",
+          "Biarlah jenaka aku rindu,",
+          "Biarlah lucu aku tertawa."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "u",
+            "a",
+            "u",
+            "a"
+          ],
+          "suku_kata": [
+            8,
+            8,
+            10,
+            10
+          ],
+          "valid": true
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Buah jeruk buah duku,",
+          "Tidak lupa buah nangka,",
+          "Biarlah jenaka aku rindu,",
+          "Biarlah lucu aku tertawa."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "u",
+            "a",
+            "u",
+            "a"
+          ],
+          "suku_kata": [
+            8,
+            8,
+            10,
+            10
+          ],
+          "valid": true
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-006",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Cinta manis manisnya sayang",
+          "Membawa senyum di wajahku",
+          "Hari-hari yang berseru",
+          "Sayangmu yang jauh"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ang",
+            "u",
+            "u",
+            "uh"
+          ],
+          "suku_kata": [
+            9,
+            9,
+            8,
+            5
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Cinta manis manisnya sayang",
+          "Membawa senyum di wajahku",
+          "Hari-hari yang berseru",
+          "Sayangmu yang jauh"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ang",
+            "u",
+            "u",
+            "uh"
+          ],
+          "suku_kata": [
+            9,
+            9,
+            8,
+            5
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-006",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak jatuh di atas papan,",
+          "Papan kecil lemas terkena air,",
+          "Kutunggak ujian kagak belajar,",
+          "Sejak ujian aku nggak kenal rindu gak punya teman."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "an",
+            "ir",
+            "ar",
+            "an"
+          ],
+          "suku_kata": [
+            9,
+            10,
+            11,
+            17
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak jatuh di atas papan,",
+          "Papan kecil lemas terkena air,",
+          "Kutunggak ujian kagak belajar,",
+          "Sejak ujian aku nggak kenal rindu gak punya teman."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "an",
+            "ir",
+            "ar",
+            "an"
+          ],
+          "suku_kata": [
+            9,
+            10,
+            11,
+            17
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-007",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Hidup ini singkat dan sederhana",
+          "Pernah bercanda, jangan terluka",
+          "Jika tidak selalu tahu",
+          "Keseimbangan adalah kunci"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "a",
+            "a",
+            "u",
+            "i"
+          ],
+          "suku_kata": [
+            11,
+            10,
+            9,
+            9
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Hidup ini singkat dan sederhana",
+          "Pernah bercanda, jangan terluka",
+          "Jika tidak selalu tahu",
+          "Keseimbangan adalah kunci"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "a",
+            "a",
+            "u",
+            "i"
+          ],
+          "suku_kata": [
+            11,
+            10,
+            9,
+            9
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-tema-007",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak lelaki bernama mawar,",
+          "Hanya berusak ke tanaman kacang,",
+          "Jangan pernah buang sampah sembari sembari,",
+          "Karena itu jahat alam sekitang."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ar",
+            "ang",
+            "i",
+            "ang"
+          ],
+          "suku_kata": [
+            10,
+            11,
+            14,
+            12
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak lelaki bernama mawar,",
+          "Hanya berusak ke tanaman kacang,",
+          "Jangan pernah buang sampah sembari sembari,",
+          "Karena itu jahat alam sekitang."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ar",
+            "ang",
+            "i",
+            "ang"
+          ],
+          "suku_kata": [
+            10,
+            11,
+            14,
+            12
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-000",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Anak itu banyak tingkah dan polah,",
+          "Jiga jarang mengingat Tuhan,",
+          "Kemuliaan yang diperlambatkan dengan lapah,",
+          "Jika tidak berdoa, mata akan binah."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ah",
+            "an",
+            "ah",
+            "ah"
+          ],
+          "suku_kata": [
+            11,
+            9,
+            15,
+            13
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak itu banyak tingkah dan polah,",
+          "Jiga jarang mengingat Tuhan,",
+          "Kemuliaan yang diperlambatkan dengan lapah,",
+          "Jika tidak berdoa, mata akan binah."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ah",
+            "an",
+            "ah",
+            "ah"
+          ],
+          "suku_kata": [
+            11,
+            9,
+            15,
+            13
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-000",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Anak itu banyak tingkah dan polah,",
+          "Jiga jarang mengingat Tuhan,",
+          "Siapa ingin cepat berkah,",
+          "Minta maaf cepatnya menerima."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ah",
+            "an",
+            "ah",
+            "a"
+          ],
+          "suku_kata": [
+            11,
+            9,
+            9,
+            11
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Anak itu banyak tingkah dan polah,",
+          "Jiga jarang mengingat Tuhan,",
+          "Siapa ingin cepat berkah,",
+          "Minta maaf cepatnya menerima."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ah",
+            "an",
+            "ah",
+            "a"
+          ],
+          "suku_kata": [
+            11,
+            9,
+            9,
+            11
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-001",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Pergi ke pantai untuk berenang,",
+          "Habis berenang basah sekali,",
+          "Aku tidak bisa berenang,",
+          "Kembali ke rumah dengan bahagia."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "i",
+            "ang",
+            "a"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            9,
+            12
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Pergi ke pantai untuk berenang,",
+          "Habis berenang basah sekali,",
+          "Aku tidak bisa berenang,",
+          "Kembali ke rumah dengan bahagia."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "i",
+            "ang",
+            "a"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            9,
+            12
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-001",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Pergi ke pantai untuk berenang,",
+          "Habis berenang basah sekali,",
+          "Sebelum makan harus berpuasa,",
+          "Nanti nangis bila malas berpuasa."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "i",
+            "a",
+            "a"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            11,
+            12
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Pergi ke pantai untuk berenang,",
+          "Habis berenang basah sekali,",
+          "Sebelum makan harus berpuasa,",
+          "Nanti nangis bila malas berpuasa."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "i",
+            "a",
+            "a"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            11,
+            12
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-002",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Siapa orang melukis batik,",
+          "Kainnya bagus dari pekalongan,",
+          "Menggambar motif cantik,",
+          "Dari desain yang asli bergantongan."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": false,
+          "rima": [
+            "ik",
+            "an",
+            "ik",
+            "an"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            7,
+            11
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Siapa orang melukis batik,",
+          "Kainnya bagus dari pekalongan,",
+          "Menggambar motif cantik,",
+          "Dari desain yang asli bergantongan."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": false,
+          "rima": [
+            "ik",
+            "an",
+            "ik",
+            "an"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            7,
+            11
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-002",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Siapa orang melukis batik,",
+          "Kainnya bagus dari pekalongan,",
+          "Siapa orang mengenal nikmat,",
+          "Hidup akan lembut tak akan terlupakan."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ik",
+            "an",
+            "at",
+            "an"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            10,
+            13
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Siapa orang melukis batik,",
+          "Kainnya bagus dari pekalongan,",
+          "Siapa orang mengenal nikmat,",
+          "Hidup akan lembut tak akan terlupakan."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": false,
+          "rima": [
+            "ik",
+            "an",
+            "at",
+            "an"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            10,
+            13
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-003",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Gemuruh tubuh bukan kepalang,",
+          "Diasah lembing berkilat-kilat,",
+          "Gemuruh tubuh bukan kepalang,",
+          "Diasah lembing berkilat-kilat,"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "at",
+            "ang",
+            "at"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "valid": true
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Gemuruh tubuh bukan kepalang,",
+          "Diasah lembing berkilat-kilat,",
+          "Bunyi pedih mengguncang jiwa,",
+          "Mata memandang sang pemenang."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "at",
+            "a",
+            "ang"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            9,
+            9
+          ],
+          "valid": false
+        },
+        "format_patuh": false
+      },
+      "berubah": true
+    },
+    {
+      "id": "uji-smp-003",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Gemuruh tubuh bukan kepalang,",
+          "Diasah lembing berkilat-kilat,",
+          "Cintamu terbayang bukan mimpi,",
+          "Diam-diam kini terasa nyata."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "at",
+            "i",
+            "a"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            10,
+            11
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Gemuruh tubuh bukan kepalang,",
+          "Diasah lembing berkilat-kilat,",
+          "Cintamu terbayang bukan mimpi,",
+          "Diam-diam kini terasa nyata."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "ang",
+            "at",
+            "i",
+            "a"
+          ],
+          "suku_kata": [
+            10,
+            10,
+            10,
+            11
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-004",
+      "tag": "base",
+      "sebelum": {
+        "pantun": [
+          "Kucing bermain mengejar tali,",
+          "Kera terbelalak melihat setan,",
+          "Tali menempel di pohon tinggi,",
+          "Kera berlari dengan hati gembira,"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "i",
+            "an",
+            "i",
+            "a"
+          ],
+          "suku_kata": [
+            9,
+            11,
+            10,
+            12
+          ],
+          "valid": false
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Kucing bermain mengejar tali,",
+          "Kera terbelalak melihat setan,",
+          "Tali menempel di pohon tinggi,",
+          "Kera berlari dengan hati gembira,"
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": false,
+          "suku_kata_ok": true,
+          "rima": [
+            "i",
+            "an",
+            "i",
+            "a"
+          ],
+          "suku_kata": [
+            9,
+            11,
+            10,
+            12
+          ],
+          "valid": false
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    },
+    {
+      "id": "uji-smp-004",
+      "tag": "ft",
+      "sebelum": {
+        "pantun": [
+          "Kucing bermain mengejar tali,",
+          "Kera terbelalak melihat setan,",
+          "Tidak bisa menahan rasa hati,",
+          "Melihat sanggupun bermain kawan."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "i",
+            "an",
+            "i",
+            "an"
+          ],
+          "suku_kata": [
+            9,
+            11,
+            11,
+            10
+          ],
+          "valid": true
+        }
+      },
+      "sesudah": {
+        "pantun": [
+          "Kucing bermain mengejar tali,",
+          "Kera terbelalak melihat setan,",
+          "Tidak bisa menahan rasa hati,",
+          "Melihat sanggupun bermain kawan."
+        ],
+        "cek": {
+          "empat_baris": true,
+          "rima_abab": true,
+          "suku_kata_ok": true,
+          "rima": [
+            "i",
+            "an",
+            "i",
+            "an"
+          ],
+          "suku_kata": [
+            9,
+            11,
+            11,
+            10
+          ],
+          "valid": true
+        },
+        "format_patuh": true
+      },
+      "berubah": false
+    }
+  ]
+}

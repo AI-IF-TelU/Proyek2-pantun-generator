@@ -54,6 +54,14 @@ def main() -> None:
     from unsloth.chat_templates import get_chat_template, train_on_responses_only
     from datasets import load_dataset
     from trl import SFTConfig, SFTTrainer
+    import torch
+
+    # Batas allocator opsional untuk eksperimen pembanding kecil pada GPU bersama.
+    fraksi = cfg.get("runtime", {}).get("fraksi_memori_gpu")
+    if fraksi is not None:
+        if not 0 < fraksi <= 1:
+            raise ValueError("runtime.fraksi_memori_gpu harus lebih dari 0 dan paling besar 1.")
+        torch.cuda.set_per_process_memory_fraction(fraksi)
 
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=m["base"], max_seq_length=m["max_seq_length"], load_in_4bit=m["load_in_4bit"], dtype=None,

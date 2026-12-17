@@ -1,0 +1,3 @@
+# Pertahankan byte log bukti run baru saat checkout Windows/Linux.
+reports/training_logs/log_history_replikasi.json text eol=lf
+reports/training_logs/log_history_qwen05b.json text eol=lf

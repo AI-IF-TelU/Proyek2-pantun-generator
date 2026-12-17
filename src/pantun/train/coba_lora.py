@@ -38,7 +38,7 @@ def main() -> None:
     for i in range(args.n):
         out = model.generate(input_ids=ids, max_new_tokens=100, do_sample=True, temperature=0.8, top_p=0.9)
         teks = tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True)
-        baris, _ = parse_output(teks, mode)
+        baris, _ = parse_output(teks, mode, sampiran=args.sampiran)
         lengkap = (list(args.sampiran) + baris) if args.sampiran else baris
         print(f"\n--- #{i + 1} {'✅' if cek_pantun(lengkap).valid else '❌'}\n" + "\n".join(lengkap))
 

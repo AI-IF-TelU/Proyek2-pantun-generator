@@ -2,6 +2,26 @@
 
 Semua file JSONL: satu objek JSON per baris, UTF-8, `ensure_ascii=False`.
 
+## Cadangan adapter dan uji lintas model (Anggota 2)
+
+`reports/training_logs/backup_<eksperimen>.json` memakai `files` dan `shards` dengan
+nama, ukuran byte dan SHA-256 seperti manifest GGUF, tetapi shard adalah arsip tar.gz
+berisi `adapter/` dan `checkpoint/` akhir. Metadata mencatat `kandidat`, `config`,
+`global_step`, `epoch`, `status_training`, `config_sha256`, `log_sha256`, `train_sha256`,
+`val_sha256`. URL Drive dan hasil verifikasi unggah
+ditambahkan setelah unggah selesai. Arsip/potongan tetap berada di models/ (di-ignore).
+Ukuran potongan diatur `configs/backup.yaml`.
+
+`configs/adapter_suite.yaml` berisi kasus tema/sampiran dan parameter generasi bersama,
+tanpa teks prompt instruksi. `pantun.train.uji_adapter` menggunakan build_messages dari
+prompts.py dan menulis `adapter_<eksperimen>.jsonl`: mode, input, raw, pantun, checks,
+latensi_detik, seed, eksperimen, generasi, model_dasar. Uji lima kasus tetap eksploratif.
+
+`reports/eval/draft_penilaian_adapter_fajri.csv` memisahkan usulan skor AI dari persetujuan
+Fajri. Kolom `asal_penilaian`, `disetujui_fajri`, `penilai`, `tanggal_persetujuan`
+mencatat tinjauan eksplisit Fajri. Asal draft AI wajib disebut walau sudah disetujui.
+File ini bukan lembar penilaian manual final base/ft.
+
 ## deploy/GGUF_HANDOFF.json (manifest serah terima bobot)
 
 `kandidat`, `model_dasar`, `chat_template_unsloth`, `keluarga_template_ollama`, `format`,
@@ -82,9 +102,43 @@ menimpa file ini jika sudah ada (pakai `--timpa`). Ringkasan temuan: `reports/me
 Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, `kata_depan_digabung`, `singkatan`
 (daftar kata ada di `configs/data.yaml` → `audit`).
 
-## reports/eval/output_{base,ft}.jsonl (output generate.py)
+## reports/eval/output_{base,ft}.jsonl dan manifest (output generate.py)
 
-Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
+Setiap baris keluaran memuat prompt sumber (ID/mode/tema atau sampiran), `tag`,
+`model`, `output`, `latensi_detik`, dan objek `generasi` yang disalin dari
+`configs/eval.yaml`. Batch resmi wajib berisi 100 prompt (50 tema, 50 sampiran).
+`score.py` mencocokkan jumlah, ID, urutan dan field prompt ke sumber, serta
+memvalidasi tag/model/config generasi, keluaran nonkosong, dan latensi finite
+nonnegatif sebelum menghitung metrik.
+
+`reports/eval/manifest_{base,ft}.json` mencatat waktu UTC, nama dan detail model
+Ollama, versi Ollama/Python, platform, konfigurasi generasi, jumlah prompt, nama
+file output, serta SHA-256 prompt dan output. Score memeriksa nilai dan checksum
+manifest; file output mentah tetap di-ignore Git. Simpan output bersama manifest
+di penyimpanan tim, lalu bagikan checksum manifest yang committed agar penerima
+dapat memeriksa berkas sebelum `score`. Jangan commit output mentah besar atau
+mengklaim hasil hanya dari manifest.
+
+`reports/eval/penilaian_manual.csv` memiliki empat baris slot per ID (`Taura`,
+`Fajri`, `Haikal`, `Alif`). Skor tema/makna dimulai kosong. Score mempertahankan
+nilai yang telah diisi berdasarkan pasangan ID dan nama penilai saat lembar dibuat
+ulang.
+
+`configs/eval.yaml:prompt_resmi` adalah sumber jumlah total prompt final dan
+jumlah per mode. Generator dan score memeriksa keduanya, serta ID unik dan bentuk
+field tema/sampiran sebelum memanggil model atau menghitung metrik.
+
+Parsing mode sampiran harus meneruskan dua baris `sampiran` input ke
+`parse_output(output, mode, sampiran=...)`. Salinan pasangan sampiran di awal output
+tidak dihitung sebagai isi; jika tidak tersisa isi, pantun gabungan kurang dari empat
+baris. Output mentah tidak berubah. Pengulangan membuat `format_patuh=False` meskipun
+dua isi sesudahnya dapat diambil. Metrik struktur dan kepatuhan format tetap terpisah.
+
+`reports/eval/review_sampiran_fajri.json` adalah replay keluaran demo historis:
+`tanggal`, `jenis`, `sumber`, hash byte/LF sumber, `commit_deploy_direview`,
+`prompt_training_tetap`, `ringkasan` per tag dan `detail` per pasangan ID/tag.
+Detail memuat pantun/cek sebelum-sesudah dan `berubah`. Bukan output generasi baru
+atau lembar penilaian manusia final.
 
 ## Angka data v3 (2026-12-02, penyeimbangan tema)
 
@@ -131,3 +185,8 @@ ramadan_lebaran 2%, perpisahan 2%. Akurasi label pada lembar uji buta adalah 66%
 
 Distribusi tema (kata kunci): umum 35%, cinta 22%, nasihat 16%, pendidikan 11%, persahabatan 6%, agama 5%,
 jenaka 2%, ramadan_lebaran 1%, perpisahan 1%. Angka ini akan berubah setelah Anggota 1 memperbaiki pelabelan.
+
+Checksum teks cadangan: `config/log/train/val_sha256` mencatat byte sumber run asli.
+Git dapat mengubah LF/CRLF pada config/data; gunakan bidang `*_sha256_lf` untuk
+memeriksa isi teks lintas checkout (ubah CRLF menjadi LF sebelum SHA-256).
+Checksum arsip/potongan tetap atas byte persis, tanpa normalisasi.

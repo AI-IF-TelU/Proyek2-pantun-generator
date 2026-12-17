@@ -69,7 +69,7 @@ def test_plot_loss_memberi_pesan_jelas_jika_log_belum_ada(tmp_path, monkeypatch)
     monkeypatch.setattr(plot_loss, "FIGURES", tmp_path / "figures")
 
     with pytest.raises(FileNotFoundError, match="Log training belum ditemukan"):
-        plot_loss.main()
+        plot_loss.main([])
 
 
 def test_plot_loss_menghasilkan_png_dari_log(tmp_path, monkeypatch):
@@ -88,6 +88,6 @@ def test_plot_loss_menghasilkan_png_dari_log(tmp_path, monkeypatch):
     monkeypatch.setattr(plot_loss, "load_config", lambda _: {"output": {"log_history": log}})
     monkeypatch.setattr(plot_loss, "FIGURES", out)
 
-    plot_loss.main()
+    plot_loss.main([])
 
     assert (out / "kurva_loss.png").is_file()

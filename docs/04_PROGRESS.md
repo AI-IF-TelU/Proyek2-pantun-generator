@@ -8,6 +8,40 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 **Status historis Anggota 2 (2026-12-11):** Bab 3, dua eksperimen QLoRA, pemilihan kandidat sementara v1, dan ekspor/validasi GGUF F16 selesai. Smoke test 30 langkah dan versi paket yang tersedia berasal dari WSL/RTX 4050 6 GB, bukan Colab; issue #5/#6 tetap terbuka sampai runtime Colab T4 dijalankan dan versinya dicatat. GGUF F16 dua shard lolos validasi GGUFReader (v3, 255 tensor); 63 potongannya sudah terunggah ke My Drive, tetapi folder belum dibagikan kepada Anggota 3 karena alamat Google penerima belum ditemukan. Issue #29 tetap terbuka sampai akses handoff terverifikasi. Q4_K_M dan uji Ollama belum berhasil dilakukan. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; angka kecil ini bukan klaim kualitas umum. Runtime WSL: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Runner kini menulis status `berjalan` sebelum proses, menolak ekspor dari log yang belum `selesai`, dan memvalidasi batas langkah; `pytest` terakhir 37 passed. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
+## QA Anggota 4 — tindak lanjut 2026-12-17
+
+- [x] Git: fetch berhasil; branch `docs/alif-eval` dilanjutkan dan `origin/main` (`9fac733`) digabung tanpa reset/force. Konflik tutorial diselesaikan dengan mempertahankan intro/evaluasi Alif serta konten deployment main. Commit lama `3a9f1e0` dan `c3840cd` tetap leluhur branch.
+- [x] Validasi score: menolak prompt sumber ID duplikat/kosong, output parsial/tidak berurutan/duplikat, prompt/tag/model/config yang berubah, output kosong, dan latensi negatif/non-finite. Validasi kedua output+manifest selesai sebelum skor mana pun dihitung.
+- [x] Provenance: generator menambahkan config generasi per keluaran dan manifest berisi identitas/detail model, Ollama/Python/platform, jumlah prompt, waktu UTC, checksum prompt/output. Manifest diwajibkan oleh score.
+- [x] Parser sampiran diverifikasi pada UI, score, coba_lora, dan uji_adapter; semuanya mengirim konteks sampiran.
+- [x] Lembar manual memakai empat slot bernama; skor yang ada dipertahankan berdasarkan pasangan ID/penilai. Tes regresi menguji perilaku ini.
+- [x] Prompt uji committed: 100 baris, 100 ID unik; 50 tema dan 50 sampiran.
+- [x] Audit ulang issue #25: sampiran unik yang beririsan 21 train–val, 32 train–test, 6 val–test; 3/50 prompt sampiran resmi juga muncul pada train. Metode dan dampak dibahas di `reports/metrics/irisan_sampiran_lintas_split.md`. Split tidak diubah; keputusan perubahan data/training ulang tetap bersama Taura.
+- [x] Bab 0, 1, 6, 7, 8 ditulis/dirapikan. Langkah clone menggunakan URL repo/folder nyata; peran sesuai bukti; Bab 6 tidak mengarang hasil.
+- [x] Deck utama dihasilkan dan dibuka ulang dengan `python-pptx`: 20 slide (11 slide deployment Haikal + 9 slide data/training/evaluasi); 4 grafik/gambar tertanam. Sumber dan generator: `tutorial/build_presentation.py`; PPTX: `tutorial/Presentasi_Utama_Pantun.pptx`. Tautan Drive publik memberi 303 lalu 200 OK; isi video tidak ditonton.
+- [x] Host QA diperiksa: Python 3.10; paket proyek editable dan pytest 8.4.2 terpasang; dependensi dibatasi `<9` setelah pytest 9.2.0 gagal internal. `python -m pytest -q`: **82 passed**; `compileall` dan `git diff --check` lolos.
+- [ ] Evaluasi base/ft belum berjalan: Ollama tidak terpasang pada lokasi standar, layanan localhost:11434 menolak koneksi, folder model Ollama dan `models/` tidak memiliki bobot. `wsl --list` dan akses CIM hardware ditolak sandbox. Kedua perintah `generate` gagal karena koneksi; `score` dengan benar menolak output base yang belum ada. Tidak ada 20 keluaran mentah yang bisa dianalisis, skor atau lembar manual final yang dapat dibuat.
+- [ ] Raw output belum dapat disimpan ke penyimpanan tim: repo hanya mengabaikan output dan sesi tidak memiliki folder Drive/Gmail anggota yang bisa ditulis. Kode/dokumen sekarang mengatur manifest/checksum, tetapi lokasi bersama masih perlu diberikan/diakses setelah evaluasi nyata.
+- [ ] Live GitHub REST: semua issue #3, #9–#11, #22–#23, #25, #36–#39, #43–#49 masih open. Status dan kriteria terkini dirangkum di `docs/team/anggota4_qa_writer.md`. Project #1 belum bisa dibaca/diubah: token GitHub pada host hanya memiliki scope `gist`, `repo`, `workflow`, tanpa `read:project`.
+- [ ] Presentasi belum dikonfirmasi; #9 tetap terbuka. Replikasi lengkap checkout bersih, review semua anggota, penilaian manusia, dan pengumpulan #49 juga belum terbukti.
+
+### Pemetaan backlog Alif
+
+| Issue | Bukti saat ini | Status yang tepat |
+|---|---|---|
+| #3 | Alif 82 passed pada host; checkbox anggota lain belum lengkap | Terbuka, issue tim |
+| #9 | Tenggat ada; jadwal presentasi belum diketahui | Terbuka |
+| #10–11 | Host tidak memiliki Ollama/model; output base kosong | Terbuka/terblokir |
+| #22–23 | Kerangka serta Bab 1 selesai di branch | Menunggu merge PR #63 |
+| #25 | Audit overlap tercatat; butuh keputusan Taura | Terbuka bersama |
+| #36, #38–39 | Belum ada output resmi 100+100 | Terbuka/terblokir |
+| #37 | Slot penilai disiapkan oleh kode; belum ada output final atau rating manusia | Terbuka bersama |
+| #43 | Video/slide tersedia dan deck utama dibuat; kontribusi Haikal tetap dihargai | Terbuka bersama sampai status integrasi disepakati |
+| #44–45 | 11 kasus troubleshooting dan tabel kontribusi akurat | Menunggu merge PR #63 |
+| #46–47 | Tes lokal bukan replay tutorial penuh; review tim belum lengkap | Terbuka |
+| #48 | Deck PPTX 20 slide tersedia di branch | Menunggu merge PR #63 |
+| #49 | Tidak ada bukti pengumpulan | Belum submitted |
+
 ## QA Anggota 4 — pemeriksaan sesi 2026-12-16
 - [x] Checkout diperiksa: bersih pada awal sesi, `main` di `84881b9`, remote `origin` menunjuk repo organisasi.
 - [x] Fetch/status PR #61 dan backlog GitHub: fetch read-only berhasil setelah akses Git lokal ditingkatkan. PR #61 `train/tindaklanjut-fajri` masih open, belum tergabung, meminta review Haikal dan Alif. PR #62 deployment juga open. Issue #25 masih open (Taura + Alif); #37, #36, #39, #38, #46, #45, #44, #43, #49, #48, #23, #22, #11, #10, dan #9 masih open dan ditugaskan/berbagi tugas dengan Alif. Status GitHub diperiksa 2026-12-16.
@@ -33,7 +67,7 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 - [x] Smoke test runner 30 langkah — Anggota 2 — 2026-12-06 — lokal WSL/RTX 4050, bukan Colab
 - [x] Smoke test VS Code/WSL 30 langkah selesai; log_history_smoke.json; issue #5 (scope lokal disepakati 12 Desember).
 - [x] Catat versi aktual VS Code/WSL; runtime_wsl_vscode.json dan snapshot paket; issue #6.
-- [ ] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3
+- [x] Ollama terpasang, `llama3.2:3b` bisa dijalankan — Anggota 3 — 2026-12-15 — Ollama 0.40.22, RTX 5060; `reports/figures/deploy_ollama_base_run.png`
 - [ ] Baseline evaluasi model dasar (`generate --tag base`) — Anggota 4
 
 ## Minggu 2 — Data final & training pertama
@@ -42,13 +76,13 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 - [x] (Opsional) Seimbangkan tema di train — Anggota 1 — 2026-12-02 — batas 500 / min 150 / ulang ≤3×; train 7.150 contoh
 - [x] Audit label final v3 — Anggota 1 — 2026-12-02 — akurasi lembar uji buta 68%; sisa keterbatasan tema dicatat di Bab 2
 - [x] Training penuh eksperimen #1 + kurva loss — Anggota 2 — 2026-12-06 — WSL RTX 4050; log `reports/training_logs/log_history.json`
-- [ ] UI Gradio jalan dengan model dasar — Anggota 3
+- [x] UI Gradio jalan dengan model dasar — Anggota 3 — 2026-12-15 — dua mode diuji di browser; `reports/figures/demo_base_tema_ft_belum_ada.png`
 - [ ] Draf bab 1–3 tutorial — Anggota 4
 
 ## Minggu 3 — Iterasi & deploy
 - [x] Eksperimen #2 satu variabel (LR 1e-4), bandingkan — Anggota 2 — 2026-12-06 — `configs/train_exp2.yaml`, log `log_history_exp2.json`; v1 dipilih sementara
 - [x] Ekspor dan validasi GGUF kandidat v1 — Anggota 2 — 2026-12-07 — F16 dua shard, 255 tensor tervalidasi; Q4_K_M gagal; 63 bagian sudah diunggah ke Drive; handoff reader privat dan notifikasi Gmail selesai 12 Desember 2026 (#29).
-- [ ] Deploy Ollama dan UI model ft — Anggota 3
+- [x] Deploy Ollama dan UI model ft — Anggota 3 — 2026-12-16 — `pantun-llama32` (F16 v1, SHA-256 cocok); branch `deploy/ollama-gradio-demo`
 - [ ] Evaluasi ft + `score` + penilaian manual (semua anggota menilai) — Anggota 4
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
@@ -65,6 +99,12 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 - Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split perlu ditangani Anggota 1 sebelum skor final. Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
 
 ## Crosscheck Anggota 2 (2026-12-12)
+- [x] Tindak lanjut handoff Haikal — Fajri — 2026-12-16: branch terbaru deployment `359b7190` digabung ke branch Fajri, konflik keputusan diselesaikan tanpa membuang entri anggota lain. Baseline gabungan 59 tes lolos. Parser sampiran diperbaiki dan semua pemanggil terkait diselaraskan; 65 tes lolos di workspace dan checkout terpisah. Replay 26 output demo: base terkoreksi 1/13 menjadi 0/13, ft tetap 3/13; sepuluh hasil adapter Fajri tidak berubah. Bukti/petunjuk dan batas validasi UI: `reports/eval/REVIEW_HANDOFF_FAJRI.md`. Bagian teknis Fajri selesai; penilaian final #37 tetap menunggu bahan bersama Alif.
+- [x] Verifikasi akhir tindak lanjut — Fajri — 2026-12-13: 43 tes lolos di workspace dan checkout Git terpisah; hash config/log/data ternormalisasi cocok lintas checkout. Manifest, suite, lima output tiap adapter, langkah akhir 894, serta seluruh 19 file tiap arsip diperiksa. Model/checkpoint tidak masuk Git. Issue final bersama #37 tetap menunggu bahan Alif; 10 skor eksploratif Fajri sudah disetujui.
+- [x] Cadangan penuh baru — Fajri — 2026-12-13: replikasi konfigurasi v1 selesai 894 langkah/2 epoch. Arsip 229.302.807 byte dalam 3 potongan tersimpan di Drive; ukuran/SHA-256 dan reader privat Haikal, Alif, Taura terverifikasi. Restore lokal dan 19 file cocok sumber. Manifest: `reports/training_logs/backup_llama32-3b-r16-replikasi.json`. Adapter historis tetap belum ditemukan; ini cadangan run baru, bukan checkpoint asli v1.
+- [x] Eksperimen pembanding #28 — Fajri — 2026-12-13: Qwen2.5 0.5B selesai 894 langkah/2 epoch, uji 3 tema + 2 sampiran dan kurva tersedia. Kedua adapter baru 0/5 valid; kandidat historis dipertahankan. Tabel: `reports/metrics/perbandingan_adapter_fajri.md`. Cadangan Qwen privat juga diverifikasi dan dipulihkan (19 file).
+- [x] Catatan/skor 10 sampel eksploratif dari draft AI sudah ditinjau dan disetujui Fajri (13 Desember 2026); provenance dan persetujuan dicatat. Penilaian final base/ft #37 tetap menunggu bahan Alif.
+- [x] Rapikan bagian Fajri di Bab 3: handoff ke Haikal selesai, Python/WSL menjadi jalur utama, kontribusi Fajri serta troubleshooting training ditulis berdasarkan bukti.
 - [x] Handoff #29 selesai: akses reader privat 64 file untuk Anggota 3 dibaca ulang; checksum Drive 63 potongan dan penyatuan dua shard cocok. Notifikasi Gmail berhasil terkirim (SENT). Panduan: deploy/HANDOFF_ANGGOTA3.md. Konfirmasi unduh/Ollama dilakukan Anggota 3.
 - [x] Crosscheck lanjutan: tambahkan Run/Debug modul Python langsung pada `.vscode/launch.json`, perbarui alur utama README/tutorial/jobdesc ke VS Code/WSL; #5/#6 terverifikasi Done di Project #1.
 - [x] Crosscheck dari checkout Git terpisah: 38 tes lolos, root menunjuk checkout tersebut, lima konfigurasi Run/Debug dan seluruh modul Python terikut Git. Format notebook, sintaks sel, pemisahan output smoke/penuh, serta status log GPU diperiksa. Tidak mengulang training penuh karena kode training tidak berubah.
@@ -81,7 +121,7 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 | #5, #6, #16, #17, #18, #19, #27, #30 | Done: notebook/Python lokal, versi, training dan laporan tersedia |
 | #3 | Bagian Fajri selesai; issue tim menunggu tes anggota lain |
 | #47 | Bagian review Fajri selesai; issue tim menunggu review anggota lain |
-| #28 | Todo, eksperimen model lain opsional belum dijalankan |
+| #28 | Done, Qwen2.5 0.5B penuh + lima uji adapter + perbandingan replikasi Llama tersedia (13 Desember 2026) |
 | #29 | Done: v1 dipilih, GGUF F16 tervalidasi, 64 file dibagikan privat, checksum cocok, notifikasi Gmail terkirim |
 | #37 | Todo: hasil evaluasi final dan lembar penilaian bersama belum tersedia |
 
@@ -96,3 +136,21 @@ Semua anggota dapat mengambil main untuk menjalankan Python lokal.
 - Reader privat Haikal telah diverifikasi pada seluruh 64 file handoff.
 - Penugasan issue terbuka diselaraskan; pekerjaan/kontribusi historis tetap dipertahankan.
 - Notifikasi Gmail handoff ke Haikal dan koreksi peran ke Alif berhasil terkirim (SENT).
+
+## Deployment & demo Anggota 3 (2026-12-16)
+
+Bukti di branch `deploy/ollama-gradio-demo`. Rinciannya ada di tutorial Bab 4–5 dan `deploy/README.md`.
+- [x] GGUF v1 dari handoff: 64/64 file lengkap; `restore_gguf` melaporkan SHA-256 kedua shard cocok.
+- [x] `make_modelfile` mendukung GGUF terpecah (`FROM` = folder shard) dan diberi tes. Model `pantun-llama32` dibuat dan dijalankan; screenshot di `reports/figures/deploy_ollama_ft_run.png`.
+- [x] UI Gradio sebelum vs sesudah: dua mode, lencana `rules.py`, prompt dari `prompts.py`, parameter generasi sama dengan `eval/generate.py`, pesan error jelas, peringatan jika model mengulang sampiran.
+- [x] Waktu respons (`reports/metrics/latensi_*.json`, n=10, setelah satu panggilan pemanasan yang dikecualikan dari rata-rata): base GPU rata-rata 3,12 dtk, base CPU 5,23 dtk, ft F16 3,68 dtk (16%/84% CPU/GPU).
+- [x] Skenario demo 8 tema + 5 sampiran (`reports/eval/skenario_demo.md`): ft 3/13 valid, base 1/13. Valid milik base ternyata false positive karena sampiran diulang. Ini sampel pemilihan demo, bukan evaluasi.
+- [x] Bab 4–5 tutorial dan baris Troubleshooting 8–8c. `pytest`: 55 passed.
+- [ ] Q4_K_M: `ollama create -q` ditolak untuk impor GGUF; belum dicoba dengan llama.cpp.
+- [x] (Opsional) LM Studio 0.4.31: GGUF F16 yang sama diimpor dengan hard link, dimuat dalam 56 dtk (runtime cuda12), dan diuji lewat `pantun.deploy.uji_lmstudio` (6 prompt skenario, 2/6 valid). Tutorial Bab 4.6; `reports/eval/lmstudio_uji.jsonl` — Anggota 3 — 2026-12-16
+- [x] Review silang #47 bagian Haikal: Bab 2 diikuti dari clone bersih di Windows (venv baru, 40 tes lolos di `main`). Output pipeline identik dengan data ter-commit (hash Git sama) dan semua angka Bab 2 cocok. Temuan untuk Anggota 1: perintah `git clone <url-repo>`/`cd pantun-generator` di Bab 2.1 dan README belum bisa diikuti apa adanya. Bab 3 tidak bisa diikuti karena WSL/GPU Linux tidak tersedia — Anggota 3 — 2026-12-16
+- [x] Video demo cadangan direkam dan diunggah ke Google Drive: https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing (#43; slide tetap bagian Anggota 4) — Anggota 3 — 2026-12-16
+- [x] Slide bagian Deployment & Demo (11 slide, dengan catatan pembicara) diekspor ke PPTX dan diunggah ke Google Drive: https://docs.google.com/presentation/d/1n0i5Hdmfkg2NVKP9dhH8XGtd0bU4pLxZ/edit?usp=sharing. Siap digabung Anggota 4 ke deck utama (#43) — Anggota 3 — 2026-12-16
+- Tindak lanjut Fajri 16 Desember: kasus parser tersebut sudah diperbaiki pada branch `train/tindaklanjut-fajri`; bukti replay terpisah di `reports/eval/review_sampiran_fajri.json`. Angka demo di atas adalah bukti historis sebelum koreksi. Untuk score final, Alif perlu memakai versi parser terkoreksi dan meneruskan sampiran input.
+- [x] Perbaikan parser Fajri (`7b7109a`, `9f1dd81`) diambil ke branch deploy lewat fast-forward; `pytest` 65 passed. Uji ulang di UI sungguhan dengan sampiran `uji-smp-003` (generasi baru, seed 42): base kini tidak valid karena isi asli yang diambil dan peringatan tampil; ft tidak berubah. Screenshot: `reports/figures/demo_sampiran_diulang_setelah_fix.png` — Anggota 3 — 2026-12-16
+- [x] Skenario demo #42 dilengkapi dengan batch kedua (`reports/eval/skenario_demo_2.md`: kandidat baru, dijalankan sekali; ft 3/15, base 0/15). Total ft 6/28 dan base 0/28 setelah koreksi parser. Skenario final: 3 tema + 2 sampiran yang lolos aturan otomatis, dengan catatan makna yang jujur, ditambah contoh gagal tema nasihat (tutorial Bab 5.1) — Anggota 3 — 2026-12-16

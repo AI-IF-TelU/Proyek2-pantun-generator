@@ -3,6 +3,92 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+### [2026-12-16] Review deployment dan koreksi parsing sampiran — oleh Fajri, Anggota 2
+
+Branch deployment terbaru saat fetch adalah `359b7190`, lebih baru daripada commit
+di pesan handoff. Digabung ke `train/tindaklanjut-fajri`; konflik entri keputusan
+diselesaikan dengan mempertahankan kedua catatan anggota. Perubahan lokal pengguna
+di AGENTS.md dipertahankan di luar commit.
+
+Kasus nyata `uji-smp-003` base membuktikan sampiran yang diulang terbaca sebagai isi.
+`parse_output` kini menerima konteks `sampiran` opsional: salinan pasangan dua baris
+di awal dibuang, dua baris isi sesudahnya dipakai; jika hanya salinan, isi kosong.
+Pengulangan tetap dianggap tidak patuh format. Kapital/tanda baca/penomoran diabaikan
+dalam pendeteksian. Ini koreksi parsing, bukan perubahan SYSTEM_PROMPT, pesan user,
+template, dataset atau bobot; AST fungsi pembangun pesan dan konstanta system cocok
+dengan versi deployment, sehingga tidak memerlukan training ulang.
+
+Pemanggil pada UI, score dan dua alat uji adapter meneruskan sampiran input. UI memakai
+pendeteksi bersama dari prompts.py dan tetap memperingatkan pengguna. Replay 26 output
+mentah demo (tanpa memanggil model) mengubah satu hasil: base 1/13 menjadi 0/13 valid;
+ft tetap 3/13. Seluruh sepuluh keluaran dua adapter tambahan Fajri tidak berubah.
+Artefak historis demo tidak ditimpa. Bukti koreksi terpisah:
+`reports/eval/review_sampiran_fajri.json`; panduan balik ke Haikal:
+`reports/eval/REVIEW_HANDOFF_FAJRI.md`. Ini tetap sampel demo, bukan evaluasi final.
+
+### [2026-12-16] Deploy GGUF F16 v1 ke Ollama: FROM folder, template tertanam — oleh Anggota 3
+Konteks: GGUF historis `llama32-3b-r16-v1` (F16, dua shard) dipulihkan dari handoff Drive, dan kedua shard
+cocok dengan SHA-256 di manifest. `FROM` yang menunjuk shard pertama ditolak Ollama 0.40.22
+(`invalid split GGUF … has 1 shards, expected 2`).
+Keputusan:
+- `make_modelfile` menulis `FROM` sebagai **folder** shard untuk GGUF terpecah. Kalau shard hilang atau folder
+  berisi GGUF lain, prosesnya ditolak.
+- Template: GGUF Unsloth membawa chat template `llama-3.1` sendiri, dan Ollama memakainya
+  (`template source gguf_chat_template`) alih-alih `TEMPLATE` di Modelfile. Ini diterima karena template itu sama
+  dengan yang dipakai saat training. `SYSTEM` (dari `prompts.py`) dan `PARAMETER` (dari `configs/eval.yaml`) tetap
+  berlaku. Tidak ada prompt atau config training yang diubah.
+- Demo dan evaluasi memakai F16. `ollama create -q q4_K_M` ditolak untuk impor GGUF, sedangkan kuantisasi lewat
+  llama.cpp butuh evaluasi ulang, jadi belum dilakukan.
+- `ollama_client.chat` diberi argumen opsional `opsi_tambahan` (default tidak mengubah perilaku) agar pengukuran
+  CPU bisa mengirim `num_gpu: 0`.
+Alternatif yang ditolak: menggabungkan shard menjadi satu file (butuh 6,4 GB tambahan dan alat llama.cpp; FROM
+folder sudah cukup).
+Dampak: model `pantun-llama32` siap dipakai `generate --tag ft`. Model F16 (6,4 GB) tidak muat penuh di GPU
+8 GB (16%/84% CPU/GPU), jadi berganti model di UI memicu muat ulang (lihat Bab 4–5 tutorial).
+
+## Tindak lanjut artefak Fajri: replikasi dan pembanding kecil
+
+Hasil akhir 13 Desember 2026: kedua training selesai 894 langkah/2 epoch. Replikasi
+Llama: train loss 2,1522; val loss epoch 1/2 2,3453/2,3509. Qwen: train loss 2,5945;
+val loss 2,7199/2,6861. Keduanya 0/5 valid pada suite eksploratif. Tidak ada dasar
+untuk mengganti kandidat GGUF historis dari sampel kecil ini. Tabel lengkap dan
+tautan bukti: `reports/metrics/perbandingan_adapter_fajri.md`.
+
+Cadangan Llama baru 229.302.807 byte (3 potongan), Qwen 86.171.491 byte (1 potongan).
+SHA-256 dan ukuran Drive cocok, reader privat ketiga anggota lain terverifikasi.
+Masing-masing arsip dipulihkan lokal dan 19 file diperiksa terhadap sumber, termasuk
+adapter, optimizer/checkpoint akhir, konfigurasi dan log. Manifest ber-URL ada di
+`reports/training_logs/backup_<nama-eksperimen>.json`. Tidak mengklaim penerima telah
+mengunduh atau menjalankan model.
+
+Adapter/checkpoint penuh historis v1 belum ditemukan pada clone proyek, home WSL atau
+Drive yang diperiksa. GGUF historis dan checksum handoff tetap tersedia. Adapter smoke
+30 langkah bukan pengganti adapter training penuh. Karena itu dibuat run replikasi
+`llama32-3b-r16-replikasi` memakai konfigurasi v1, 2 epoch, dengan output dan log baru.
+Hasil baru tidak boleh disebut checkpoint asli v1 atau disamakan bobotnya dengan GGUF lama.
+
+Eksperimen opsional #28 dijalankan memakai Qwen2.5 0.5B Instruct 4-bit agar sesuai GPU
+6 GB. Sumber: https://huggingface.co/unsloth/Qwen2.5-0.5B-Instruct-unsloth-bnb-4bit.
+Konfigurasi: `configs/train_qwen05b.yaml`, template qwen-2.5 dan penanda giliran Qwen;
+dataset, epoch, LR dan batch efektif mengikuti v1. Microbatch Qwen memakai 4 dan
+akumulasi 4 (batch efektif 16), sedangkan Llama 1 dan 16. Pilot microbatch Qwen 1
+dihentikan sebelum selesai karena overhead; tidak dilaporkan sebagai eksperimen penuh.
+Kandidat deployment tetap Llama;
+template Ollama global tidak diubah karena Qwen hanya pembanding eksperimen.
+Run Qwen dibatasi allocator 30% dan berjalan bersama run replikasi; durasi/latensi
+tidak boleh digunakan sebagai perbandingan kecepatan yang adil. Validation loss lintas
+tokenizer juga tidak dibandingkan langsung sebagai ukuran kualitas.
+
+Kedua adapter diuji dengan set 3 tema + 2 sampiran, seed dan generasi yang sama di
+`configs/adapter_suite.yaml`. Sampel kecil tetap eksploratif. `backup_adapter` hanya
+mencadangkan training berstatus selesai beserta checkpoint langkah akhir yang sesuai log.
+Status dan tautan cadangan dicatat setelah eksekusi serta unggah benar-benar selesai.
+
+Penilaian manual final #37 memerlukan keluaran base/ft dan lembar bersama dari Alif.
+Draft catatan AI atas sepuluh keluaran adapter lama disimpan terpisah. Pada 13 Desember
+2026 Fajri secara eksplisit menyatakan telah meninjau dan menyetujui catatan/skornya;
+asal draft AI dan persetujuan Fajri dicatat. Penilaian final base/ft belum ditandai selesai.
+
 ## Notebook VS Code bersama (2026-12-12, Anggota 2)
 
 Handoff v1 (12 Desember 2026): pertahankan GGUF F16 dua shard karena ekspor Q4_K_M
@@ -39,7 +125,7 @@ Keputusan: jalankan dua eksperimen 2 epoch dengan model dasar Llama 3.2 3B Instr
 | llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | 2.152 | 2.345 → 2.351 | 58,6 menit | 1/5 valid pada sampel eksploratif |
 | llama32-3b-r16-lr1e4-v2 | Llama 3.2 3B Instruct | 16/16 | 1e-4 | 2 | 2.284 | 2.397 → 2.375 | 59,2 menit | 0/5 valid pada sampel eksploratif |
 
-Keputusan sementara: pilih v1 karena validation loss lebih rendah dan menghasilkan 1/5 sampel valid dibanding 0/5 pada v2. Ini bukan klaim model memenuhi spesifikasi: sampel kecil, rima berbasis ejaan, dan validitas keseluruhan masih rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) membatasi interpretasi metrik sampai data diperbaiki.
+Keputusan sementara: pilih v1 karena validation loss lebih rendah dan menghasilkan 1/5 sampel valid dibanding 0/5 pada v2. Ini bukan klaim model memenuhi spesifikasi: sampel kecil, rima berbasis ejaan, dan validitas keseluruhan masih rendah. Irisan sampiran lintas split: audit ulang 17 Desember menemukan 21 train-val, 32 train-test, 6 val-test; rincian ada di `reports/metrics/irisan_sampiran_lintas_split.md`.
 
 Versi runtime yang tercatat: Python 3.12.3, PyTorch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. xformers tidak kompatibel dengan build torch ini sehingga memakai attention PyTorch biasa.
 

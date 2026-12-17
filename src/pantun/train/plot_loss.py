@@ -7,6 +7,9 @@ Jalankan: python -m pantun.train.plot_loss
 from __future__ import annotations
 
 import json
+import argparse
+
+import yaml
 
 import matplotlib
 
@@ -26,8 +29,13 @@ def _ambil_titik(hist: list[dict], kunci: str) -> list[tuple[int, float]]:
     return titik
 
 
-def main() -> None:
-    cfg = load_config("train")
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--config", help="konfigurasi eksperimen; default configs/train.yaml")
+    ap.add_argument("--output", help="jalur PNG hasil; default reports/figures/kurva_loss.png")
+    args = ap.parse_args(argv)
+    cfg = (yaml.safe_load(resolve(args.config).read_text(encoding="utf-8"))
+           if args.config else load_config("train"))
     jalur_log = resolve(cfg["output"]["log_history"])
     if not jalur_log.is_file():
         raise FileNotFoundError(
@@ -52,9 +60,11 @@ def main() -> None:
         ax.legend()
     ax.grid(alpha=0.3)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    path = FIGURES / "kurva_loss.png"
+    path = resolve(args.output) if args.output else FIGURES / "kurva_loss.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
+    plt.close(fig)
     print(f"[ok] {path}")
     if val and len(val) > 2 and val[-1][1] > min(v for _, v in val) * 1.05:
         print("[peringatan] val loss naik di akhir: kemungkinan overfitting, coba kurangi epoch.")
