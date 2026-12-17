@@ -98,6 +98,7 @@ cd Proyek2-pantun-generator
 python -m venv .venv
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 # macOS / Linux       : source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
 python -m pytest -q
@@ -1093,6 +1094,7 @@ bermakna jika definisi data, runtime, dan metriknya sebanding.
 | 10 | Evaluasi | Skor menolak model, prompt, mode, tema, atau sampiran | Keluaran berasal dari model/config atau prompt yang berbeda | Periksa tag dan model di `configs/eval.yaml`; jangan mengedit ID/metadata untuk meloloskan pemeriksaan; hasil yang salah harus digenerasi ulang |
 | 11 | Evaluasi | Lembar penilaian manual kembali kosong setelah `score` | File lama pernah ditimpa ketika lembar dibuat ulang | Versi score saat ini mempertahankan skor yang ada berdasarkan pasangan ID dan nama penilai. Simpan salinan kerja bersama dan jangan mengubah kolom identitas |
 | 12 | QA | `pytest 9.2.0` berhenti sebelum koleksi dengan `AttributeError: NodeId ... _str_cache` | Internal error pytest pada Python 3.10 host QA, bukan kegagalan tes proyek | Dependensi membatasi pytest ke `>=8,<9`; pytest 8.4.2 menjalankan seluruh suite dengan sukses |
+| 13 | Instalasi | `pip install -e .` menolak `pyproject.toml` dan meminta `setup.py` | pip 21.2.3 bawaan venv Python 3.10 belum mendukung editable build backend yang dipakai proyek | Setelah mengaktifkan venv, jalankan `python -m pip install --upgrade pip`, lalu pasang requirements dan paket editable |
 
 ## 8. Pembagian Peran
 
