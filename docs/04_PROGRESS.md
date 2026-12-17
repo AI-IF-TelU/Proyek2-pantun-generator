@@ -10,6 +10,10 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 
 ## QA Anggota 4 — tindak lanjut 2026-12-17
 
+- [x] Putuskan seed evaluasi sebelum generasi: tetap 42 untuk setiap prompt dan kedua model; sesuai `configs/eval.yaml`. Alasan dicatat di `docs/03_DECISIONS.md`.
+- [ ] PR #64 belum direview: `gh` tidak tersedia di host ini dan akses GitHub web/API gagal, sehingga diff dan diskusi PR belum dapat diperiksa. Jangan beri review tanpa melihat perubahan.
+- [ ] Tanggal presentasi (#9) tetap belum terkonfirmasi; repo hanya menyebut tenggat 17 Desember 2026. Tanggal/jam tidak direka.
+
 - [x] Git: fetch berhasil; branch `docs/alif-eval` dilanjutkan dan `origin/main` (`9fac733`) digabung tanpa reset/force. Konflik tutorial diselesaikan dengan mempertahankan intro/evaluasi Alif serta konten deployment main. Commit lama `3a9f1e0` dan `c3840cd` tetap leluhur branch.
 - [x] Validasi score: menolak prompt sumber ID duplikat/kosong, output parsial/tidak berurutan/duplikat, prompt/tag/model/config yang berubah, output kosong, dan latensi negatif/non-finite. Validasi kedua output+manifest selesai sebelum skor mana pun dihitung.
 - [x] Provenance: generator menambahkan config generasi per keluaran dan manifest berisi identitas/detail model, Ollama/Python/platform, jumlah prompt, waktu UTC, checksum prompt/output. Manifest diwajibkan oleh score.
