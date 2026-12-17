@@ -25,6 +25,7 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 - [ ] Raw output belum dapat disimpan ke penyimpanan tim: repo hanya mengabaikan output dan sesi tidak memiliki folder Drive/Gmail anggota yang bisa ditulis. Kode/dokumen sekarang mengatur manifest/checksum, tetapi lokasi bersama masih perlu diberikan/diakses setelah evaluasi nyata.
 - [ ] Live GitHub REST: semua issue #3, #9–#11, #22–#23, #25, #36–#39, #43–#49 masih open. Status dan kriteria terkini dirangkum di `docs/team/anggota4_qa_writer.md`. Project #1 belum bisa dibaca/diubah: token GitHub pada host hanya memiliki scope `gist`, `repo`, `workflow`, tanpa `read:project`.
 - [x] Verifikasi remote akhir: `docs/alif-eval` berada pada `df9e573` dan bersih; `main` tetap `9fac733`. PR #63 open, mergeable, dan review Fajri (`muhfajri24`) diminta; belum ada integrasi sebelum review.
+- [x] Koreksi status PR dari API live 17 Desember: #61 dan #62 sudah merged ke main pada 16 Desember 2026 16:26 UTC. Catatan bagian QA 16 Desember yang menyebut keduanya masih open adalah snapshot sebelum merge, bukan status terbaru.
 - [ ] Presentasi belum dikonfirmasi; #9 tetap terbuka. Replikasi lengkap checkout bersih, review semua anggota, penilaian manusia, dan pengumpulan #49 juga belum terbukti.
 
 ### Pemetaan backlog Alif
