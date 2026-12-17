@@ -30,7 +30,7 @@ menjaga progres, dan mengoordinasikan penilaian manual. Tenggat tercatat 17 Dese
 | #37 | Empat anggota menilai pasangan output final dan rata-rata dihitung | Dukungan empat slot bernama dan penyimpanan skor tersedia di `score.py`; sampel final belum ada, belum dikirim | Terbuka; tidak ada skor manusia yang dibuat |
 | #43 | Video dan slide demo | Tautan Drive Haikal diperiksa; deck utama 20 slide menggabungkan 11 slide deployment dan 9 slide data/training/evaluasi | Artefak tersedia; issue bersama tetap menunggu konfirmasi anggota/merge |
 | #44, #45 | Minimal 8 troubleshooting dan pembagian peran akurat | Bab 7 memiliki 17 kasus data/training/deploy/evaluasi/instalasi/QA; Bab 8 memetakan kontribusi berdasar repo/progres | Selesai di branch PR #63; menunggu merge |
-| #46?47 | Replikasi tutorial dari lingkungan bersih dan review silang semua anggota | Tes CPU lulus; tutorial Bab 2 pernah direview Haikal/Fajri. Replay seluruh tutorial belum dilakukan dari checkout bersih | Sebagian/terbuka |
+| #46, #47 | Replikasi tutorial dari lingkungan bersih dan review silang semua anggota | Clone remote bersih: upgrade pip, instal requirements/editable, 82 tes lulus; tutorial Bab 2 pernah direview Haikal/Fajri. Replay model/Ollama seluruh tutorial dan review semua anggota belum dilakukan | Sebagian/terbuka |
 | #48 | Ekspor PDF atau media publikasi | `tutorial/Presentasi_Utama_Pantun.pptx`, 20 slide; dapat dibuat ulang dengan `python tutorial/build_presentation.py` | Media presentasi tersedia di branch; menunggu merge |
 | #49 | Pengumpulan dilakukan dengan tujuan dan otorisasi jelas | Tidak ada bukti pengumpulan atau tujuan portal di repo | Belum submitted; jangan ditandai selesai |
 
