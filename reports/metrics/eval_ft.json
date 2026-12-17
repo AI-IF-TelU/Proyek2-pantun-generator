@@ -1,0 +1,1731 @@
+{
+  "ringkasan": {
+    "semua": {
+      "format_patuh": 95.0,
+      "empat_baris": 95.0,
+      "rima_abab": 25.0,
+      "suku_kata_ok": 72.0,
+      "valid": 23.0,
+      "orisinal": 23.0,
+      "latensi_rata_detik": 3.56,
+      "n": 100
+    },
+    "tema": {
+      "format_patuh": 92.0,
+      "empat_baris": 92.0,
+      "rima_abab": 22.0,
+      "suku_kata_ok": 60.0,
+      "valid": 22.0,
+      "orisinal": 22.0,
+      "latensi_rata_detik": 4.45,
+      "n": 50
+    },
+    "sampiran": {
+      "format_patuh": 98.0,
+      "empat_baris": 98.0,
+      "rima_abab": 28.0,
+      "suku_kata_ok": 84.0,
+      "valid": 24.0,
+      "orisinal": 24.0,
+      "latensi_rata_detik": 2.68,
+      "n": 50
+    }
+  },
+  "detail": [
+    {
+      "id": "uji-tema-000",
+      "mode": "tema",
+      "pantun": [
+        "Berjalan-jalan ke pasar raya,",
+        "Membeli bumbu dan juga sayur,",
+        "Selamat berpuasa kawan-kawan semua,",
+        "Semoga puasanya selalu lancar."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 57.38
+    },
+    {
+      "id": "uji-tema-001",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Jauhkan malas dari hidupmu,",
+        "Agar hidupmu selalu bahagia."
+      ],
+      "format_patuh": false,
+      "empat_baris": false,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.57
+    },
+    {
+      "id": "uji-tema-002",
+      "mode": "tema",
+      "pantun": [
+        "Anak raja bermain kuda,",
+        "Mereka pergi membeli roti,",
+        "Banyaknya ilmu baik guna,",
+        "Pula yang baik bagaikan hati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.31
+    },
+    {
+      "id": "uji-tema-003",
+      "mode": "tema",
+      "pantun": [
+        "Anak jalan bermain layang-layang,",
+        "Hari gembira di hari raya,",
+        "Perpisahan selalu membuat sayang,",
+        "Tapi ingatlah kita akan bertemu lagi."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.28
+    },
+    {
+      "id": "uji-tema-004",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai baju,",
+        "Lari terus-terus ke sawah,",
+        "Sahabat di malam minggu,",
+        "Berbagi cerita dan rambut panjang."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.37
+    },
+    {
+      "id": "uji-tema-005",
+      "mode": "tema",
+      "pantun": [
+        "Buah jeruk buah duku,",
+        "Tidak lupa buah nangka,",
+        "Biarlah jenaka aku rindu,",
+        "Biarlah lucu aku tertawa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.17
+    },
+    {
+      "id": "uji-tema-006",
+      "mode": "tema",
+      "pantun": [
+        "Anak jatuh di atas papan,",
+        "Papan kecil lemas terkena air,",
+        "Kutunggak ujian kagak belajar,",
+        "Sejak ujian aku nggak kenal rindu gak punya teman."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.62
+    },
+    {
+      "id": "uji-tema-007",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki bernama mawar,",
+        "Hanya berusak ke tanaman kacang,",
+        "Jangan pernah terlupa sholat ashar,",
+        "Karena itu kunci dari segalanya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.53
+    },
+    {
+      "id": "uji-tema-008",
+      "mode": "tema",
+      "pantun": [
+        "Anak kelinci jadi rusa,",
+        "Makan bawang yang dikepal,",
+        "Banyak kota yang terasa,",
+        "Ada di kota yang kita punya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.22
+    },
+    {
+      "id": "uji-tema-009",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai kain,",
+        "Memakai kain di atas kepala,",
+        "Belajarlah selalu rajin,",
+        "Rajin-jajin di sekolah."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.32
+    },
+    {
+      "id": "uji-tema-010",
+      "mode": "tema",
+      "pantun": [
+        "Bermain kelereng di atas meja,",
+        "Kelereng terhanyut ke dalam gelas,",
+        "Melihat teman berdiri bangsa,",
+        "Hatiku ikut berdiri berserikat."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.28
+    },
+    {
+      "id": "uji-tema-011",
+      "mode": "tema",
+      "pantun": [
+        "Anak jauh di tanah jadi,",
+        "Hutang tak membayar hutangnya,",
+        "Jagalah diri jadi jauh dari,",
+        "Zat maksiat yang mengusiknya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.31
+    },
+    {
+      "id": "uji-tema-012",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Tua di gunung berasal dari kota,",
+        "Kita akan bertemu kembali,",
+        "Di surga kita akan bertemu."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.19
+    },
+    {
+      "id": "uji-tema-013",
+      "mode": "tema",
+      "pantun": [
+        "Berjalan-jalan ke pasar raya,",
+        "Membeli bumbu dan juga sayur,",
+        "Selamat berpuasa kawan-kawan semua,",
+        "Semoga puasanya selalu lancar."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 5.21
+    },
+    {
+      "id": "uji-tema-014",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Jauhkan malas dari hidupmu,",
+        "Agar hidupmu selalu bahagia."
+      ],
+      "format_patuh": false,
+      "empat_baris": false,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.43
+    },
+    {
+      "id": "uji-tema-015",
+      "mode": "tema",
+      "pantun": [
+        "Anak raja bermain kuda,",
+        "Mereka pergi membeli roti,",
+        "Banyaknya ilmu baik guna,",
+        "Pula yang baik bagaikan hati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.2
+    },
+    {
+      "id": "uji-tema-016",
+      "mode": "tema",
+      "pantun": [
+        "Anak jalan bermain layang-layang,",
+        "Hari gembira di hari raya,",
+        "Perpisahan selalu membuat sayang,",
+        "Tapi ingatlah kita akan bertemu lagi."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.26
+    },
+    {
+      "id": "uji-tema-017",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai baju,",
+        "Lari terus-terus ke sawah,",
+        "Sahabat di malam minggu,",
+        "Berbagi cerita dan rambut panjang."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.34
+    },
+    {
+      "id": "uji-tema-018",
+      "mode": "tema",
+      "pantun": [
+        "Buah jeruk buah duku,",
+        "Tidak lupa buah nangka,",
+        "Biarlah jenaka aku rindu,",
+        "Biarlah lucu aku tertawa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.14
+    },
+    {
+      "id": "uji-tema-019",
+      "mode": "tema",
+      "pantun": [
+        "Anak jatuh di atas papan,",
+        "Papan kecil lemas terkena air,",
+        "Kutunggak ujian kagak belajar,",
+        "Sejak ujian aku nggak kenal rindu gak punya teman."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.81
+    },
+    {
+      "id": "uji-tema-020",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki bernama mawar,",
+        "Hanya berusak ke tanaman kacang,",
+        "Jangan pernah terlupa sholat ashar,",
+        "Karena itu kunci dari segalanya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.76
+    },
+    {
+      "id": "uji-tema-021",
+      "mode": "tema",
+      "pantun": [
+        "Anak kelinci jadi rusa,",
+        "Makan bawang yang dikepal,",
+        "Banyak kota yang terasa,",
+        "Ada di kota yang kita punya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.24
+    },
+    {
+      "id": "uji-tema-022",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai kain,",
+        "Memakai kain di atas kepala,",
+        "Belajarlah selalu rajin,",
+        "Rajin-jajin di sekolah."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.32
+    },
+    {
+      "id": "uji-tema-023",
+      "mode": "tema",
+      "pantun": [
+        "Bermain kelereng di atas meja,",
+        "Kelereng terhanyut ke dalam gelas,",
+        "Melihat teman berdiri bangsa,",
+        "Hatiku ikut berdiri berserikat."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.42
+    },
+    {
+      "id": "uji-tema-024",
+      "mode": "tema",
+      "pantun": [
+        "Anak jauh di tanah jadi,",
+        "Hutang tak membayar hutangnya,",
+        "Jagalah diri jadi jauh dari,",
+        "Zat maksiat yang mengusiknya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.43
+    },
+    {
+      "id": "uji-tema-025",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Tua di gunung berasal dari kota,",
+        "Kita akan bertemu kembali,",
+        "Di surga kita akan bertemu."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.17
+    },
+    {
+      "id": "uji-tema-026",
+      "mode": "tema",
+      "pantun": [
+        "Berjalan-jalan ke pasar raya,",
+        "Membeli bumbu dan juga sayur,",
+        "Selamat berpuasa kawan-kawan semua,",
+        "Semoga puasanya selalu lancar."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.32
+    },
+    {
+      "id": "uji-tema-027",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Jauhkan malas dari hidupmu,",
+        "Agar hidupmu selalu bahagia."
+      ],
+      "format_patuh": false,
+      "empat_baris": false,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.46
+    },
+    {
+      "id": "uji-tema-028",
+      "mode": "tema",
+      "pantun": [
+        "Anak raja bermain kuda,",
+        "Mereka pergi membeli roti,",
+        "Banyaknya ilmu baik guna,",
+        "Pula yang baik bagaikan hati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.26
+    },
+    {
+      "id": "uji-tema-029",
+      "mode": "tema",
+      "pantun": [
+        "Anak jalan bermain layang-layang,",
+        "Hari gembira di hari raya,",
+        "Perpisahan selalu membuat sayang,",
+        "Tapi ingatlah kita akan bertemu lagi."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.27
+    },
+    {
+      "id": "uji-tema-030",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai baju,",
+        "Lari terus-terus ke sawah,",
+        "Sahabat di malam minggu,",
+        "Berbagi cerita dan rambut panjang."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.36
+    },
+    {
+      "id": "uji-tema-031",
+      "mode": "tema",
+      "pantun": [
+        "Buah jeruk buah duku,",
+        "Tidak lupa buah nangka,",
+        "Biarlah jenaka aku rindu,",
+        "Biarlah lucu aku tertawa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.14
+    },
+    {
+      "id": "uji-tema-032",
+      "mode": "tema",
+      "pantun": [
+        "Anak jatuh di atas papan,",
+        "Papan kecil lemas terkena air,",
+        "Kutunggak ujian kagak belajar,",
+        "Sejak ujian aku nggak kenal rindu gak punya teman."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.66
+    },
+    {
+      "id": "uji-tema-033",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki bernama mawar,",
+        "Hanya berusak ke tanaman kacang,",
+        "Jangan pernah terlupa sholat ashar,",
+        "Karena itu kunci dari segalanya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.4
+    },
+    {
+      "id": "uji-tema-034",
+      "mode": "tema",
+      "pantun": [
+        "Anak kelinci jadi rusa,",
+        "Makan bawang yang dikepal,",
+        "Banyak kota yang terasa,",
+        "Ada di kota yang kita punya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.11
+    },
+    {
+      "id": "uji-tema-035",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai kain,",
+        "Memakai kain di atas kepala,",
+        "Belajarlah selalu rajin,",
+        "Rajin-jajin di sekolah."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.19
+    },
+    {
+      "id": "uji-tema-036",
+      "mode": "tema",
+      "pantun": [
+        "Bermain kelereng di atas meja,",
+        "Kelereng terhanyut ke dalam gelas,",
+        "Melihat teman berdiri bangsa,",
+        "Hatiku ikut berdiri berserikat."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.3
+    },
+    {
+      "id": "uji-tema-037",
+      "mode": "tema",
+      "pantun": [
+        "Anak jauh di tanah jadi,",
+        "Hutang tak membayar hutangnya,",
+        "Jagalah diri jadi jauh dari,",
+        "Zat maksiat yang mengusiknya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.32
+    },
+    {
+      "id": "uji-tema-038",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Tua di gunung berasal dari kota,",
+        "Kita akan bertemu kembali,",
+        "Di surga kita akan bertemu."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.17
+    },
+    {
+      "id": "uji-tema-039",
+      "mode": "tema",
+      "pantun": [
+        "Berjalan-jalan ke pasar raya,",
+        "Membeli bumbu dan juga sayur,",
+        "Selamat berpuasa kawan-kawan semua,",
+        "Semoga puasanya selalu lancar."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.23
+    },
+    {
+      "id": "uji-tema-040",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki namanya rahmat,",
+        "Jauhkan malas dari hidupmu,",
+        "Agar hidupmu selalu bahagia."
+      ],
+      "format_patuh": false,
+      "empat_baris": false,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.3
+    },
+    {
+      "id": "uji-tema-041",
+      "mode": "tema",
+      "pantun": [
+        "Anak raja bermain kuda,",
+        "Mereka pergi membeli roti,",
+        "Banyaknya ilmu baik guna,",
+        "Pula yang baik bagaikan hati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.18
+    },
+    {
+      "id": "uji-tema-042",
+      "mode": "tema",
+      "pantun": [
+        "Anak jalan bermain layang-layang,",
+        "Hari gembira di hari raya,",
+        "Perpisahan selalu membuat sayang,",
+        "Tapi ingatlah kita akan bertemu lagi."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.25
+    },
+    {
+      "id": "uji-tema-043",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai baju,",
+        "Lari terus-terus ke sawah,",
+        "Sahabat di malam minggu,",
+        "Berbagi cerita dan rambut panjang."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.33
+    },
+    {
+      "id": "uji-tema-044",
+      "mode": "tema",
+      "pantun": [
+        "Buah jeruk buah duku,",
+        "Tidak lupa buah nangka,",
+        "Biarlah jenaka aku rindu,",
+        "Biarlah lucu aku tertawa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 3.16
+    },
+    {
+      "id": "uji-tema-045",
+      "mode": "tema",
+      "pantun": [
+        "Anak jatuh di atas papan,",
+        "Papan kecil lemas terkena air,",
+        "Kutunggak ujian kagak belajar,",
+        "Sejak ujian aku nggak kenal rindu gak punya teman."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.62
+    },
+    {
+      "id": "uji-tema-046",
+      "mode": "tema",
+      "pantun": [
+        "Anak lelaki bernama mawar,",
+        "Hanya berusak ke tanaman kacang,",
+        "Jangan pernah terlupa sholat ashar,",
+        "Karena itu kunci dari segalanya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.4
+    },
+    {
+      "id": "uji-tema-047",
+      "mode": "tema",
+      "pantun": [
+        "Anak kelinci jadi rusa,",
+        "Makan bawang yang dikepal,",
+        "Banyak kota yang terasa,",
+        "Ada di kota yang kita punya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.12
+    },
+    {
+      "id": "uji-tema-048",
+      "mode": "tema",
+      "pantun": [
+        "Anak laki-laki memakai kain,",
+        "Memakai kain di atas kepala,",
+        "Belajarlah selalu rajin,",
+        "Rajin-jajin di sekolah."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.22
+    },
+    {
+      "id": "uji-tema-049",
+      "mode": "tema",
+      "pantun": [
+        "Bermain kelereng di atas meja,",
+        "Kelereng terhanyut ke dalam gelas,",
+        "Melihat teman berdiri bangsa,",
+        "Hatiku ikut berdiri berserikat."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 3.31
+    },
+    {
+      "id": "uji-smp-000",
+      "mode": "sampiran",
+      "pantun": [
+        "Anak itu banyak tingkah dan polah,",
+        "Jiga jarang mengingat Tuhan,",
+        "Siapa ingin cepat berkah,",
+        "Minta maaf cepat ampunan."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.71
+    },
+    {
+      "id": "uji-smp-001",
+      "mode": "sampiran",
+      "pantun": [
+        "Pergi ke pantai untuk berenang,",
+        "Habis berenang basah sekali,",
+        "Sebelum makan harus berpuasa,",
+        "Nanti nangis bila malas berpuasa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.71
+    },
+    {
+      "id": "uji-smp-002",
+      "mode": "sampiran",
+      "pantun": [
+        "Siapa orang melukis batik,",
+        "Kainnya bagus dari pekalongan,",
+        "Siapa orang mengenal nikmat,",
+        "Hidup akan lembut tak galangan."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.64
+    },
+    {
+      "id": "uji-smp-003",
+      "mode": "sampiran",
+      "pantun": [
+        "Gemuruh tubuh bukan kepalang,",
+        "Diasah lembing berkilat-kilat,",
+        "Cintamu terbayang bukan kepalang,",
+        "Berdiri di depan mata hat."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.68
+    },
+    {
+      "id": "uji-smp-004",
+      "mode": "sampiran",
+      "pantun": [
+        "Kucing bermain mengejar tali,",
+        "Kera terbelalak melihat setan,",
+        "Tidak bisa menahan rasa hati,",
+        "Melihat sanggupun bermain kawan."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.69
+    },
+    {
+      "id": "uji-smp-005",
+      "mode": "sampiran",
+      "pantun": [
+        "Pohon selasih tumbuh melata,",
+        "Tumbuh perdu jauh di sana,",
+        "Cintamu memang sangat luka,",
+        "Dalam hati tak kan sembuh lama."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.7
+    },
+    {
+      "id": "uji-smp-006",
+      "mode": "sampiran",
+      "pantun": [
+        "Jalan jalan ke kota makassar,",
+        "Singgah sebentar di panakkukang,",
+        "Sebelumnya ucapkan maafan,",
+        "Semoga disayang Tuhan yang maha pengasah."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.78
+    },
+    {
+      "id": "uji-smp-007",
+      "mode": "sampiran",
+      "pantun": [
+        "Memasang foto tempatnya di dinding,",
+        "Membawa mobil untuk dilelang,",
+        "Dengan cepat belajar membaca,",
+        "Supaya pintar dan tak penat membaca."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.66
+    },
+    {
+      "id": "uji-smp-008",
+      "mode": "sampiran",
+      "pantun": [
+        "Tiap pagi pergi ke sawah,",
+        "Mencari rezeki untuk keluarga,",
+        "Berbukalah dengan baik sahab,",
+        "Kami sekeluarga memohon doa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.68
+    },
+    {
+      "id": "uji-smp-009",
+      "mode": "sampiran",
+      "pantun": [
+        "Merdu nyanyian alam semesta,",
+        "Hujan jatuh padamkan api,",
+        "Selamat ulang tahun untukmu cinta,",
+        "Semoga puasa ramadhanku berjumpa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.72
+    },
+    {
+      "id": "uji-smp-010",
+      "mode": "sampiran",
+      "pantun": [
+        "Menjual jamu di tepi jalan,",
+        "Jamu dibeli cucilah piring,",
+        "Dengan teman jangan bermain,",
+        "Pulang kamulah yang bermain."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.63
+    },
+    {
+      "id": "uji-smp-011",
+      "mode": "sampiran",
+      "pantun": [
+        "Berlayar ke pulau bekal,",
+        "Bawa siraut dua tiga,",
+        "Cintamu sungguh sangatlah besar,",
+        "Tetapi sayang tidak balas cinta."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.67
+    },
+    {
+      "id": "uji-smp-012",
+      "mode": "sampiran",
+      "pantun": [
+        "Bunga sekuntum boleh di ikat,",
+        "Bunga dahlia hanya sebatang,",
+        "Teman lama tetap di hati,",
+        "Teman baru kira masih di hati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.69
+    },
+    {
+      "id": "uji-smp-013",
+      "mode": "sampiran",
+      "pantun": [
+        "Jikalau ada kasur yang basah,",
+        "Jemurlah ia di tanah datar,",
+        "Jikalau ada kata yang salah,",
+        "Jemurah ia dengan pedas hati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.64
+    },
+    {
+      "id": "uji-smp-014",
+      "mode": "sampiran",
+      "pantun": [
+        "Makan bakso tambah cuka,",
+        "Tumpah airnya jadi basah,",
+        "Bermain sendiri banyak rasa,",
+        "Bermain bersama pun juga jauh."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.62
+    },
+    {
+      "id": "uji-smp-015",
+      "mode": "sampiran",
+      "pantun": [
+        "Banyak hutan di kalimantan,",
+        "Pulau Jawa banyak sungainya,",
+        "Dengan baiklah kita berlaksana,",
+        "Karena suami beneran pria."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.67
+    },
+    {
+      "id": "uji-smp-016",
+      "mode": "sampiran",
+      "pantun": [
+        "Induk ayam masuk ke kandang,",
+        "Senja datang menuju malam,",
+        "Berilah salam kepada orang,",
+        "Orang tua haram tidak menyalam."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.56
+    },
+    {
+      "id": "uji-smp-017",
+      "mode": "sampiran",
+      "pantun": [
+        "Dari mana datangnya kereta,",
+        "Kalau bukan dari stasiun balapan,",
+        "Malam-malam terasa gelapnya,",
+        "Ketika malam bulan purnama."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.7
+    },
+    {
+      "id": "uji-smp-018",
+      "mode": "sampiran",
+      "pantun": [
+        "Jalan ke desa memang rata,",
+        "Lantai tanah setiap rumah,",
+        "Selamat datang hari Senin ini,",
+        "Mari kita belajar bersama."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.54
+    },
+    {
+      "id": "uji-smp-019",
+      "mode": "sampiran",
+      "pantun": [
+        "Ambillah bambu buat sembilu,",
+        "Terbanglah debu dari cerutu,",
+        "Tetap semangat jangan menyerah,",
+        "Sebagai insan bangsa yang baru."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.64
+    },
+    {
+      "id": "uji-smp-020",
+      "mode": "sampiran",
+      "pantun": [
+        "Kalau mau menanam tebu,",
+        "Tanamlah di dekat pohon jambu,",
+        "Kalau kamu punya ilmu,",
+        "Jangan lupa bagikan kepada guru."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.59
+    },
+    {
+      "id": "uji-smp-021",
+      "mode": "sampiran",
+      "pantun": [
+        "Beli bambu di pasar minggu,",
+        "Dibelah golok menjadi dua,",
+        "Tidak kenal hati di dalam dada,",
+        "Apapun nikmat dimaafkan pula."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.73
+    },
+    {
+      "id": "uji-smp-022",
+      "mode": "sampiran",
+      "pantun": [
+        "Siapapun nanti presidennya,",
+        "Kita tetap Indonesia,",
+        "Jangan ada perang di Indonesia,",
+        "Karena kita adik dan budinya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.58
+    },
+    {
+      "id": "uji-smp-023",
+      "mode": "sampiran",
+      "pantun": [
+        "Di kamar tidur teronggok cermin,",
+        "Cermin dipakai untuk berdandan,",
+        "Sebelum tidur perut lapar meruncing,",
+        "Minum makan makanlah segera."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.72
+    },
+    {
+      "id": "uji-smp-024",
+      "mode": "sampiran",
+      "pantun": [
+        "Paku sebiji di atas papan,",
+        "Burung nuri di atas ilalang,",
+        "Rajinlah engkau beramal khidmatan,",
+        "Di akhirat mendapat syurga abadi."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.84
+    },
+    {
+      "id": "uji-smp-025",
+      "mode": "sampiran",
+      "pantun": [
+        "Beli buku keren sampulnya,",
+        "Buku pelajaran menjahit,",
+        "Belajar giat dan tekunnya,"
+      ],
+      "format_patuh": false,
+      "empat_baris": false,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.64
+    },
+    {
+      "id": "uji-smp-026",
+      "mode": "sampiran",
+      "pantun": [
+        "Kalau anda lagi di pantai,",
+        "Tidak lupa menggelar tikar,",
+        "Jika ingin menjadi pandai,",
+        "Belajarlah dengan tekun dan harar."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.58
+    },
+    {
+      "id": "uji-smp-027",
+      "mode": "sampiran",
+      "pantun": [
+        "Jalan ke sungai berbatu-batu,",
+        "Untuk itu pakailah sepatu,",
+        "Dengan cinta aku mengucapkan buatmu,",
+        "Selamat hari raya idul fitri buatmu."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.81
+    },
+    {
+      "id": "uji-smp-028",
+      "mode": "sampiran",
+      "pantun": [
+        "Angin bertiup lilin padam,",
+        "Segeralah untuk dinyalakan,",
+        "Berilah salam kepada tamam,",
+        "Banyak nikmat yang dimampukan."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.63
+    },
+    {
+      "id": "uji-smp-029",
+      "mode": "sampiran",
+      "pantun": [
+        "Cari rumput untuk makan sapi,",
+        "Dicari ke ladang seberang,",
+        "Dengan rajin belajarlah lagi,",
+        "Jangan lupa untuk merancang."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.63
+    },
+    {
+      "id": "uji-smp-030",
+      "mode": "sampiran",
+      "pantun": [
+        "Daun talas wadah kecambah,",
+        "Bawa sekarung ke tengah pasar,",
+        "Berilah salam kepada yang tamah,",
+        "Jangan kau sembunyikan rasa syukur."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.82
+    },
+    {
+      "id": "uji-smp-031",
+      "mode": "sampiran",
+      "pantun": [
+        "Pergi ke pasar membeli sayuran,",
+        "Tidak lupa membeli gula,",
+        "Cinta ini takkan pernah habis di hati,",
+        "Kala waktunya kita berpisah ulang tahun."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.84
+    },
+    {
+      "id": "uji-smp-032",
+      "mode": "sampiran",
+      "pantun": [
+        "Kain besurek kain bertulis,",
+        "Pakaian raja bugis makassar,",
+        "Berbuat baik janganlah berisik,",
+        "Karena cinta budi salingkan pahalanya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.84
+    },
+    {
+      "id": "uji-smp-033",
+      "mode": "sampiran",
+      "pantun": [
+        "Nobita dapat kenang-kenangan,",
+        "Di beri bunga salju anayugi,",
+        "Sebelum malam tiba kembali,",
+        "Biar kita belajar berdua."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.65
+    },
+    {
+      "id": "uji-smp-034",
+      "mode": "sampiran",
+      "pantun": [
+        "Nasi goreng dicampur telur,",
+        "Telur ceplok enak rasanya,",
+        "Rajinlah belajar di rumah,",
+        "Agar tidak menyesal kemudian masa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.7
+    },
+    {
+      "id": "uji-smp-035",
+      "mode": "sampiran",
+      "pantun": [
+        "Ada burung tersangkut kawat,",
+        "Ingin terbang ke tempat jauh,",
+        "Dengan rajin belajarlah datang senang,",
+        "Ibu gurilah yang paling sayang."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.78
+    },
+    {
+      "id": "uji-smp-036",
+      "mode": "sampiran",
+      "pantun": [
+        "Jika petang langitnya merah,",
+        "Cahaya surya merah merona,",
+        "Ketika kecil rajin belajar,",
+        "Ketika besar sangat bahagia."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.7
+    },
+    {
+      "id": "uji-smp-037",
+      "mode": "sampiran",
+      "pantun": [
+        "Kalau ketam pergi ke rawa,",
+        "Lintah turun ke dalam kali,",
+        "Jika kau cinta padaku,",
+        "Berikan katakata seberat ini."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.65
+    },
+    {
+      "id": "uji-smp-038",
+      "mode": "sampiran",
+      "pantun": [
+        "Rakit biasa ternyata karam,",
+        "Batal berlabuh hilang ke mana,",
+        "Rindu terasa tak bisa hilang,",
+        "Karena kita masih ada jua."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.58
+    },
+    {
+      "id": "uji-smp-039",
+      "mode": "sampiran",
+      "pantun": [
+        "Pagi-pagi minumnya jamu,",
+        "Di depan rumah ada bakul tahu,",
+        "Sebelum kamu pergi berlalu,",
+        "Terima kasih sudah saling bicaralah aku."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": false,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.68
+    },
+    {
+      "id": "uji-smp-040",
+      "mode": "sampiran",
+      "pantun": [
+        "Sungguh licin si daun talas,",
+        "Bentuknya fisiknya lunak,",
+        "Tidak kenal malas di akal,",
+        "Bekerja keras hiduplah nyaman."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.66
+    },
+    {
+      "id": "uji-smp-041",
+      "mode": "sampiran",
+      "pantun": [
+        "Kepala ayah pusing sebelah,",
+        "Aku disuruh membeli obat,",
+        "Cintamu takkan pernah habis,",
+        "Aku masih rindu dan sayang padamu."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.73
+    },
+    {
+      "id": "uji-smp-042",
+      "mode": "sampiran",
+      "pantun": [
+        "Anak bebek mandi di kali,",
+        "Anak angsa makannya roti,",
+        "Siapa yang malas belajar,",
+        "Nanti bisa jadi orang gaggi."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.6
+    },
+    {
+      "id": "uji-smp-043",
+      "mode": "sampiran",
+      "pantun": [
+        "Pariaman punya pantau gondariah,",
+        "Sebelahnya ada pantai kata,",
+        "Cintamu sungguh tak terukur kata,",
+        "Jika tuan berani menjawab kata."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.72
+    },
+    {
+      "id": "uji-smp-044",
+      "mode": "sampiran",
+      "pantun": [
+        "Tanaman di gunung amat subur,",
+        "Ada bayam dan juga jeruk,",
+        "Mari kita ke hutan belantara,",
+        "Berburu seekor elang jantan."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.64
+    },
+    {
+      "id": "uji-smp-045",
+      "mode": "sampiran",
+      "pantun": [
+        "Rambut hitam anggun rupanya,",
+        "Sehalus bulu burung merpati,",
+        "Berbuat baik kepada sesama,",
+        "Agar hidup dihormati rezeki."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.61
+    },
+    {
+      "id": "uji-smp-046",
+      "mode": "sampiran",
+      "pantun": [
+        "Apa guna memakai baju batik,",
+        "Kalau tidak serta sucinya,",
+        "Apa guna hidup di dunia,",
+        "Kalau tidak mencari ilmunya."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.64
+    },
+    {
+      "id": "uji-smp-047",
+      "mode": "sampiran",
+      "pantun": [
+        "Jalan-jalan lewat cianjur,",
+        "Di tengah jalan bertemu sekar,",
+        "Meski berbeda agama dan budaya,",
+        "Kita tetap saudara sejati."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.73
+    },
+    {
+      "id": "uji-smp-048",
+      "mode": "sampiran",
+      "pantun": [
+        "Tukang pikul memakai batik,",
+        "Kalau berjalan amat wibawa,",
+        "Dengan rajin kita belajar,",
+        "Ilmu didapat semakin membawa."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": false,
+      "suku_kata_ok": true,
+      "valid": false,
+      "orisinal": false,
+      "latensi_detik": 2.66
+    },
+    {
+      "id": "uji-smp-049",
+      "mode": "sampiran",
+      "pantun": [
+        "Bunga disiram tak akan layu,",
+        "Selalu berbunga tanpa jemu,",
+        "Apa yang disiapkan guru,",
+        "Belajar tak akan susahlah kamu."
+      ],
+      "format_patuh": true,
+      "empat_baris": true,
+      "rima_abab": true,
+      "suku_kata_ok": true,
+      "valid": true,
+      "orisinal": true,
+      "latensi_detik": 2.6
+    }
+  ]
+}

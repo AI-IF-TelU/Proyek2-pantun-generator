@@ -1,0 +1,28 @@
+{
+  "dibuat_utc": "2026-12-17T05:25:44.421959+00:00",
+  "tag": "base",
+  "model": "llama3.2:3b",
+  "model_detail_ollama": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization_level": "Q4_K_M"
+  },
+  "ollama": "0.40.22",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "generasi": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "num_predict": 120,
+    "seed": 42
+  },
+  "jumlah_prompt": 100,
+  "sha256_prompt": "2dda2a2dd8f49aea9df63aa885b06359dd4f4c7ecdfd37ea6615da88d496065f",
+  "sha256_output": "e66ff55676336c049bd87e7ef9d4e41934abf46bca7f255b959dbb16c36c2678",
+  "file_output": "output_base.jsonl"
+}

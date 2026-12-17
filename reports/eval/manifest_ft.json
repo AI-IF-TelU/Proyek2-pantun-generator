@@ -1,0 +1,29 @@
+{
+  "dibuat_utc": "2026-12-17T05:31:47.366242+00:00",
+  "tag": "ft",
+  "model": "pantun-llama32",
+  "model_detail_ollama": {
+    "parent_model": "model-f16-00001-of-00002.gguf",
+    "format": "gguf",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization_level": "F16",
+    "runner": "llamacpp"
+  },
+  "ollama": "0.40.22",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "generasi": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "num_predict": 120,
+    "seed": 42
+  },
+  "jumlah_prompt": 100,
+  "sha256_prompt": "2dda2a2dd8f49aea9df63aa885b06359dd4f4c7ecdfd37ea6615da88d496065f",
+  "sha256_output": "0c336983fa4a9f38f0dcce6355959632fff945752bfd768d82cdc113d32e1e60",
+  "file_output": "output_ft.jsonl"
+}
