@@ -33,8 +33,9 @@ fix: rima tidak terdeteksi untuk kata berakhiran -ia
 
 ## File besar
 
-Jangan commit `.gguf`, adapter LoRA, atau checkpoint. Simpan di folder Google Drive bersama
-(`[link Drive kelompok]`) atau di Hugging Face Hub, lalu tulis link-nya di `deploy/README.md`.
+Jangan commit `.gguf`, adapter LoRA, atau checkpoint. Simpan di penyimpanan tim
+yang akses penerimanya sudah diverifikasi, atau di Hugging Face Hub; catat tautan
+dan status aksesnya di `deploy/README.md` tanpa menaruh token/credential.
 
 ## Meminta bantuan AI agent
 

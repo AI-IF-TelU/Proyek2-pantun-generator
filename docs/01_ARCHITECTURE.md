@@ -42,7 +42,7 @@ flowchart LR
   Peningkatan kualitas harus diuji terhadap model dasar; tidak diasumsikan dari loss saja.
 - **Dua mode dalam satu model**: data yang sama dipakai dua kali (tema→pantun, sampiran→isi) tanpa menambah pengumpulan data.
 - **Split per pantun sebelum dibuat contoh**: pantun di test set tidak pernah terlihat saat training dalam mode apa pun.
-- **Model dasar diberi SYSTEM_PROMPT yang sama saat evaluasi**: perbandingan adil, perbedaan murni karena fine-tuning.
+- **Model dasar diberi SYSTEM_PROMPT dan parameter generasi yang sama saat evaluasi.** Namun base memakai Q4_K_M dan fine-tuned memakai F16; hasil yang teramati tidak dapat diatribusikan semata-mata pada fine-tuning.
 - **`train_on_responses_only`**: loss hanya dihitung pada jawaban, sehingga model tidak belajar mengulang prompt.
 
 ## Batasan yang diketahui

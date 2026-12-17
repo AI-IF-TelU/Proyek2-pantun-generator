@@ -1,65 +1,71 @@
-# Anggota 4 — Technical Writer & QA Engineer
+# Anggota 4 ? Technical Writer & QA Engineer
 
-**Nama:** Muhammad Alif Italiano Syaiza (103012400321) · **Bobot rubrik terkait:** Kualitas & Struktur Tutorial (25%) + bukti untuk kriteria Demo
+**Nama:** Muhammad Alif Italiano Syaiza (103012400321) ? **Akun GitHub:** alifitaliano
 
 ## Tanggung jawab
-Mengukur kualitas model (sebelum vs sesudah) secara objektif dan menyusun tutorial akhir yang bisa
-direplikasi. Kamu juga koordinator: menjaga `docs/04_PROGRESS.md` dan tenggat waktu.
+Mengukur kualitas model sebelum/sesudah, menyusun tutorial yang dapat direplikasi,
+menjaga progres, dan mengoordinasikan penilaian manual. Tenggat tercatat 17 Desember
+2026; tanggal presentasi belum dikonfirmasi dan tidak diisi.
 
-## File yang kamu miliki
-| File | Isi |
+## File yang dimiliki
+
+| File | Tanggung jawab |
 |---|---|
-| `src/pantun/eval/*.py` | generate, score |
-| `configs/eval.yaml` → bagian `generasi` | parameter evaluasi |
-| `reports/metrics/`, `reports/eval/` | hasil evaluasi |
-| `tutorial/TUTORIAL.md` | **deliverable utama** (bab 1, 6, 7, 8 milikmu; bab lain disunting) |
-| `docs/04_PROGRESS.md` | status proyek |
+| `src/pantun/eval/*.py` | Generasi dan penilaian otomatis |
+| `configs/eval.yaml` | Nama model, parameter generasi, jalur prompt/output |
+| `reports/metrics/`, `reports/eval/` | Hasil, provenance, analisis evaluasi |
+| `tutorial/TUTORIAL.md` | Bab 0, 1, 6, 7, 8 dan penyuntingan akhir |
+| `docs/04_PROGRESS.md` | Status dan bukti lintas anggota |
 
-## Kontrak serah terima
-- **Dari Anggota 1:** `data/eval/prompts_uji.jsonl`, statistik & grafik data.
-- **Dari Anggota 2:** kurva loss, tabel eksperimen.
-- **Dari Anggota 3:** model Ollama `pantun-llama32`, screenshot UI.
-- **Dari semua:** draf bab tutorial masing-masing + daftar error yang ditemui.
+## Pemetaan acceptance criteria ? pekerjaan ? bukti ? status
 
-## Checklist
-**Minggu 1**
-- [ ] Isi nama anggota di README.md dan tutorial; isi tenggat di `docs/04_PROGRESS.md`
-- [ ] Pasang Ollama + `llama3.2:3b`, jalankan `python -m pantun.eval.generate --tag base` → **baseline sebelum fine-tuning**
-- [ ] Baca 20 output base, catat pola kesalahannya (basa-basi, rima salah, lebih dari 4 baris, bahasa Inggris)
+| Issue | Acceptance criteria | Bukti/pekerjaan | Status berbasis bukti |
+|---|---|---|---|
+| #3 | Semua anggota menjalankan pytest di laptop masing-masing | Host Alif: 82 passed (17 Desember); bukti anggota lain tetap pada checklist issue | Alif selesai; issue tim tetap terbuka |
+| #9 | Tenggat dan tanggal presentasi tercatat | Tenggat 17 Desember di `docs/04_PROGRESS.md`; presentasi belum terkonfirmasi | Sebagian; issue tetap terbuka |
+| #10, #11 | Generasi base lengkap; baca 20 output dan catat pola aktual | Ollama/model tidak tersedia di host QA; tidak ada output final untuk dibaca | Terblokir; tidak boleh direka |
+| #22, #23 | Kerangka dan Bab 1 tutorial | Bab 0/1 lengkap, tautan repo/perintah clone nyata, arsitektur tertaut | Selesai di branch PR #63; menunggu merge |
+| #25 | Ukur dan tindak lanjuti irisan sampiran | `reports/metrics/irisan_sampiran_lintas_split.md`: 21 train-val, 32 train-test, 6 val-test; 3/50 prompt sampiran overlap | Pengukuran selesai; keputusan data milik bersama Taura/Alif masih terbuka |
+| #36, #38, #39 | Evaluasi ft, skor, contoh terbaik/gagal, Bab 6 | Implementasi validasi siap; tidak ada batch resmi 100+100 | Terblokir oleh Ollama/model dan output |
+| #37 | Empat anggota menilai pasangan output final dan rata-rata dihitung | Dukungan empat slot bernama dan penyimpanan skor tersedia di `score.py`; sampel final belum ada, belum dikirim | Terbuka; tidak ada skor manusia yang dibuat |
+| #43 | Video dan slide demo | Tautan Drive Haikal diperiksa; deck utama 20 slide menggabungkan 11 slide deployment dan 9 slide data/training/evaluasi | Artefak tersedia; issue bersama tetap menunggu konfirmasi anggota/merge |
+| #44, #45 | Minimal 8 troubleshooting dan pembagian peran akurat | Bab 7 memiliki 17 kasus data/training/deploy/evaluasi/instalasi/QA; Bab 8 memetakan kontribusi berdasar repo/progres | Selesai di branch PR #63; menunggu merge |
+| #46, #47 | Replikasi tutorial dari lingkungan bersih dan review silang semua anggota | Clone remote bersih: upgrade pip, instal requirements/editable, 82 tes lulus; tutorial Bab 2 pernah direview Haikal/Fajri. Replay model/Ollama seluruh tutorial dan review semua anggota belum dilakukan | Sebagian/terbuka |
+| #48 | Ekspor PDF atau media publikasi | `tutorial/Presentasi_Utama_Pantun.pptx`, 20 slide; dapat dibuat ulang dengan `python tutorial/build_presentation.py` | Media presentasi tersedia di branch; menunggu merge |
+| #49 | Pengumpulan dilakukan dengan tujuan dan otorisasi jelas | Tidak ada bukti pengumpulan atau tujuan portal di repo | Belum submitted; jangan ditandai selesai |
 
-**Minggu 2**
-- [ ] Buat kerangka tutorial final, tentukan gaya screenshot (ukuran, penanda)
-- [ ] Tulis bab **1. Pendahuluan & Arsitektur** (pakai diagram di `docs/01_ARCHITECTURE.md`)
+## Checklist kerja
 
-**Minggu 3**
-- [ ] `generate --tag ft` → `score` → masukkan `perbandingan.md` ke tutorial
-- [ ] Bagikan `penilaian_manual.csv`: **keempat anggota** menilai, hitung rata-rata (bukti kerja kelompok)
-- [ ] Pilih 3 contoh terbaik + 2 kegagalan untuk dibahas
-- [ ] Tulis bab **6. Evaluasi**
+- [x] Sinkronkan `docs/alif-eval` dengan `origin/main` tanpa reset/force push; pertahankan commit `3a9f1e0` dan `c3840cd`.
+- [x] Perkuat validasi jumlah/ID/prompt/tag/model/config/output/latensi dan checksum manifest sebelum skor.
+- [x] Teruskan sampiran input pada parser; pertahankan hasil perbaikan Fajri di seluruh pemanggil.
+- [x] Buat slot kosong bernama Taura, Fajri, Haikal, Alif dan jaga skor lama saat lembar dibuat ulang.
+- [x] Tulis Bab 0, 1, 6 (metode/status yang dapat dibuktikan), 7, 8; update tutorial, skema dan progres.
+- [x] Ukur irisan sampiran terhadap data committed tanpa mengubah split.
+- [x] Uji suite CPU: `python -m pytest -q` — 82 passed.
+- [x] Buat deck utama 20 slide dan verifikasi file PPTX dapat dibuka parser; tautan slide/video deployment dapat diakses.
+- [ ] Jalankan evaluasi resmi 100 prompt per model, baca 20 output base, pilih contoh aktual, simpan raw di storage tim.
+- [ ] Bagikan lembar final dan kumpulkan nilai aktual semua anggota; hitung rata-rata dari jawaban yang benar-benar diterima.
+- [ ] Replikasi seluruh tutorial dari checkout bersih; ekspor PDF jika format itu diminta.
+- [ ] Merge PR #63 setelah review; update Project #1 dan status issue berdasarkan kriteria setelah integrasi.
+- [ ] Submit tugas hanya setelah tujuan/otorisasi jelas dan ada bukti.
 
-**Minggu 4**
-- [ ] Bab **7. Troubleshooting**: kumpulkan error dari semua anggota, minimal 8 kasus
-- [ ] Bab **8. Pembagian Peran**
-- [ ] **Uji replikasi:** ikuti tutorial dari nol di laptop/akun Colab lain, perbaiki langkah yang macet
-- [ ] Ekspor ke PDF / siapkan media publikasi lain jika dipilih
+## Kriteria dan rubrik evaluasi
 
-## Metrik yang dilaporkan (dari `score.py`)
 | Metrik | Arti |
 |---|---|
-| format_patuh | output hanya berisi baris pantun, tanpa basa-basi |
-| empat_baris / rima_abab / suku_kata_ok | aturan struktur pantun |
-| valid | ketiganya terpenuhi |
-| orisinal | valid dan tidak sama persis dengan data train (bukan hafalan) |
-| latensi_rata_detik | kecepatan respons |
-| skor tema & makna (manual, 1–5) | kualitas yang tidak bisa diukur otomatis |
+| format_patuh | Output hanya berupa jawaban pantun dengan format yang diminta |
+| empat_baris / rima_abab / suku_kata_ok | Struktur, kecocokan rima, dan perkiraan suku kata menurut `rules.py` |
+| valid | Empat baris, rima ABAB, dan semua baris 8?12 suku kata |
+| orisinal | Output valid tidak sama persis setelah normalisasi dengan sampel tema train; bukan deteksi parafrasa |
+| latensi_rata_detik | Waktu rata-rata panggilan Ollama pada prompt yang diuji; bukan benchmark lintas laptop |
+| skor tema/makna (manual 1?5) | Penilaian manusia; dilarang mengisi atas nama penilai lain |
 
-Bandingkan dengan literatur: GPT-2 (Siallagan & Alfina, 2023) ±50% rima benar; GPT-2 + post-processing (UNNES) 89%.
+Rubrik manual: 1 tidak sesuai/tidak masuk akal; 2 banyak masalah; 3 sebagian sesuai/cukup masuk akal; 4 sesuai dengan masalah kecil; 5 sangat sesuai dan koheren. Nilai rata-rata hanya dihitung dari isian nyata.
 
-## Pertanyaan yang harus bisa kamu jawab saat presentasi
-- Bagaimana evaluasi dibuat adil antara model dasar dan model fine-tuned?
-- Apa keterbatasan metrik otomatis, dan kenapa tetap perlu penilaian manusia?
-- Kenapa metrik orisinal penting?
+## Pertanyaan presentasi
 
-## Prompt awal untuk AI agent
-> "Aku Anggota 4 (QA & Technical Writer). Baca AGENTS.md, docs/00_PROJECT_BRIEF.md, docs/04_PROGRESS.md, dan tutorial/TUTORIAL.md.
-> Bantu aku [menyusun bab X / menganalisis reports/metrics/eval_ft.json]. Gunakan bahasa santai tapi jelas."
+- Bagaimana prompt dan parameter membuat perbandingan seadil mungkin?
+- Apa yang tidak dapat disimpulkan dari rima ejaan, hitung suku kata, dan metrik orisinal?
+- Mengapa penilaian manusia tetap diperlukan untuk tema dan makna?
+- Bagaimana irisan sampiran dan perbedaan Q4_K_M/F16 membatasi interpretasi?

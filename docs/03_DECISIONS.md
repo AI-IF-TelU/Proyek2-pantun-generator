@@ -125,7 +125,7 @@ Keputusan: jalankan dua eksperimen 2 epoch dengan model dasar Llama 3.2 3B Instr
 | llama32-3b-r16-v1 | Llama 3.2 3B Instruct | 16/16 | 2e-4 | 2 | 2.152 | 2.345 → 2.351 | 58,6 menit | 1/5 valid pada sampel eksploratif |
 | llama32-3b-r16-lr1e4-v2 | Llama 3.2 3B Instruct | 16/16 | 1e-4 | 2 | 2.284 | 2.397 → 2.375 | 59,2 menit | 0/5 valid pada sampel eksploratif |
 
-Keputusan sementara: pilih v1 karena validation loss lebih rendah dan menghasilkan 1/5 sampel valid dibanding 0/5 pada v2. Ini bukan klaim model memenuhi spesifikasi: sampel kecil, rima berbasis ejaan, dan validitas keseluruhan masih rendah. Duplikasi sampiran lintas split (21 train-val, 31 train-test) membatasi interpretasi metrik sampai data diperbaiki.
+Keputusan sementara: pilih v1 karena validation loss lebih rendah dan menghasilkan 1/5 sampel valid dibanding 0/5 pada v2. Ini bukan klaim model memenuhi spesifikasi: sampel kecil, rima berbasis ejaan, dan validitas keseluruhan masih rendah. Irisan sampiran lintas split: audit ulang 17 Desember menemukan 21 train-val, 32 train-test, 6 val-test; rincian ada di `reports/metrics/irisan_sampiran_lintas_split.md`.
 
 Versi runtime yang tercatat: Python 3.12.3, PyTorch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. xformers tidak kompatibel dengan build torch ini sehingga memakai attention PyTorch biasa.
 

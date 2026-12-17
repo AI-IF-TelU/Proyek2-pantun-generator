@@ -8,6 +8,58 @@ Format: `- [x] tugas — siapa — tanggal — catatan/link commit`.
 **Status historis Anggota 2 (2026-12-11):** Bab 3, dua eksperimen QLoRA, pemilihan kandidat sementara v1, dan ekspor/validasi GGUF F16 selesai. Smoke test 30 langkah dan versi paket yang tersedia berasal dari WSL/RTX 4050 6 GB, bukan Colab; issue #5/#6 tetap terbuka sampai runtime Colab T4 dijalankan dan versinya dicatat. GGUF F16 dua shard lolos validasi GGUFReader (v3, 255 tensor); 63 potongannya sudah terunggah ke My Drive, tetapi folder belum dibagikan kepada Anggota 3 karena alamat Google penerima belum ditemukan. Issue #29 tetap terbuka sampai akses handoff terverifikasi. Q4_K_M dan uji Ollama belum berhasil dilakukan. Eksperimen penuh v1 dan v2 masing-masing 894 langkah/2 epoch; loss akhir v1: train 2.152, validation 2.351; v2 (LR 1e-4): train 2.284, validation 2.375. Evaluasi eksploratif 5 prompt: v1 1/5 valid, v2 0/5; angka kecil ini bukan klaim kualitas umum. Runtime WSL: Python 3.12.3, torch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Runner kini menulis status `berjalan` sebelum proses, menolak ekspor dari log yang belum `selesai`, dan memvalidasi batas langkah; `pytest` terakhir 37 passed. Audit data menemukan 21 sampiran train-val dan 31 train-test beririsan; issue #25 perlu ditangani pemilik data sebelum skor final.
 **Tenggat:** 17 Desember 2026 · **Presentasi:** belum dikonfirmasi
 
+## QA Anggota 4 — tindak lanjut 2026-12-17
+
+- [x] Git: fetch berhasil; branch `docs/alif-eval` dilanjutkan dan `origin/main` (`9fac733`) digabung tanpa reset/force. Konflik tutorial diselesaikan dengan mempertahankan intro/evaluasi Alif serta konten deployment main. Commit lama `3a9f1e0` dan `c3840cd` tetap leluhur branch.
+- [x] Validasi score: menolak prompt sumber ID duplikat/kosong, output parsial/tidak berurutan/duplikat, prompt/tag/model/config yang berubah, output kosong, dan latensi negatif/non-finite. Validasi kedua output+manifest selesai sebelum skor mana pun dihitung.
+- [x] Provenance: generator menambahkan config generasi per keluaran dan manifest berisi identitas/detail model, Ollama/Python/platform, jumlah prompt, waktu UTC, checksum prompt/output. Manifest diwajibkan oleh score.
+- [x] Parser sampiran diverifikasi pada UI, score, coba_lora, dan uji_adapter; semuanya mengirim konteks sampiran.
+- [x] Lembar manual memakai empat slot bernama; skor yang ada dipertahankan berdasarkan pasangan ID/penilai. Tes regresi menguji perilaku ini.
+- [x] Prompt uji committed: 100 baris, 100 ID unik; 50 tema dan 50 sampiran.
+- [x] Audit ulang issue #25: sampiran unik yang beririsan 21 train–val, 32 train–test, 6 val–test; 3/50 prompt sampiran resmi juga muncul pada train. Metode dan dampak dibahas di `reports/metrics/irisan_sampiran_lintas_split.md`. Split tidak diubah; keputusan perubahan data/training ulang tetap bersama Taura.
+- [x] Bab 0, 1, 6, 7, 8 ditulis/dirapikan. Langkah clone menggunakan URL repo/folder nyata; peran sesuai bukti; Bab 6 tidak mengarang hasil.
+- [x] Deck utama dihasilkan dan dibuka ulang dengan `python-pptx`: 20 slide (11 slide deployment Haikal + 9 slide data/training/evaluasi); 4 grafik/gambar tertanam. Sumber dan generator: `tutorial/build_presentation.py`; PPTX: `tutorial/Presentasi_Utama_Pantun.pptx`. Tautan Drive publik memberi 303 lalu 200 OK; isi video tidak ditonton.
+- [x] Checkout bersih dari remote pada folder temp baru: upgrade pip 21.2.3 ke 26.3.1, instal `requirements.txt`, `pip install -e .`, lalu **82 passed**. Langkah pertama gagal sebelum tutorial menambahkan upgrade pip; full demo/evaluasi tetap tidak bisa direplay tanpa Ollama dan model.
+- [x] Host QA diperiksa: Python 3.10; paket proyek editable dan pytest 8.4.2 terpasang; dependensi dibatasi `<9` setelah pytest 9.2.0 gagal internal. `python -m pytest -q`: **82 passed**; `compileall` dan `git diff --check` lolos.
+- [ ] Evaluasi base/ft belum berjalan: Ollama tidak terpasang pada lokasi standar, layanan localhost:11434 menolak koneksi, folder model Ollama dan `models/` tidak memiliki bobot. `wsl --list` dan akses CIM hardware ditolak sandbox. Kedua perintah `generate` gagal karena koneksi; `score` dengan benar menolak output base yang belum ada. Tidak ada 20 keluaran mentah yang bisa dianalisis, skor atau lembar manual final yang dapat dibuat.
+- [ ] Raw output belum dapat disimpan ke penyimpanan tim: repo hanya mengabaikan output dan sesi tidak memiliki folder Drive/Gmail anggota yang bisa ditulis. Kode/dokumen sekarang mengatur manifest/checksum, tetapi lokasi bersama masih perlu diberikan/diakses setelah evaluasi nyata.
+- [ ] Live GitHub REST: semua issue #3, #9–#11, #22–#23, #25, #36–#39, #43–#49 masih open. Status dan kriteria terkini dirangkum di `docs/team/anggota4_qa_writer.md`. Project #1 belum bisa dibaca/diubah: token GitHub pada host hanya memiliki scope `gist`, `repo`, `workflow`, tanpa `read:project`.
+- [x] Verifikasi remote akhir: `docs/alif-eval` berada pada `df9e573` dan bersih; `main` tetap `9fac733`. PR #63 open, mergeable, dan review Fajri (`muhfajri24`) diminta; belum ada integrasi sebelum review.
+- [x] Koreksi status PR dari API live 17 Desember: #61 dan #62 sudah merged ke main pada 16 Desember 2026 16:26 UTC. Catatan bagian QA 16 Desember yang menyebut keduanya masih open adalah snapshot sebelum merge, bukan status terbaru.
+- [ ] Presentasi belum dikonfirmasi; #9 tetap terbuka. Replikasi lengkap checkout bersih, review semua anggota, penilaian manusia, dan pengumpulan #49 juga belum terbukti.
+
+### Pemetaan backlog Alif
+
+| Issue | Bukti saat ini | Status yang tepat |
+|---|---|---|
+| #3 | Alif 82 passed pada host; checkbox anggota lain belum lengkap | Terbuka, issue tim |
+| #9 | Tenggat ada; jadwal presentasi belum diketahui | Terbuka |
+| #10–11 | Host tidak memiliki Ollama/model; output base kosong | Terbuka/terblokir |
+| #22–23 | Kerangka serta Bab 1 selesai di branch | Menunggu merge PR #63 |
+| #25 | Audit overlap tercatat; butuh keputusan Taura | Terbuka bersama |
+| #36, #38–39 | Belum ada output resmi 100+100 | Terbuka/terblokir |
+| #37 | Slot penilai disiapkan oleh kode; belum ada output final atau rating manusia | Terbuka bersama |
+| #43 | Video/slide tersedia dan deck utama dibuat; kontribusi Haikal tetap dihargai | Terbuka bersama sampai status integrasi disepakati |
+| #44–45 | 11 kasus troubleshooting dan tabel kontribusi akurat | Menunggu merge PR #63 |
+| #46–47 | Tes lokal bukan replay tutorial penuh; review tim belum lengkap | Terbuka |
+| #48 | Deck PPTX 20 slide tersedia di branch | Menunggu merge PR #63 |
+| #49 | Tidak ada bukti pengumpulan | Belum submitted |
+
+## QA Anggota 4 — pemeriksaan sesi 2026-12-16
+- [x] Checkout diperiksa: bersih pada awal sesi, `main` di `84881b9`, remote `origin` menunjuk repo organisasi.
+- [x] Fetch/status PR #61 dan backlog GitHub: fetch read-only berhasil setelah akses Git lokal ditingkatkan. PR #61 `train/tindaklanjut-fajri` masih open, belum tergabung, meminta review Haikal dan Alif. PR #62 deployment juga open. Issue #25 masih open (Taura + Alif); #37, #36, #39, #38, #46, #45, #44, #43, #49, #48, #23, #22, #11, #10, dan #9 masih open dan ditugaskan/berbagi tugas dengan Alif. Status GitHub diperiksa 2026-12-16.
+- [x] PR Anggota 4 dibuat: [#63](https://github.com/AI-IF-TelU/Proyek2-pantun-generator/pull/63), commit `3a9f1e0` plus pembaruan tutorial Bab 0–1; status open, review diminta ke Fajri. Issue #37 dan #25 diberi komentar bukti; keduanya tetap open.
+- [ ] Project board #1: status item tidak diperbarui, endpoint API Project mengembalikan 404 untuk token saat ini. Item yang belum memenuhi acceptance dibiarkan pada status sebelumnya.
+- [x] Prompt uji tervalidasi lokal: 100 baris JSONL, 100 ID unik, 50 tema dan 50 sampiran.
+- [x] `score.py` diperkuat agar menolak keluaran parsial, ID duplikat/tidak cocok/berurutan beda, prompt berubah, tag/model/output/latensi tak valid; lembar manual dipasangkan menurut ID.
+- [x] Verifikasi handoff Haikal: branch `deploy/ollama-gradio-demo` di commit `cfaedf3` mencatat 64/64 file GGUF dipulihkan dengan checksum cocok, `pantun-llama32` (F16 v1) dibuat dan dijalankan, serta model dasar `llama3.2:3b` berjalan pada Ollama 0.40.22. Screenshot perintah base/ft tersedia. Ini bukti pada lingkungan Haikal dan branch deployment, bukan di mesin QA atau di `main`; PR #62 masih open.
+- [x] QA CPU pada `.venv` lokal: `python -m pytest -q` → 46 passed; `compileall` dan `git diff --check` lolos. Tes baru mencakup ID hilang/duplikat/urutan beda, model yang salah, dan empat slot penilai kosong per sampel.
+- [ ] Evaluasi 100 prompt: `generate --tag base` dan `--tag ft` dicoba dari checkout QA, namun localhost:11434 menolak koneksi. Tidak ada output mentah; `score` berhenti dengan "Belum ada output untuk dinilai". Bukti runtime Haikal pada branch deploy tidak memasok output final dari pipeline 100 prompt.
+- [ ] Skor, grafik, dan lembar penilaian final: jangan dibuat sebelum keluaran lengkap kedua model tersedia. Penilaian eksploratif Fajri (10 skor draft) tetap terpisah dan bukan penilaian final.
+- [ ] Penilaian empat anggota/email dan tutorial hasil aktual: menunggu output final 100 prompt, skor, dan alamat Gmail terverifikasi. Tidak ada alamat email di file repo; tidak tersedia konektor Gmail di sesi ini.
+
+Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan pada laporan eksekusi Haikal, tetapi belum diuji pada mesin QA dan belum menjadi bagian `main`. PR #61 belum tergabung. Sampel demo deployment (base 0/28 dan ft 6/28 setelah koreksi parser, menurut skenario di branch deploy) bukan evaluasi 100 prompt dan bukan hasil `score.py`. Audit data menemukan irisan sampiran lintas split dan akurasi label tema 68%; jangan menyebut evaluasi bebas kebocoran.
+
 ## Minggu 1 — Fondasi
 - [x] Kerangka repo, config, tes dasar — tim — 2026-12-01
 - [x] Pipeline data baseline teruji (5.162 pantun lolos) — tim — 2026-12-01

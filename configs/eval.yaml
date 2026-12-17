@@ -18,6 +18,9 @@ generasi:
 file_prompt: data/eval/prompts_uji.jsonl
 folder_output: reports/eval
 file_train: data/processed/train.jsonl    # untuk cek orisinalitas (anti-hafalan)
+prompt_resmi:
+  jumlah: 100                             # evaluasi final; jumlahnya harus cocok dengan file_prompt
+  per_mode: {tema: 50, sampiran: 50}      # komposisi resmi prompt evaluasi
 
 modelfile:
   # Template chat Ollama, harus sama keluarga dengan model dasar: llama3 | gemma2 | chatml

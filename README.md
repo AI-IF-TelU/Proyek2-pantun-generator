@@ -31,8 +31,10 @@ Detail: [docs/01_ARCHITECTURE.md](docs/01_ARCHITECTURE.md)
 ## Mulai cepat (laptop)
 
 ```bash
-git clone <url-repo> && cd pantun-generator
+git clone https://github.com/AI-IF-TelU/Proyek2-pantun-generator.git
+cd Proyek2-pantun-generator
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt && pip install -e .
 python -m pytest -q                                    # harus lolos semua
 

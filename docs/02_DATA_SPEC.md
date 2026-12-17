@@ -102,9 +102,31 @@ menimpa file ini jika sudah ada (pakai `--timpa`). Ringkasan temuan: `reports/me
 Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, `kata_depan_digabung`, `singkatan`
 (daftar kata ada di `configs/data.yaml` → `audit`).
 
-## reports/eval/output_{base,ft}.jsonl (output generate.py)
+## reports/eval/output_{base,ft}.jsonl dan manifest (output generate.py)
 
-Isi prompt + `{"tag", "model", "output", "latensi_detik"}`.
+Setiap baris keluaran memuat prompt sumber (ID/mode/tema atau sampiran), `tag`,
+`model`, `output`, `latensi_detik`, dan objek `generasi` yang disalin dari
+`configs/eval.yaml`. Batch resmi wajib berisi 100 prompt (50 tema, 50 sampiran).
+`score.py` mencocokkan jumlah, ID, urutan dan field prompt ke sumber, serta
+memvalidasi tag/model/config generasi, keluaran nonkosong, dan latensi finite
+nonnegatif sebelum menghitung metrik.
+
+`reports/eval/manifest_{base,ft}.json` mencatat waktu UTC, nama dan detail model
+Ollama, versi Ollama/Python, platform, konfigurasi generasi, jumlah prompt, nama
+file output, serta SHA-256 prompt dan output. Score memeriksa nilai dan checksum
+manifest; file output mentah tetap di-ignore Git. Simpan output bersama manifest
+di penyimpanan tim, lalu bagikan checksum manifest yang committed agar penerima
+dapat memeriksa berkas sebelum `score`. Jangan commit output mentah besar atau
+mengklaim hasil hanya dari manifest.
+
+`reports/eval/penilaian_manual.csv` memiliki empat baris slot per ID (`Taura`,
+`Fajri`, `Haikal`, `Alif`). Skor tema/makna dimulai kosong. Score mempertahankan
+nilai yang telah diisi berdasarkan pasangan ID dan nama penilai saat lembar dibuat
+ulang.
+
+`configs/eval.yaml:prompt_resmi` adalah sumber jumlah total prompt final dan
+jumlah per mode. Generator dan score memeriksa keduanya, serta ID unik dan bentuk
+field tema/sampiran sebelum memanggil model atau menghitung metrik.
 
 Parsing mode sampiran harus meneruskan dua baris `sampiran` input ke
 `parse_output(output, mode, sampiran=...)`. Salinan pasangan sampiran di awal output

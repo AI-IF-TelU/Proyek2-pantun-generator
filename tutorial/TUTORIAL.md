@@ -2,17 +2,8 @@
 
 > Dari dataset mentah sampai model pantun yang jalan di laptop sendiri.
 
-**Kelompok:** [nama kelompok] · **Anggota:** Taura Muhammad Sanubari (103012330280), Muhammad Fajri (103012300062), Muhammad Alif Italiano Syaiza (103012400321), Muchammad Izza Haikal Rochman (103012300092)
-**Repo:** [link GitHub] · **Video demo:** [DemoPantun_GEN AI.mp4 (Google Drive)](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing)
-
-<!--
-PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
-- Gaya: santai tapi ringkas. Pembaca adalah mahasiswa lain yang ingin mengulang proyek ini.
-- Setiap langkah: perintah yang bisa disalin → output yang diharapkan → screenshot.
-- Simpan gambar di tutorial/images/ dengan nama berawalan nomor bab: 3_kurva_loss.png
-- Tandai bagian yang belum selesai dengan TODO agar mudah dicari (grep TODO).
-- Pemilik tiap bab tertulis di judulnya; Anggota 4 menyunting keseluruhan.
--->
+**Kelompok:** Kelompok 2 · **Anggota:** Taura Muhammad Sanubari (103012330280), Muhammad Fajri (103012300062), Muchammad Izza Haikal Rochman (103012300092), Muhammad Alif Italiano Syaiza (103012400321)
+**Repo:** [AI-IF-TelU/Proyek2-pantun-generator](https://github.com/AI-IF-TelU/Proyek2-pantun-generator) · **Video demo:** [rekaman demo (Google Drive)](https://drive.google.com/file/d/1hXlkX6CcUzMDJQVe1xUS9VCadBQi_8rk/view?usp=sharing) · **Slide deployment:** [presentasi Haikal (Google Slides)](https://docs.google.com/presentation/d/1n0i5Hdmfkg2NVKP9dhH8XGtd0bU4pLxZ/edit?usp=sharing)
 
 ## Daftar Isi
 0. [Hasil Akhir](#0-hasil-akhir)
@@ -29,18 +20,43 @@ PANDUAN MENULIS (hapus komentar ini sebelum dikumpulkan)
 ---
 
 ## 0. Hasil Akhir
-TODO (Anggota 4): satu screenshot UI + satu contoh pantun sebelum vs sesudah + tabel metrik singkat.
-Tujuannya agar pembaca langsung tahu apa yang akan mereka buat.
+Proyek menghasilkan aplikasi lokal yang membandingkan `llama3.2:3b` (base) dengan
+`pantun-llama32` (fine-tuned). Demo Gradio mendukung tema dan kelanjutan sampiran;
+contoh layar tersedia pada [Bab 5](#5-demo-sebelum-vs-sesudah). Dari 28 kandidat
+demo yang dipilih untuk ilustrasi, model fine-tuned memenuhi aturan otomatis pada
+6 kandidat dan model base pada 0 kandidat setelah koreksi parser. Ini hasil demo,
+bukan evaluasi resmi 100 prompt. Evaluasi terkontrol dan penilaian manusia belum
+dapat dilaporkan sebelum layanan/model Ollama tersedia pada lingkungan QA.
+
+Deck presentasi gabungan tersedia di
+[tutorial/Presentasi_Utama_Pantun.pptx](Presentasi_Utama_Pantun.pptx). Untuk membuat
+ulang (Windows/macOS/Linux dengan Python): `python -m pip install python-pptx`,
+lalu `python tutorial/build_presentation.py`. Skrip mengambil slide deployment
+Haikal dari tautan Drive publik dan menambahkan materi data, training, evaluasi,
+serta keterbatasannya.
+
+Model base menggunakan `llama3.2:3b` Q4_K_M, sedangkan model fine-tuned memakai
+GGUF F16. Kuantisasi dan ukuran model berbeda, sehingga selisih demo tidak boleh
+dianggap akibat fine-tuning saja.
 
 ## 1. Pendahuluan & Arsitektur
 *Pemilik: Anggota 4*
-- 1.1 Apa itu pantun dan aturannya (4 baris, a-b-a-b, sampiran–isi, 8–12 suku kata)
-- 1.2 Kenapa LLM biasa kesulitan membuat pantun → tampilkan contoh output model dasar
-- 1.3 Apa itu fine-tuning, LoRA, QLoRA (penjelasan singkat + diagram)
-- 1.4 Arsitektur sistem → diagram dari `docs/01_ARCHITECTURE.md`
-- 1.5 Kebutuhan: VS Code, Python 3.10+, Git, Ollama; Linux/WSL2 dan GPU NVIDIA untuk training
 
-TODO
+Pantun terdiri dari empat baris: dua baris sampiran diikuti dua baris isi. Proyek
+ini memeriksa rima silang a-b-a-b dan perkiraan 8?12 suku kata per baris. Model
+bahasa umum dapat menulis kalimat yang padu, tetapi tidak otomatis menjaga jumlah
+baris, rima, struktur sampiran-isi, dan tema sekaligus. Contoh keluaran nyata ada
+di [Bab 5](#5-demo-sebelum-vs-sesudah); itu contoh demo, bukan evaluasi 100 prompt.
+
+Fine-tuning melatih model untuk pola tugas tertentu. LoRA menyimpan perubahan
+sebagai adapter kecil, sedangkan QLoRA memuat bobot dasar terkuantisasi saat
+training untuk menekan kebutuhan VRAM. Adapter terpilih diekspor ke GGUF F16 dan
+dijalankan dengan Ollama. Lihat [diagram arsitektur](../docs/01_ARCHITECTURE.md).
+
+Pengolahan data, tes, dan demo membutuhkan Git, Python 3.10+, dependensi proyek,
+dan Ollama. Training utama memakai VS Code di Linux/WSL2 dengan GPU NVIDIA;
+ikuti [docs/06_VSCODE.md](../docs/06_VSCODE.md). Langkah clone/instalasi ada di
+Bab 2.1 dan Bab 4.1.
 
 ## 2. Persiapan Dataset
 *Pemilik: Anggota 1 (Taura Muhammad Sanubari)*
@@ -77,11 +93,12 @@ Kalau ingin mengubah perilaku pipeline, ubah file itu lalu jalankan ulang perint
 Yang dibutuhkan: Python 3.10 atau lebih baru, dan Git. GPU tidak diperlukan.
 
 ```bash
-git clone <url-repo>
-cd pantun-generator
+git clone https://github.com/AI-IF-TelU/Proyek2-pantun-generator.git
+cd Proyek2-pantun-generator
 python -m venv .venv
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 # macOS / Linux       : source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
 python -m pytest -q
@@ -90,10 +107,10 @@ python -m pytest -q
 Output yang diharapkan di baris terakhir:
 
 ```
-37 passed
+78 passed
 ```
 
-Jumlah tes dapat bertambah seiring pengembangan. Pada verifikasi 12 Desember 2026, hasilnya `37 passed`.
+Jumlah tes dapat bertambah seiring pengembangan. Verifikasi CPU Anggota 4 pada 17 Desember 2026 menghasilkan `78 passed`.
 
 `pip install -e .` memasang folder `src/pantun` sebagai paket. Dengan begitu perintah seperti
 `python -m pantun.data.clean` bisa dijalankan dari root repo. Tes (`pytest`) tidak butuh GPU maupun internet,
@@ -529,7 +546,7 @@ Kurva v2:
 
 **Hasil eksperimen (dijalankan lokal di WSL, bukan Colab):** GPU NVIDIA RTX 4050 Laptop 6 GB, Python 3.12.3, PyTorch 2.14.1+cu132, Unsloth 2026.12.3, Transformers 5.17.0, TRL 1.15.0, bitsandbytes 0.50.2, Triton 3.8.0. Smoke test 30 langkah berhasil. Dua training penuh selesai (894 langkah per eksperimen, 2 epoch). V1: train loss 2.152, val loss 2.345 → 2.351, durasi 58,6 menit. V2 memakai LR 1e-4: train loss 2.284, val loss 2.397 → 2.375, durasi 59,2 menit. Log masing-masing ada di `reports/training_logs/log_history.json` dan `log_history_exp2.json`; konfigurasi v2 di `configs/train_exp2.yaml`.
 
-Uji eksploratif dengan seed 3407 pada 3 tema dan 2 sampiran menghasilkan 1/5 pantun valid untuk v1 dan 0/5 untuk v2 menurut `rules.py`. Kandidat sementara adalah v1, tetapi hasil ini belum memenuhi sasaran dan lima prompt tidak cukup untuk klaim kualitas umum. Hasil lengkap ada di `reports/eval/adapter_llama32-3b-r16-v1.jsonl` dan `adapter_llama32-3b-r16-lr1e4-v2.jsonl`. Kurva loss v1 ditampilkan di bawah; loss validasi relatif datar dari epoch 1 ke 2. Rima dicek dari ejaan dan merupakan perkiraan. Duplikasi sampiran lintas split (21 train-val, 31 train-test) harus ditangani sebelum metrik evaluasi final ditafsirkan.
+Uji eksploratif dengan seed 3407 pada 3 tema dan 2 sampiran menghasilkan 1/5 pantun valid untuk v1 dan 0/5 untuk v2 menurut `rules.py`. Kandidat sementara adalah v1, tetapi hasil ini belum memenuhi sasaran dan lima prompt tidak cukup untuk klaim kualitas umum. Hasil lengkap ada di `reports/eval/adapter_llama32-3b-r16-v1.jsonl` dan `adapter_llama32-3b-r16-lr1e4-v2.jsonl`. Kurva loss v1 ditampilkan di bawah; loss validasi relatif datar dari epoch 1 ke 2. Rima dicek dari ejaan dan merupakan perkiraan. Irisan sampiran lintas split diukur ulang pada 17 Desember: 21 train-val, 32 train-test, dan 6 val-test; 3 dari 50 prompt sampiran resmi juga muncul pada train. Lihat `reports/metrics/irisan_sampiran_lintas_split.md`. Split tidak diubah dan dataset tidak disebut bebas kebocoran.
 
 Ekspor Q4_K_M sebelumnya gagal karena quantizer prebuilt llama.cpp tidak berjalan di WSL. Converter resmi menghasilkan dua shard GGUF F16: model-f16-00001-of-00002.gguf (3.967.111.840 byte) dan model-f16-00002-of-00002.gguf (2.466.576.928 byte), tervalidasi GGUFReader v3 dengan 255 tensor total. Batas unggah connector 100 MiB diatasi dengan 63 potongan. Handoff ke Haikal (Anggota 3) sudah selesai dari sisi pengirim: akses reader privat terverifikasi, checksum tiap potongan dan penyatuan cocok, serta Gmail terkirim. Panduan dan manifest ada di deploy/HANDOFF_ANGGOTA3.md. Model F16 belum diklaim lolos Ollama; pengujian deployment dilanjutkan Haikal. Adapter, checkpoint, dan GGUF tidak dimasukkan Git.
 ### 3.3 Parameter eksperimen pertama
@@ -963,14 +980,98 @@ mulai, dan sampaikan bahwa jeda itu berasal dari pemuatan model, bukan dari pros
 
 ## 6. Evaluasi
 *Pemilik: Anggota 4*
-- 6.1 Metode: 100 prompt uji, metrik otomatis (`rules.py`), penilaian manual 4 anggota
-- 6.2 Hasil: tabel dari `reports/metrics/perbandingan.md`
-- 6.3 Penilaian manual: rata-rata skor tema & makna
-- 6.4 Contoh terbaik dan contoh gagal, beserta analisisnya
-- 6.5 Perbandingan dengan penelitian sebelumnya
-- 6.6 Keterbatasan (rima berbasis ejaan, bahasa gaul di data, label tema)
 
-TODO
+### 6.1 Metode dan provenance
+
+Evaluasi resmi memakai `data/eval/prompts_uji.jsonl`: 100 prompt tetap, terdiri
+dari 50 tema dan 50 sampiran. Kedua model menerima prompt dan parameter yang sama
+(`temperature=0.8`, `top_p=0.9`, `num_predict=120`, `seed=42` dari
+`configs/eval.yaml`). `generate` memakai `build_messages` di `prompts.py`; parser
+sampiran meneruskan konteks input agar pengulangan sampiran tidak dinilai sebagai
+isi. Model base `llama3.2:3b` memakai Q4_K_M; model fine-tuned `pantun-llama32`
+memakai F16. Ini perbandingan pengalaman model yang diterapkan, bukan eksperimen
+terkontrol yang mengisolasi efek fine-tuning dari kuantisasi/runtime.
+
+Perintah resmi dijalankan satu kali per tag, lalu skor hanya dihitung jika 100 ID,
+urutannya, metadata prompt, tag, model, konfigurasi generasi dan output cocok.
+Output kosong, latensi negatif/non-finite, checksum tidak cocok, atau metadata
+runtime yang hilang ditolak. Keluaran mentah `reports/eval/output_{base,ft}.jsonl`
+masuk `.gitignore`; `manifest_{base,ft}.json` menyimpan SHA-256, identitas model,
+konfigurasi, versi Ollama/Python, platform dan jumlah prompt. Simpan pasangan raw
++ manifest pada ruang penyimpanan tim yang dapat diakses penilai; jangan menganggap
+manifest sendiri sebagai bukti keluaran.
+
+### 6.2 Metrik otomatis
+
+`score.py` menggunakan `rules.py` untuk mengukur persentase berikut pada semua
+prompt dan per mode (`tema`/`sampiran`):
+
+| Metrik | Definisi |
+|---|---|
+| `format_patuh` | Parser memperoleh format/jumlah baris jawaban yang diharapkan tanpa teks tambahan |
+| `empat_baris` | Pantun gabungan memiliki tepat empat baris; mode sampiran menggabungkan dua baris input dengan jawaban |
+| `rima_abab` | Akhiran baris 1=3 dan 2=4 cocok menurut aturan ejaan proyek |
+| `suku_kata_ok` | Setiap baris terhitung 8?12 suku kata |
+| `valid` | Empat baris, rima ABAB, dan hitungan suku kata semuanya lolos |
+| `orisinal` | Pantun valid tidak sama persis dengan contoh tema train setelah normalisasi; bukan detektor parafrasa |
+| `latensi_rata_detik` | Rata-rata waktu panggilan Ollama pada prompt dalam subset; bukan benchmark lintas laptop |
+
+Hasil valid hanya berarti lolos aturan otomatis. Pengecek rima berbasis ejaan dan
+hitung suku kata hanyalah perkiraan; keduanya tidak menilai kesesuaian tema,
+koherensi, tata bahasa, atau keindahan pantun.
+
+### 6.3 Status hasil dan contoh keluaran
+
+**Belum ada hasil evaluasi resmi untuk dilaporkan.** Pemeriksaan host QA pada
+17 Desember 2026 menemukan Python 3.10, tetapi tidak menemukan executable Ollama,
+layanan `localhost:11434`, `pytest` sebelum instalasi, maupun output evaluasi.
+Data committed berisi 100 prompt, tetapi tidak ada model/runtime yang dapat
+dijalankan di host ini. Karena itu perintah `generate` belum menghasilkan 100
+keluaran per tag, `score.py` belum dapat menghitung tabel, dan 20 output base belum
+bisa dibaca untuk analisis pola kesalahan.
+
+| Metrik | Base | Fine-tuned |
+|---|---:|---:|
+| format_patuh (%) | menunggu output resmi | menunggu output resmi |
+| empat_baris (%) | menunggu output resmi | menunggu output resmi |
+| rima_abab (%) | menunggu output resmi | menunggu output resmi |
+| suku_kata_ok (%) | menunggu output resmi | menunggu output resmi |
+| valid (%) | menunggu output resmi | menunggu output resmi |
+| orisinal (%) | menunggu output resmi | menunggu output resmi |
+| latensi rata-rata (detik) | menunggu output resmi | menunggu output resmi |
+
+Jangan mengisi tabel ini dari 28 kandidat demo, 5 kasus adapter, atau 6 kasus LM
+Studio. Itu sampel eksploratif dari jalur/runtime berbeda. Setelah raw output final
+tersedia, baca sekurangnya 20 base output dan pilih tiga contoh terbaik serta dua
+kegagalan dengan ID dan teks mentah untuk menafsirkan hasil aktual. Base Q4_K_M dan
+fine-tuned F16 juga berbeda ukuran/kuantisasi; waktu dari laptop yang berbeda bukan
+benchmark setara.
+
+### 6.4 Penilaian manusia
+
+Setelah kedua batch resmi lolos validasi, `score.py` membuat 400 baris di
+`reports/eval/penilaian_manual.csv`: empat slot per ID bernama Taura, Fajri, Haikal,
+dan Alif. Skor awal tema dan makna kosong. Rubrik untuk tiap aspek: **1** tidak
+sesuai/tidak masuk akal, **2** banyak masalah, **3** sebagian sesuai/cukup masuk
+akal, **4** sesuai dengan masalah kecil, **5** sangat sesuai dan koheren. Penilai
+mengisi hanya slotnya sendiri; beri catatan untuk skor rendah atau perbedaan tafsir.
+Score mempertahankan skor yang sudah ada saat dijalankan ulang. Rata-rata harus
+dihitung hanya dari nilai yang benar-benar masuk. Sepuluh skor eksploratif Fajri
+berasal dari sampel berbeda dan tidak dipindahkan ke lembar final.
+
+### 6.5 Irisan data dan batas kesimpulan
+
+Audit ulang committed split menemukan 21 pasangan sampiran train?val, 32 train?test,
+dan 6 val?test; 3 dari 50 prompt sampiran resmi juga muncul pada train. Rincian
+metode ada di `reports/metrics/irisan_sampiran_lintas_split.md`. Skor sampiran
+berpotensi terbantu oleh konteks yang pernah dilihat, tetapi audit ini tidak
+mengukur besarnya pengaruh pada skor. Jangan ubah split atau menyatakan data bebas
+kebocoran tanpa keputusan Anggota 1 dan training ulang yang sesuai.
+
+Label tema kata kunci pada audit manual tercatat 68% benar dan tema `umum` 26%,
+sehingga skor kesesuaian tema juga dibatasi mutu label. Secara keseluruhan, skor
+otomatis tidak mewakili mutu makna. Perbandingan penelitian terdahulu hanya
+bermakna jika definisi data, runtime, dan metriknya sebanding.
 
 ## 7. Troubleshooting
 *Pemilik: Anggota 4, isi dari semua anggota*
@@ -989,22 +1090,25 @@ TODO
 | 8b | Deploy | Unduh GGUF dari Drive: `403 … tidak memiliki akses` (tautan langsung) atau rclone `Error 403: rate_limit_exceeded` | Tautan langsung tidak memakai sesi akun penerima; klien OAuth bersama rclone dibatasi Google | Unduh dari **Dibagikan kepada saya** di browser yang login dengan akun penerima, lalu `restore_gguf` (Bab 4.0) |
 | 8c | Deploy | Model ft lambat dimuat; `ollama ps` menunjukkan `16%/84% CPU/GPU` | GGUF F16 6,4 GB + KV cache tidak muat penuh di VRAM 8 GB; model dasar dan ft bergantian dimuat ulang | Wajar untuk F16. Hitung waktu pemanasan sebelum demo, atau lihat alternatif kuantisasi di Bab 4.5 |
 | 8d | Deploy | LM Studio: `lms load` tertahan >5 menit di `load_model: loading model …`, VRAM tidak bertambah | Proses `llama-server` memakai runtime lama `cuda-avx2@2.86.1` walaupun `cuda12-avx2@2.87.0` sudah terpilih | Hentikan proses lama, pastikan runtime dengan `lms runtime ls`, lalu `lms load` ulang (56 dtk) (Bab 4.6) |
-| 9 | Evaluasi | TODO | | |
-| 10 | | | | |
-| 11 | | | | |
+| 9 | Evaluasi | `output_base.jsonl` atau `output_ft.jsonl` kurang dari 100 baris/ID duplikat | Proses terhenti atau file berasal dari batch lain | Jalankan ulang tag terkait dengan Ollama tersedia; generasi lengkap akan mengganti output tag. Simpan salinan jika ingin mempertahankan batch lama; jalankan `score` hanya setelah kedua output tepat cocok dengan 100 prompt sumber |
+| 10 | Evaluasi | Skor menolak model, prompt, mode, tema, atau sampiran | Keluaran berasal dari model/config atau prompt yang berbeda | Periksa tag dan model di `configs/eval.yaml`; jangan mengedit ID/metadata untuk meloloskan pemeriksaan; hasil yang salah harus digenerasi ulang |
+| 11 | Evaluasi | Lembar penilaian manual kembali kosong setelah `score` | File lama pernah ditimpa ketika lembar dibuat ulang | Versi score saat ini mempertahankan skor yang ada berdasarkan pasangan ID dan nama penilai. Simpan salinan kerja bersama dan jangan mengubah kolom identitas |
+| 12 | QA | `pytest 9.2.0` berhenti sebelum koleksi dengan `AttributeError: NodeId ... _str_cache` | Internal error pytest pada Python 3.10 host QA, bukan kegagalan tes proyek | Dependensi membatasi pytest ke `>=8,<9`; pytest 8.4.2 menjalankan seluruh suite dengan sukses |
+| 13 | Instalasi | `pip install -e .` menolak `pyproject.toml` dan meminta `setup.py` | pip 21.2.3 bawaan venv Python 3.10 belum mendukung editable build backend yang dipakai proyek | Setelah mengaktifkan venv, jalankan `python -m pip install --upgrade pip`, lalu pasang requirements dan paket editable |
 
 ## 8. Pembagian Peran
 
 | Anggota | Peran | Kontribusi utama | Bab yang ditulis |
 |---|---|---|---|
 | Taura Muhammad Sanubari (103012330280) | Data Engineer | Pipeline data (unduh, pembersihan, label tema, JSONL), audit & cek manual kualitas data, analisis data | 2 |
-| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | Konfigurasi dan runner QLoRA, dua eksperimen Llama, log/kurva, uji adapter, ekspor/validasi GGUF dan handoff privat; notebook serta Python lokal VS Code | 3 |
-| Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | TODO | 4, 5 |
-| Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | TODO | 0, 1, 6, 7, 8 |
+| Muhammad Fajri (103012300062) | Fine-Tuning Engineer | Konfigurasi dan runner QLoRA, eksperimen, log/kurva, uji adapter, ekspor/validasi GGUF dan handoff privat; notebook serta Python lokal VS Code | 3 |
+| Muchammad Izza Haikal Rochman (103012300092) | Deployment Specialist | Handoff GGUF di sisi penerima, Modelfile/Ollama, UI Gradio, latensi, demo, screenshot, video dan slide deployment | 4, 5 |
+| Muhammad Alif Italiano Syaiza (103012400321) | QA & Technical Writer | Validasi evaluasi base/ft, metrik, lembar koordinasi penilai, QA dan penyuntingan tutorial | 0, 1, 6, 7, 8 |
 
 ## 9. Referensi
 - Siallagan, E. A., & Alfina, I. (2023). Poetry Generation for Indonesian Pantun: Comparison Between SeqGAN and GPT-2. *JIKI*, 16(1), 59–67. https://doi.org/10.21609/jiki.v16i1.1113
 - Dataset Sampiran: https://github.com/ir-nlp-csui/sampiran
 - Unsloth: https://github.com/unslothai/unsloth
 - Ollama: https://ollama.com
-- TODO: tambahkan referensi lain
+- Unsloth: https://github.com/unslothai/unsloth
+- Ollama: https://ollama.com
