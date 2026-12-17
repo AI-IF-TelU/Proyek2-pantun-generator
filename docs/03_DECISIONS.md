@@ -3,6 +3,26 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+### [2026-12-17] Irisan sampiran lintas split: split tidak diubah, dicatat sebagai keterbatasan (#25) — oleh Anggota 1
+Konteks: audit Anggota 4 (`reports/metrics/irisan_sampiran_lintas_split.md`) menemukan sampiran yang sama di split
+berbeda: 21 di train–val, 32 di train–test, dan 6 di val–test (57 sampiran unik). Isinya selalu berbeda, jadi ini
+bukan duplikat pantun. Tiga dari 50 prompt uji sampiran juga muncul di train: `uji-smp-020`, `uji-smp-032`, dan
+`uji-smp-049`.
+Keputusan:
+- `data/processed/` dan `data/eval/prompts_uji.jsonl` **tidak diubah**. Model `pantun-llama32` tetap dipakai.
+- Skor mode sampiran dilaporkan dua kali: semua 50 prompt, dan 47 prompt tanpa ketiga ID di atas. Skor per ID
+  tersedia di `detail` pada `reports/metrics/eval_<tag>.json`.
+- Laporan tidak menyebut data bebas kebocoran.
+
+Alternatif yang ditolak:
+- Split ulang per kelompok sampiran. Cara ini paling bersih, tetapi model harus dilatih, diekspor, dan dipasang
+  ulang, padahal tenggatnya hari ini. Ini pilihan pertama kalau ada training berikutnya.
+- Menghapus atau mengganti 3 prompt uji. Evaluasi resmi mensyaratkan 100 prompt, dan daftar prompt sudah dipakai
+  untuk skenario demo.
+
+Dampak: tidak perlu training ulang. Val loss yang dipakai memilih v1 juga dihitung dengan 21 sampiran yang pernah
+dilihat di train, jadi angkanya mungkin sedikit terlalu bagus.
+
 ### [2026-12-16] Review deployment dan koreksi parsing sampiran — oleh Fajri, Anggota 2
 
 Branch deployment terbaru saat fetch adalah `359b7190`, lebih baru daripada commit

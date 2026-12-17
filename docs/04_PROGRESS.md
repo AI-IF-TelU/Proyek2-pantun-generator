@@ -90,6 +90,10 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 - [x] Bab 2 tutorial (Persiapan Dataset) + baris Troubleshooting data — Anggota 1 — 2026-12-02 — pipeline diuji ulang dari clone bersih, hasil identik
 - [ ] Draf bab 4–7 tutorial — semua (sesuai bagian masing-masing)
 
+- [x] Keputusan irisan sampiran lintas split (#25) — Anggota 1 — 2026-12-17 — `docs/03_DECISIONS.md`
+- [x] Analisis awal output gagal dari 28 output demo (#41) — Anggota 1 — 2026-12-17 — `reports/metrics/analisis_gagal_data.md`
+- [ ] Ulangi analisis output gagal pada output resmi 100 prompt (#41) — Anggota 1 & 4 — menunggu `output_ft.jsonl`
+
 ## Minggu 4 — Finalisasi
 - [ ] Bab Troubleshooting (kumpulkan error dari semua anggota) — Anggota 4
 - [ ] Rekam video demo / siapkan slide — Anggota 3 & 4
@@ -97,9 +101,9 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 - [ ] Pengumpulan — Anggota 4
 
 ## Masalah terbuka
-- Sampiran yang sama dengan isi berbeda masih tersebar lintas split (53 kelompok) — Anggota 1 & 4
+- Sampiran yang sama dengan isi berbeda tersebar lintas split (57 sampiran unik). Diputuskan 2026-12-17: split tidak diubah, skor sampiran dilaporkan dengan dan tanpa 3 prompt yang beririsan (#25, `docs/03_DECISIONS.md`) — pelaporan skor: Anggota 4
 - Label tema kata kunci benar 68% di lembar uji buta; `umum` masih 26%. Perpisahan hanya 32 pantun. Sisa kesalahan butuh pemahaman makna → opsi `--metode llm` jika ada GPU/waktu — Anggota 1
-- Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split perlu ditangani Anggota 1 sebelum skor final. Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
+- Training dan handoff F16 selesai secara lokal. Q4_K_M serta uji Ollama belum berhasil; deployment dilanjutkan Anggota 3. Sampiran lintas split sudah diputuskan Anggota 1 pada 2026-12-17 (lihat butir pertama). Akses reader privat dan notifikasi Gmail #29 selesai 12 Desember 2026; lihat deploy/HANDOFF_ANGGOTA3.md.
 
 ## Crosscheck Anggota 2 (2026-12-12)
 - [x] Tindak lanjut handoff Haikal — Fajri — 2026-12-16: branch terbaru deployment `359b7190` digabung ke branch Fajri, konflik keputusan diselesaikan tanpa membuang entri anggota lain. Baseline gabungan 59 tes lolos. Parser sampiran diperbaiki dan semua pemanggil terkait diselaraskan; 65 tes lolos di workspace dan checkout terpisah. Replay 26 output demo: base terkoreksi 1/13 menjadi 0/13, ft tetap 3/13; sepuluh hasil adapter Fajri tidak berubah. Bukti/petunjuk dan batas validasi UI: `reports/eval/REVIEW_HANDOFF_FAJRI.md`. Bagian teknis Fajri selesai; penilaian final #37 tetap menunggu bahan bersama Alif.

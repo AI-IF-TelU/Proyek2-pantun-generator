@@ -471,8 +471,14 @@ Perintah ini menulis `reports/metrics/statistik_data.json` dan grafik di `report
   Untuk kata berakhiran vokal, yang dibandingkan hanya satu huruf. Jumlah suku kata juga perkiraan: "main"
   dihitung 1 suku kata karena "ai" dianggap diftong, padahal ma-in = 2.
 - **Label tema benar 68%** (lihat 2.4).
-- **Sampiran yang sama dengan isi berbeda** masih tersebar di split yang berbeda (59 kelompok). Isinya berbeda,
-  jadi ini bukan duplikat. Namun model mungkin sudah pernah melihat sampiran dari prompt uji mode sampiran.
+- **Sampiran yang sama dengan isi berbeda** masih tersebar di split yang berbeda (57 sampiran unik). Isinya berbeda,
+  jadi ini bukan duplikat. Namun 3 dari 50 prompt uji sampiran (`uji-smp-020`, `032`, `049`) sudah pernah dilihat
+  model saat training. Split tidak kami ubah karena model harus dilatih ulang, jadi skor sampiran perlu dibaca
+  dengan dan tanpa ketiga prompt itu. Untuk proyek baru, lakukan split per kelompok sampiran sejak awal.
+- **Tema di luar label tidak dikuasai model.** Pada output demo, kelima tema yang tidak ada di label (lingkungan,
+  teknologi, olahraga, kesehatan, kemerdekaan) dijawab dengan isi yang tidak sesuai. Kegagalan rima dan suku kata
+  bukan karena contoh latih yang salah, sebab semua pantun di train lolos `rules.py`. Rinciannya ada di
+  `reports/metrics/analisis_gagal_data.md`.
 - **Nama diri hanya dikapitalkan dari daftar** (Allah, Tuhan, nama hari, beberapa nama tempat). Nama lain seperti
   "surabaya" tetap huruf kecil.
 - **Typo dari sumber tidak diperbaiki** ("Jiga" untuk "Jika", "berapirapi" untuk "berapi-api"), karena butuh
