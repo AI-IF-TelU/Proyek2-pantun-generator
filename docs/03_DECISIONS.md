@@ -264,3 +264,12 @@ Keputusan:
 - `data/processed/` di-commit agar Colab bisa langsung training tanpa mengulang pipeline data.
 Alternatif yang ditolak: Gemma 2 9B sebagai model utama (lebih lambat di T4; boleh dipakai sebagai eksperimen pembanding).
 Dampak: baseline data 5.162 pantun lolos (lihat `docs/02_DATA_SPEC.md`).
+
+### [2026-12-17] Seed evaluasi base/ft tetap 42 — oleh Alif, Anggota 4
+
+Evaluasi resmi memakai seed tetap 42 untuk setiap prompt dan untuk kedua model. Ini
+mempertahankan pasangan input yang sama antara base dan fine-tuned serta cocok dengan
+`configs/eval.yaml` dan konfigurasi demo. Seed yang berbeda per prompt tidak diperlukan;
+variasi seed antar prompt akan menambah faktor yang tidak relevan pada perbandingan
+base/ft. Catat bahwa seed Ollama membuat sampling dapat direproduksi pada runtime/model
+yang sama, tetapi tidak menjamin keluaran identik lintas versi runtime atau model.
