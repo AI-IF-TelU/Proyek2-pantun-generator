@@ -35,7 +35,8 @@ Perubahan pada `rules.py` atau `prompts.py` (milik bersama) harus disetujui Angg
 
 **Minggu 3–4**
 - [x] Tulis bab **2. Persiapan Dataset** di `tutorial/TUTORIAL.md` (lihat isi wajib di bawah)
-- [ ] Bantu Anggota 4 menganalisis output model yang gagal: apakah penyebabnya data?
+- [x] Bantu Anggota 4 menganalisis output model yang gagal: apakah penyebabnya data?
+  → selesai untuk output resmi 100 prompt: `reports/metrics/analisis_gagal_data.md`
 
 ## Isi wajib bab tutorial kamu
 - Sumber data, lisensi, dan contoh format mentah

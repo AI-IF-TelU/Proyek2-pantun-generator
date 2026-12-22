@@ -110,6 +110,12 @@ analisis:
   folder_gambar: reports/figures
   file_statistik: reports/metrics/statistik_data.json
 
+# Analisis output model yang gagal (python -m pantun.data.analisis_gagal). Hanya membaca hasil score.
+analisis_gagal:
+  file_output: reports/metrics/analisis_gagal_data.json
+  # Awal kata yang porsinya di isi buatan model dibandingkan dengan isi di train.
+  kata_dipantau: [belajar, cinta]
+
 # Audit kualitas data sesudah pembersihan (python -m pantun.data.audit).
 # Tidak mengubah data, hanya menghitung masalah yang tersisa dan menyiapkan sampel untuk dicek manual.
 audit:
