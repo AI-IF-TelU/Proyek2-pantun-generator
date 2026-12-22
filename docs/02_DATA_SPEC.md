@@ -102,6 +102,12 @@ menimpa file ini jika sudah ada (pakai `--timpa`). Ringkasan temuan: `reports/me
 Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, `kata_depan_digabung`, `singkatan`
 (daftar kata ada di `configs/data.yaml` → `audit`).
 
+## reports/metrics/analisis_gagal_data.json (output analisis_gagal.py)
+
+Dibuat dari `eval_{base,ft}.json` dan `train.jsonl`. `train` berisi jumlah pantun, yang lolos `rules.py`, dan porsi isi.
+`model.<tag>` berisi skor resmi, skor output unik (pantun yang sama persis dihitung sekali), skor sampiran tanpa
+prompt yang beririsan dengan train, pola gagal, dan kata buatan model yang tidak ada di data.
+
 ## reports/eval/output_{base,ft}.jsonl dan manifest (output generate.py)
 
 Setiap baris keluaran memuat prompt sumber (ID/mode/tema atau sampiran), `tag`,

@@ -175,3 +175,36 @@ def test_seimbangkan_tema():
     assert sum(x["meta"]["mode"] == "sampiran" for x in hasil) == 10
     # deterministik
     assert seimbangkan_tema(contoh, 6, 5, 2, 42)[0] == hasil
+
+
+# --- analisis output gagal -----------------------------------------------------
+
+_PANTUN_VALID = ["Anak raja bermain kuda,", "Mereka pergi membeli roti,",
+                 "Banyaknya ilmu baik guna,", "Pula yang baik bagaikan hati."]
+
+
+def test_output_unik_hanya_membuang_pantun_yang_sama_persis():
+    from pantun.data.analisis_gagal import output_unik
+
+    a = {"id": "t0", "mode": "tema", "pantun": _PANTUN_VALID}
+    sama = {"id": "t1", "mode": "tema", "pantun": [b.lower().rstrip(",.") for b in _PANTUN_VALID]}
+    beda_mode = {"id": "s0", "mode": "sampiran", "pantun": _PANTUN_VALID}
+    assert [d["id"] for d in output_unik([a, sama, beda_mode])] == ["t0", "s0"]
+
+
+def test_pola_gagal():
+    from pantun.data.analisis_gagal import pola_gagal
+
+    rima_salah = [*_PANTUN_VALID[:2], "Banyaknya ilmu baik sekali,", _PANTUN_VALID[3]]
+    hasil = pola_gagal([{"pantun": p} for p in (_PANTUN_VALID, rima_salah, _PANTUN_VALID[:3])])
+    assert hasil["jenis"] == {"valid": 1, "rima_saja": 1, "bukan_empat_baris": 1}
+    assert hasil["pasangan_rima"] == {"vokal": {"cocok": 3, "total": 4}}   # output 3 baris tidak dihitung
+    assert hasil["rima_meleset_di"] == {"baris_3": 1}
+
+
+def test_skor_valid_per_kelompok():
+    from pantun.data.analisis_gagal import skor_valid
+
+    detail = [{"id": "a", "valid": True}, {"id": "b", "valid": False}, {"id": "c", "valid": True}]
+    assert skor_valid(detail, {"a", "b"}) == {"valid": 1, "n": 2, "persen": 50.0}
+    assert skor_valid(detail, set())["persen"] is None

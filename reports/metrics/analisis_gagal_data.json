@@ -1,0 +1,444 @@
+{
+  "train": {
+    "pantun": 4073,
+    "lolos_rules": 4073,
+    "pasangan_rima_akhiran_vokal_persen": 49.1,
+    "isi": {
+      "n": 4073,
+      "label_ramadan_lebaran": 81,
+      "memuat_belajar": 263,
+      "memuat_cinta": 248
+    }
+  },
+  "prompt_sampiran_beririsan_dengan_train": [
+    "uji-smp-020",
+    "uji-smp-032",
+    "uji-smp-049"
+  ],
+  "model": {
+    "base": {
+      "skor_resmi": {
+        "semua": {
+          "valid": 5,
+          "n": 100,
+          "persen": 5.0
+        },
+        "tema": {
+          "valid": 4,
+          "n": 50,
+          "persen": 8.0
+        },
+        "sampiran": {
+          "valid": 1,
+          "n": 50,
+          "persen": 2.0
+        }
+      },
+      "output_tema_unik": 13,
+      "skor_output_unik": {
+        "semua": {
+          "valid": 2,
+          "n": 63,
+          "persen": 3.2
+        },
+        "tema": {
+          "valid": 1,
+          "n": 13,
+          "persen": 7.7
+        },
+        "sampiran": {
+          "valid": 1,
+          "n": 50,
+          "persen": 2.0
+        }
+      },
+      "tema_dalam_label_unik": {
+        "valid": 1,
+        "n": 8,
+        "persen": 12.5
+      },
+      "tema_luar_label_unik": {
+        "valid": 0,
+        "n": 5,
+        "persen": 0.0
+      },
+      "sampiran_tanpa_irisan": {
+        "valid": 1,
+        "n": 47,
+        "persen": 2.1
+      },
+      "pola_output_unik": {
+        "n": 63,
+        "jenis": {
+          "rima_saja": 43,
+          "valid": 2,
+          "rima_dan_suku_kata": 17,
+          "suku_kata_saja": 1
+        },
+        "baris_terlalu_panjang": {
+          "baris_1": 3,
+          "baris_2": 3,
+          "baris_3": 4,
+          "baris_4": 10
+        },
+        "baris_terlalu_pendek": {
+          "baris_1": 0,
+          "baris_2": 1,
+          "baris_3": 2,
+          "baris_4": 0
+        },
+        "pasangan_rima": {
+          "konsonan": {
+            "cocok": 4,
+            "total": 72
+          },
+          "vokal": {
+            "cocok": 17,
+            "total": 54
+          }
+        },
+        "rima_meleset_di": {
+          "baris_3": 54,
+          "baris_4": 51
+        },
+        "rima_meleset_vokal_sama": 44,
+        "rima_cocok_dengan_kata_sama": 2
+      },
+      "rima_cocok_jika_kebetulan": {
+        "konsonan": 3.6,
+        "vokal": 9.7
+      },
+      "pembuka_tema_unik": {
+        "Di": 2,
+        "Kemenangan": 1,
+        "Dengan": 1
+      },
+      "isi_sampiran": {
+        "n": 50,
+        "label_ramadan_lebaran": 0,
+        "memuat_belajar": 0,
+        "memuat_cinta": 2
+      },
+      "kata_tidak_ada_di_data": {
+        "uji-tema-001": [
+          "takbir",
+          "rukyah"
+        ],
+        "uji-tema-002": [
+          "mempelajari"
+        ],
+        "uji-tema-003": [
+          "memikirkanmu",
+          "tempatmu"
+        ],
+        "uji-tema-007": [
+          "makananmu",
+          "rai"
+        ],
+        "uji-tema-008": [
+          "membunuh",
+          "menderang"
+        ],
+        "uji-tema-009": [
+          "komputer",
+          "kecepatan",
+          "canggih",
+          "menguasai"
+        ],
+        "uji-tema-010": [
+          "sepak",
+          "dedikasi",
+          "semangatku"
+        ],
+        "uji-tema-011": [
+          "toksin",
+          "memadati"
+        ],
+        "uji-tema-012": [
+          "penjajah"
+        ],
+        "uji-smp-000": [
+          "diperlambatkan",
+          "kalpa"
+        ],
+        "uji-smp-003": [
+          "mengguncang"
+        ],
+        "uji-smp-005": [
+          "hening"
+        ],
+        "uji-smp-007": [
+          "berkembanglah"
+        ],
+        "uji-smp-009": [
+          "tentraman"
+        ],
+        "uji-smp-011": [
+          "bermuara"
+        ],
+        "uji-smp-014": [
+          "jeram",
+          "basa"
+        ],
+        "uji-smp-015": [
+          "berbukitan"
+        ],
+        "uji-smp-016": [
+          "lewatkan",
+          "berlutut"
+        ],
+        "uji-smp-017": [
+          "bermatahari",
+          "terduga"
+        ],
+        "uji-smp-018": [
+          "a"
+        ],
+        "uji-smp-019": [
+          "membasahi"
+        ],
+        "uji-smp-021": [
+          "kembaran"
+        ],
+        "uji-smp-022": [
+          "jawabku"
+        ],
+        "uji-smp-023": [
+          "bersilu",
+          "terkuak",
+          "a",
+          "handan"
+        ],
+        "uji-smp-024": [
+          "tunai"
+        ],
+        "uji-smp-025": [
+          "terbaca"
+        ],
+        "uji-smp-026": [
+          "kejauhan"
+        ],
+        "uji-smp-027": [
+          "hematkan",
+          "pakaianmu"
+        ],
+        "uji-smp-028": [
+          "bertebar"
+        ],
+        "uji-smp-029": [
+          "dijumpai"
+        ],
+        "uji-smp-033": [
+          "kejutan"
+        ],
+        "uji-smp-035": [
+          "berantai",
+          "ajaib"
+        ],
+        "uji-smp-037": [
+          "berhamburan",
+          "berhamburan"
+        ],
+        "uji-smp-039": [
+          "tibalah",
+          "waduh"
+        ],
+        "uji-smp-041": [
+          "apotek"
+        ],
+        "uji-smp-044": [
+          "berbual"
+        ],
+        "uji-smp-045": [
+          "menggambarkan",
+          "terbentuk"
+        ]
+      }
+    },
+    "ft": {
+      "skor_resmi": {
+        "semua": {
+          "valid": 23,
+          "n": 100,
+          "persen": 23.0
+        },
+        "tema": {
+          "valid": 11,
+          "n": 50,
+          "persen": 22.0
+        },
+        "sampiran": {
+          "valid": 12,
+          "n": 50,
+          "persen": 24.0
+        }
+      },
+      "output_tema_unik": 13,
+      "skor_output_unik": {
+        "semua": {
+          "valid": 15,
+          "n": 63,
+          "persen": 23.8
+        },
+        "tema": {
+          "valid": 3,
+          "n": 13,
+          "persen": 23.1
+        },
+        "sampiran": {
+          "valid": 12,
+          "n": 50,
+          "persen": 24.0
+        }
+      },
+      "tema_dalam_label_unik": {
+        "valid": 2,
+        "n": 8,
+        "persen": 25.0
+      },
+      "tema_luar_label_unik": {
+        "valid": 1,
+        "n": 5,
+        "persen": 20.0
+      },
+      "sampiran_tanpa_irisan": {
+        "valid": 10,
+        "n": 47,
+        "persen": 21.3
+      },
+      "pola_output_unik": {
+        "n": 63,
+        "jenis": {
+          "rima_dan_suku_kata": 9,
+          "bukan_empat_baris": 2,
+          "valid": 15,
+          "rima_saja": 35,
+          "suku_kata_saja": 2
+        },
+        "baris_terlalu_panjang": {
+          "baris_1": 0,
+          "baris_2": 0,
+          "baris_3": 3,
+          "baris_4": 10
+        },
+        "baris_terlalu_pendek": {
+          "baris_1": 0,
+          "baris_2": 0,
+          "baris_3": 0,
+          "baris_4": 0
+        },
+        "pasangan_rima": {
+          "konsonan": {
+            "cocok": 18,
+            "total": 67
+          },
+          "vokal": {
+            "cocok": 43,
+            "total": 55
+          }
+        },
+        "rima_meleset_di": {
+          "baris_4": 30,
+          "baris_3": 31
+        },
+        "rima_meleset_vokal_sama": 26,
+        "rima_cocok_dengan_kata_sama": 2
+      },
+      "rima_cocok_jika_kebetulan": {
+        "konsonan": 3.4,
+        "vokal": 10.3
+      },
+      "pembuka_tema_unik": {
+        "Anak": 10,
+        "Berjalan-jalan": 1,
+        "Buah": 1
+      },
+      "isi_sampiran": {
+        "n": 50,
+        "label_ramadan_lebaran": 4,
+        "memuat_belajar": 12,
+        "memuat_cinta": 10
+      },
+      "kata_tidak_ada_di_data": {
+        "uji-tema-006": [
+          "kutunggak"
+        ],
+        "uji-tema-007": [
+          "berusak"
+        ],
+        "uji-tema-009": [
+          "jajin"
+        ],
+        "uji-tema-010": [
+          "berserikat"
+        ],
+        "uji-tema-011": [
+          "mengusiknya"
+        ],
+        "uji-smp-002": [
+          "galangan"
+        ],
+        "uji-smp-003": [
+          "hat"
+        ],
+        "uji-smp-004": [
+          "sanggupun"
+        ],
+        "uji-smp-006": [
+          "maafan",
+          "pengasah"
+        ],
+        "uji-smp-008": [
+          "sahab"
+        ],
+        "uji-smp-009": [
+          "ramadhanku"
+        ],
+        "uji-smp-013": [
+          "jemurah"
+        ],
+        "uji-smp-015": [
+          "berlaksana"
+        ],
+        "uji-smp-016": [
+          "menyalam"
+        ],
+        "uji-smp-024": [
+          "khidmatan"
+        ],
+        "uji-smp-025": [
+          "tekunnya"
+        ],
+        "uji-smp-026": [
+          "harar"
+        ],
+        "uji-smp-028": [
+          "tamam",
+          "dimampukan"
+        ],
+        "uji-smp-030": [
+          "sembunyikan"
+        ],
+        "uji-smp-032": [
+          "salingkan"
+        ],
+        "uji-smp-035": [
+          "gurilah"
+        ],
+        "uji-smp-039": [
+          "bicaralah"
+        ],
+        "uji-smp-042": [
+          "gaggi"
+        ],
+        "uji-smp-043": [
+          "terukur"
+        ],
+        "uji-smp-049": [
+          "disiapkan",
+          "susahlah"
+        ]
+      }
+    }
+  }
+}
