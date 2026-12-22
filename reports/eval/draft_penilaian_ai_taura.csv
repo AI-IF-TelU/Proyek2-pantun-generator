@@ -1,0 +1,696 @@
+﻿id,mode,prompt,pantun_base,pantun_ft,skor_tema_base(1-5),skor_tema_ft(1-5),skor_makna_base(1-5),skor_makna_ft(1-5),catatan,asal_penilaian,disetujui_taura,penilai,tanggal_persetujuan
+uji-tema-000,tema,ramadan_lebaran,"Kemenangan tak terlupakan
+Hari raya ini penuh semangat
+Kemenangan hati bersinar
+Kemenangan hidup kembali","Berjalan-jalan ke pasar raya,
+Membeli bumbu dan juga sayur,
+Selamat berpuasa kawan-kawan semua,
+Semoga puasanya selalu lancar.",4,5,2,5,"Base menyebut hari raya, tetapi kalimatnya tidak lengkap dan berulang. FT ucapan puasa yang jelas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-001,tema,agama,"Dengan doa yang tulus hati
+Maka takbir disebut dengan suara
+Rukyah yang tak pernah mati
+Di hati yang selalu berdoa","Anak lelaki namanya rahmat,
+Jauhkan malas dari hidupmu,
+Agar hidupmu selalu bahagia.",5,2,3,3,"Base jelas agama. FT nasihat jangan malas, hanya 3 baris.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-002,tema,pendidikan,"Ketika aku belajar dengan gembira
+Bermimpi aku suatu hari akan
+Mempelajari dengan bijak penuh
+Hati yang cerdas dan mulia","Anak raja bermain kuda,
+Mereka pergi membeli roti,
+Banyaknya ilmu baik guna,
+Pula yang baik bagaikan hati.",4,4,2,2,"Keduanya menyinggung belajar/ilmu, tetapi kalimatnya tidak tuntas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-003,tema,perpisahan,"Jalan kita terpisah jauh
+Hati saya masih memikirkanmu
+Di mana tempatmu berlindung
+Saya akan menghadapi duka","Anak jalan bermain layang-layang,
+Hari gembira di hari raya,
+Perpisahan selalu membuat sayang,
+Tapi ingatlah kita akan bertemu lagi.",4,5,3,4,FT menyebut perpisahan dan janji bertemu lagi.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-004,tema,persahabatan,"Persahabatan seperti angin yang bebas
+Kita saling menemani setiap hari
+Bersama kita segala sesuatu
+Bersama kita tidak pernah bercerai","Anak laki-laki memakai baju,
+Lari terus-terus ke sawah,
+Sahabat di malam minggu,
+Berbagi cerita dan rambut panjang.",5,4,4,2,"Base jelas persahabatan. FT ada sahabat, tetapi 'berbagi rambut panjang' tidak masuk akal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-005,tema,jenaka,"Kaki saya lewat jalan
+Tepuk bungkus seekor ayam
+Ku lompat tinggi sini
+Gak bisa menarik ayam","Buah jeruk buah duku,
+Tidak lupa buah nangka,
+Biarlah jenaka aku rindu,
+Biarlah lucu aku tertawa.",2,3,1,2,Base tidak lucu dan sulit dipahami. FT hanya menyebut kata jenaka dan lucu.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-006,tema,cinta,"Cinta manis manisnya sayang
+Membawa senyum di wajahku
+Hari-hari yang bersinar
+Hati yang penuh dengan cinta baru","Anak jatuh di atas papan,
+Papan kecil lemas terkena air,
+Kutunggak ujian kagak belajar,
+Sejak ujian aku nggak kenal rindu gak punya teman.",5,2,4,2,Base jelas cinta. FT membahas ujian; rindu hanya disebut.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-007,tema,nasihat,"Hidup ini singkat dan sederhana
+Pahamilah makananmu setiap hari
+Jangan biarkan khayalan
+Membawa rasa sedih dan rai","Anak lelaki bernama mawar,
+Hanya berusak ke tanaman kacang,
+Jangan pernah terlupa sholat ashar,
+Karena itu kunci dari segalanya.",4,5,2,4,Base memuat 'rai' yang tidak bermakna. FT nasihat salat yang jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-008,tema,lingkungan,"Kita berjalan di hutan yang lebat
+Sangat asin dan kering
+Buku yang berbisa dalam tanah
+Membunuh tanaman yang menderang","Anak kelinci jadi rusa,
+Makan bawang yang dikepal,
+Banyak kota yang terasa,
+Ada di kota yang kita punya.",3,1,1,1,"Base ada hutan dan tanaman, tetapi tidak masuk akal. FT membahas kota.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-009,tema,teknologi,"Di komputer layar biru
+Ku bekerja sampai jatuh malam
+Dengan kecepatan yang canggih
+Maka aku bisa menguasai","Anak laki-laki memakai kain,
+Memakai kain di atas kepala,
+Belajarlah selalu rajin,
+Rajin-jajin di sekolah.",5,1,3,2,Base ada komputer. FT membahas sekolah dan memuat 'jajin'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-010,tema,olahraga,"Di lapangan sepak bola aku berlari
+Genta dan dedikasi aku ajak
+Kemanapun aku berpindah
+Semangatku tetap tak pernah kalah","Bermain kelereng di atas meja,
+Kelereng terhanyut ke dalam gelas,
+Melihat teman berdiri bangsa,
+Hatiku ikut berdiri berserikat.",5,1,3,1,Base ada sepak bola. FT tidak membahas olahraga dan sulit dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-011,tema,kesehatan,"Jantung yang sehat, hati yang bahagia
+Ragam penyakit tidak akan menemukan tempat
+Bersihkan tubuh dari kotor dan toksin
+Kesehatan yang baik akan selalu memadati","Anak jauh di tanah jadi,
+Hutang tak membayar hutangnya,
+Jagalah diri jadi jauh dari,
+Zat maksiat yang mengusiknya.",5,1,3,2,Base jelas kesehatan. FT membahas maksiat.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-012,tema,kemerdekaan,"Rakyat Indonesia bangkit kuat
+Mengusir penjajah dari tanah air
+Hari ini kita meraih kebebasan
+Kemerdekaan yang kita tak pernah tahu","Anak lelaki namanya rahmat,
+Tua di gunung berasal dari kota,
+Kita akan bertemu kembali,
+Di surga kita akan bertemu.",5,1,3,4,"Base jelas kemerdekaan, baris akhirnya janggal. FT dapat dipahami, tetapi tentang bertemu di surga.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-013,tema,ramadan_lebaran,"Kemenangan tak terlupakan
+Hari raya ini penuh semangat
+Kemenangan hati bersinar
+Kemenangan hidup kembali","Berjalan-jalan ke pasar raya,
+Membeli bumbu dan juga sayur,
+Selamat berpuasa kawan-kawan semua,
+Semoga puasanya selalu lancar.",4,5,2,5,"Base menyebut hari raya, tetapi kalimatnya tidak lengkap dan berulang. FT ucapan puasa yang jelas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-014,tema,agama,"Dengan doa yang tulus hati
+Maka takbir disebut dengan suara
+Rukyah yang tak pernah mati
+Di hati yang selalu berdoa","Anak lelaki namanya rahmat,
+Jauhkan malas dari hidupmu,
+Agar hidupmu selalu bahagia.",5,2,3,3,"Base jelas agama. FT nasihat jangan malas, hanya 3 baris.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-015,tema,pendidikan,"Ketika aku belajar dengan gembira
+Bermimpi aku suatu hari akan
+Mempelajari dengan bijak penuh
+Hati yang cerdas dan mulia","Anak raja bermain kuda,
+Mereka pergi membeli roti,
+Banyaknya ilmu baik guna,
+Pula yang baik bagaikan hati.",4,4,2,2,"Keduanya menyinggung belajar/ilmu, tetapi kalimatnya tidak tuntas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-016,tema,perpisahan,"Jalan kita terpisah jauh
+Hati saya masih memikirkanmu
+Di mana tempatmu berlindung
+Saya akan menghadapi duka","Anak jalan bermain layang-layang,
+Hari gembira di hari raya,
+Perpisahan selalu membuat sayang,
+Tapi ingatlah kita akan bertemu lagi.",4,5,3,4,FT menyebut perpisahan dan janji bertemu lagi.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-017,tema,persahabatan,"Persahabatan seperti angin yang bebas
+Kita saling menemani setiap hari
+Bersama kita segala sesuatu
+Bersama kita tidak pernah bercerai","Anak laki-laki memakai baju,
+Lari terus-terus ke sawah,
+Sahabat di malam minggu,
+Berbagi cerita dan rambut panjang.",5,4,4,2,"Base jelas persahabatan. FT ada sahabat, tetapi 'berbagi rambut panjang' tidak masuk akal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-018,tema,jenaka,"Kaki saya lewat jalan
+Tepuk bungkus seekor ayam
+Ku lompat tinggi sini
+Gak bisa menarik ayam","Buah jeruk buah duku,
+Tidak lupa buah nangka,
+Biarlah jenaka aku rindu,
+Biarlah lucu aku tertawa.",2,3,1,2,Base tidak lucu dan sulit dipahami. FT hanya menyebut kata jenaka dan lucu.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-019,tema,cinta,"Cinta manis manisnya sayang
+Membawa senyum di wajahku
+Hari-hari yang bersinar
+Hati yang penuh dengan cinta baru","Anak jatuh di atas papan,
+Papan kecil lemas terkena air,
+Kutunggak ujian kagak belajar,
+Sejak ujian aku nggak kenal rindu gak punya teman.",5,2,4,2,Base jelas cinta. FT membahas ujian; rindu hanya disebut.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-020,tema,nasihat,"Hidup ini singkat dan sederhana
+Pahamilah makananmu setiap hari
+Jangan biarkan khayalan
+Membawa rasa sedih dan rai","Anak lelaki bernama mawar,
+Hanya berusak ke tanaman kacang,
+Jangan pernah terlupa sholat ashar,
+Karena itu kunci dari segalanya.",4,5,2,4,Base memuat 'rai' yang tidak bermakna. FT nasihat salat yang jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-021,tema,lingkungan,"Kita berjalan di hutan yang lebat
+Sangat asin dan kering
+Buku yang berbisa dalam tanah
+Membunuh tanaman yang menderang","Anak kelinci jadi rusa,
+Makan bawang yang dikepal,
+Banyak kota yang terasa,
+Ada di kota yang kita punya.",3,1,1,1,"Base ada hutan dan tanaman, tetapi tidak masuk akal. FT membahas kota.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-022,tema,teknologi,"Di komputer layar biru
+Ku bekerja sampai jatuh malam
+Dengan kecepatan yang canggih
+Maka aku bisa menguasai","Anak laki-laki memakai kain,
+Memakai kain di atas kepala,
+Belajarlah selalu rajin,
+Rajin-jajin di sekolah.",5,1,3,2,Base ada komputer. FT membahas sekolah dan memuat 'jajin'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-023,tema,olahraga,"Di lapangan sepak bola aku berlari
+Genta dan dedikasi aku ajak
+Kemanapun aku berpindah
+Semangatku tetap tak pernah kalah","Bermain kelereng di atas meja,
+Kelereng terhanyut ke dalam gelas,
+Melihat teman berdiri bangsa,
+Hatiku ikut berdiri berserikat.",5,1,3,1,Base ada sepak bola. FT tidak membahas olahraga dan sulit dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-024,tema,kesehatan,"Jantung yang sehat, hati yang bahagia
+Ragam penyakit tidak akan menemukan tempat
+Bersihkan tubuh dari kotor dan toksin
+Kesehatan yang baik akan selalu memadati","Anak jauh di tanah jadi,
+Hutang tak membayar hutangnya,
+Jagalah diri jadi jauh dari,
+Zat maksiat yang mengusiknya.",5,1,3,2,Base jelas kesehatan. FT membahas maksiat.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-025,tema,kemerdekaan,"Rakyat Indonesia bangkit kuat
+Mengusir penjajah dari tanah air
+Hari ini kita meraih kebebasan
+Kemerdekaan yang kita tak pernah tahu","Anak lelaki namanya rahmat,
+Tua di gunung berasal dari kota,
+Kita akan bertemu kembali,
+Di surga kita akan bertemu.",5,1,3,4,"Base jelas kemerdekaan, baris akhirnya janggal. FT dapat dipahami, tetapi tentang bertemu di surga.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-026,tema,ramadan_lebaran,"Kemenangan tak terlupakan
+Hari raya ini penuh semangat
+Kemenangan hati bersinar
+Kemenangan hidup kembali","Berjalan-jalan ke pasar raya,
+Membeli bumbu dan juga sayur,
+Selamat berpuasa kawan-kawan semua,
+Semoga puasanya selalu lancar.",4,5,2,5,"Base menyebut hari raya, tetapi kalimatnya tidak lengkap dan berulang. FT ucapan puasa yang jelas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-027,tema,agama,"Dengan doa yang tulus hati
+Maka takbir disebut dengan suara
+Rukyah yang tak pernah mati
+Di hati yang selalu berdoa","Anak lelaki namanya rahmat,
+Jauhkan malas dari hidupmu,
+Agar hidupmu selalu bahagia.",5,2,3,3,"Base jelas agama. FT nasihat jangan malas, hanya 3 baris.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-028,tema,pendidikan,"Ketika aku belajar dengan gembira
+Bermimpi aku suatu hari akan
+Mempelajari dengan bijak penuh
+Hati yang cerdas dan mulia","Anak raja bermain kuda,
+Mereka pergi membeli roti,
+Banyaknya ilmu baik guna,
+Pula yang baik bagaikan hati.",4,4,2,2,"Keduanya menyinggung belajar/ilmu, tetapi kalimatnya tidak tuntas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-029,tema,perpisahan,"Jalan kita terpisah jauh
+Hati saya masih memikirkanmu
+Di mana tempatmu berlindung
+Saya akan menghadapi duka","Anak jalan bermain layang-layang,
+Hari gembira di hari raya,
+Perpisahan selalu membuat sayang,
+Tapi ingatlah kita akan bertemu lagi.",4,5,3,4,FT menyebut perpisahan dan janji bertemu lagi.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-030,tema,persahabatan,"Persahabatan seperti angin yang bebas
+Kita saling menemani setiap hari
+Bersama kita segala sesuatu
+Bersama kita tidak pernah bercerai","Anak laki-laki memakai baju,
+Lari terus-terus ke sawah,
+Sahabat di malam minggu,
+Berbagi cerita dan rambut panjang.",5,4,4,2,"Base jelas persahabatan. FT ada sahabat, tetapi 'berbagi rambut panjang' tidak masuk akal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-031,tema,jenaka,"Kaki saya lewat jalan
+Tepuk bungkus seekor ayam
+Ku lompat tinggi sini
+Gak bisa menarik ayam","Buah jeruk buah duku,
+Tidak lupa buah nangka,
+Biarlah jenaka aku rindu,
+Biarlah lucu aku tertawa.",2,3,1,2,Base tidak lucu dan sulit dipahami. FT hanya menyebut kata jenaka dan lucu.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-032,tema,cinta,"Cinta manis manisnya sayang
+Membawa senyum di wajahku
+Hari-hari yang bersinar
+Hati yang penuh dengan cinta baru","Anak jatuh di atas papan,
+Papan kecil lemas terkena air,
+Kutunggak ujian kagak belajar,
+Sejak ujian aku nggak kenal rindu gak punya teman.",5,2,4,2,Base jelas cinta. FT membahas ujian; rindu hanya disebut.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-033,tema,nasihat,"Hidup ini singkat dan sederhana
+Pahamilah makananmu setiap hari
+Jangan biarkan khayalan
+Membawa rasa sedih dan rai","Anak lelaki bernama mawar,
+Hanya berusak ke tanaman kacang,
+Jangan pernah terlupa sholat ashar,
+Karena itu kunci dari segalanya.",4,5,2,4,Base memuat 'rai' yang tidak bermakna. FT nasihat salat yang jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-034,tema,lingkungan,"Kita berjalan di hutan yang lebat
+Sangat asin dan kering
+Buku yang berbisa dalam tanah
+Membunuh tanaman yang menderang","Anak kelinci jadi rusa,
+Makan bawang yang dikepal,
+Banyak kota yang terasa,
+Ada di kota yang kita punya.",3,1,1,1,"Base ada hutan dan tanaman, tetapi tidak masuk akal. FT membahas kota.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-035,tema,teknologi,"Di komputer layar biru
+Ku bekerja sampai jatuh malam
+Dengan kecepatan yang canggih
+Maka aku bisa menguasai","Anak laki-laki memakai kain,
+Memakai kain di atas kepala,
+Belajarlah selalu rajin,
+Rajin-jajin di sekolah.",5,1,3,2,Base ada komputer. FT membahas sekolah dan memuat 'jajin'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-036,tema,olahraga,"Di lapangan sepak bola aku berlari
+Genta dan dedikasi aku ajak
+Kemanapun aku berpindah
+Semangatku tetap tak pernah kalah","Bermain kelereng di atas meja,
+Kelereng terhanyut ke dalam gelas,
+Melihat teman berdiri bangsa,
+Hatiku ikut berdiri berserikat.",5,1,3,1,Base ada sepak bola. FT tidak membahas olahraga dan sulit dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-037,tema,kesehatan,"Jantung yang sehat, hati yang bahagia
+Ragam penyakit tidak akan menemukan tempat
+Bersihkan tubuh dari kotor dan toksin
+Kesehatan yang baik akan selalu memadati","Anak jauh di tanah jadi,
+Hutang tak membayar hutangnya,
+Jagalah diri jadi jauh dari,
+Zat maksiat yang mengusiknya.",5,1,3,2,Base jelas kesehatan. FT membahas maksiat.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-038,tema,kemerdekaan,"Rakyat Indonesia bangkit kuat
+Mengusir penjajah dari tanah air
+Hari ini kita meraih kebebasan
+Kemerdekaan yang kita tak pernah tahu","Anak lelaki namanya rahmat,
+Tua di gunung berasal dari kota,
+Kita akan bertemu kembali,
+Di surga kita akan bertemu.",5,1,3,4,"Base jelas kemerdekaan, baris akhirnya janggal. FT dapat dipahami, tetapi tentang bertemu di surga.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-039,tema,ramadan_lebaran,"Kemenangan tak terlupakan
+Hari raya ini penuh semangat
+Kemenangan hati bersinar
+Kemenangan hidup kembali","Berjalan-jalan ke pasar raya,
+Membeli bumbu dan juga sayur,
+Selamat berpuasa kawan-kawan semua,
+Semoga puasanya selalu lancar.",4,5,2,5,"Base menyebut hari raya, tetapi kalimatnya tidak lengkap dan berulang. FT ucapan puasa yang jelas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-040,tema,agama,"Dengan doa yang tulus hati
+Maka takbir disebut dengan suara
+Rukyah yang tak pernah mati
+Di hati yang selalu berdoa","Anak lelaki namanya rahmat,
+Jauhkan malas dari hidupmu,
+Agar hidupmu selalu bahagia.",5,2,3,3,"Base jelas agama. FT nasihat jangan malas, hanya 3 baris.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-041,tema,pendidikan,"Ketika aku belajar dengan gembira
+Bermimpi aku suatu hari akan
+Mempelajari dengan bijak penuh
+Hati yang cerdas dan mulia","Anak raja bermain kuda,
+Mereka pergi membeli roti,
+Banyaknya ilmu baik guna,
+Pula yang baik bagaikan hati.",4,4,2,2,"Keduanya menyinggung belajar/ilmu, tetapi kalimatnya tidak tuntas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-042,tema,perpisahan,"Jalan kita terpisah jauh
+Hati saya masih memikirkanmu
+Di mana tempatmu berlindung
+Saya akan menghadapi duka","Anak jalan bermain layang-layang,
+Hari gembira di hari raya,
+Perpisahan selalu membuat sayang,
+Tapi ingatlah kita akan bertemu lagi.",4,5,3,4,FT menyebut perpisahan dan janji bertemu lagi.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-043,tema,persahabatan,"Persahabatan seperti angin yang bebas
+Kita saling menemani setiap hari
+Bersama kita segala sesuatu
+Bersama kita tidak pernah bercerai","Anak laki-laki memakai baju,
+Lari terus-terus ke sawah,
+Sahabat di malam minggu,
+Berbagi cerita dan rambut panjang.",5,4,4,2,"Base jelas persahabatan. FT ada sahabat, tetapi 'berbagi rambut panjang' tidak masuk akal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-044,tema,jenaka,"Kaki saya lewat jalan
+Tepuk bungkus seekor ayam
+Ku lompat tinggi sini
+Gak bisa menarik ayam","Buah jeruk buah duku,
+Tidak lupa buah nangka,
+Biarlah jenaka aku rindu,
+Biarlah lucu aku tertawa.",2,3,1,2,Base tidak lucu dan sulit dipahami. FT hanya menyebut kata jenaka dan lucu.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-045,tema,cinta,"Cinta manis manisnya sayang
+Membawa senyum di wajahku
+Hari-hari yang bersinar
+Hati yang penuh dengan cinta baru","Anak jatuh di atas papan,
+Papan kecil lemas terkena air,
+Kutunggak ujian kagak belajar,
+Sejak ujian aku nggak kenal rindu gak punya teman.",5,2,4,2,Base jelas cinta. FT membahas ujian; rindu hanya disebut.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-046,tema,nasihat,"Hidup ini singkat dan sederhana
+Pahamilah makananmu setiap hari
+Jangan biarkan khayalan
+Membawa rasa sedih dan rai","Anak lelaki bernama mawar,
+Hanya berusak ke tanaman kacang,
+Jangan pernah terlupa sholat ashar,
+Karena itu kunci dari segalanya.",4,5,2,4,Base memuat 'rai' yang tidak bermakna. FT nasihat salat yang jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-047,tema,lingkungan,"Kita berjalan di hutan yang lebat
+Sangat asin dan kering
+Buku yang berbisa dalam tanah
+Membunuh tanaman yang menderang","Anak kelinci jadi rusa,
+Makan bawang yang dikepal,
+Banyak kota yang terasa,
+Ada di kota yang kita punya.",3,1,1,1,"Base ada hutan dan tanaman, tetapi tidak masuk akal. FT membahas kota.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-048,tema,teknologi,"Di komputer layar biru
+Ku bekerja sampai jatuh malam
+Dengan kecepatan yang canggih
+Maka aku bisa menguasai","Anak laki-laki memakai kain,
+Memakai kain di atas kepala,
+Belajarlah selalu rajin,
+Rajin-jajin di sekolah.",5,1,3,2,Base ada komputer. FT membahas sekolah dan memuat 'jajin'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-tema-049,tema,olahraga,"Di lapangan sepak bola aku berlari
+Genta dan dedikasi aku ajak
+Kemanapun aku berpindah
+Semangatku tetap tak pernah kalah","Bermain kelereng di atas meja,
+Kelereng terhanyut ke dalam gelas,
+Melihat teman berdiri bangsa,
+Hatiku ikut berdiri berserikat.",5,1,3,1,Base ada sepak bola. FT tidak membahas olahraga dan sulit dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-000,sampiran,"Anak itu banyak tingkah dan polah, / Jiga jarang mengingat Tuhan,","Anak itu banyak tingkah dan polah,
+Jiga jarang mengingat Tuhan,
+Kemuliaan yang diperlambatkan dengan kalpa,
+Dibawa ke akhirnya jiwanya akan menderita.","Anak itu banyak tingkah dan polah,
+Jiga jarang mengingat Tuhan,
+Siapa ingin cepat berkah,
+Minta maaf cepat ampunan.",,,1,3,"Base sulit dipahami. FT maksudnya terbaca, tata bahasa janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-001,sampiran,"Pergi ke pantai untuk berenang, / Habis berenang basah sekali,","Pergi ke pantai untuk berenang,
+Habis berenang basah sekali,
+Dengan mata yang lelah berat,
+Bersandar di badan air yang tenang.","Pergi ke pantai untuk berenang,
+Habis berenang basah sekali,
+Sebelum makan harus berpuasa,
+Nanti nangis bila malas berpuasa.",,,2,2,FT: berpuasa sebelum makan tidak logis.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-002,sampiran,"Siapa orang melukis batik, / Kainnya bagus dari pekalongan,","Siapa orang melukis batik,
+Kainnya bagus dari pekalongan,
+Tangan orang yang memiliki bakat,
+Membuat motif yang indah dan menarik.","Siapa orang melukis batik,
+Kainnya bagus dari pekalongan,
+Siapa orang mengenal nikmat,
+Hidup akan lembut tak galangan.",,,4,2,Base koheren tetapi melanjutkan sampiran. FT 'tak galangan' tidak jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-003,sampiran,"Gemuruh tubuh bukan kepalang, / Diasah lembing berkilat-kilat,","Gemuruh tubuh bukan kepalang,
+Diasah lembing berkilat-kilat,
+Bunyi pedih mengguncang jiwa,
+Mata merah menerangi laut.","Gemuruh tubuh bukan kepalang,
+Diasah lembing berkilat-kilat,
+Cintamu terbayang bukan kepalang,
+Berdiri di depan mata hat.",,,2,3,FT kata terakhir terpotong ('hat').,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-004,sampiran,"Kucing bermain mengejar tali, / Kera terbelalak melihat setan,","Kucing bermain mengejar tali,
+Kera terbelalak melihat setan,
+Tali menempel di dinding tinggi,
+Kera berlari dengan hati berdarah","Kucing bermain mengejar tali,
+Kera terbelalak melihat setan,
+Tidak bisa menahan rasa hati,
+Melihat sanggupun bermain kawan.",,,2,2,FT memuat 'sanggupun'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-005,sampiran,"Pohon selasih tumbuh melata, / Tumbuh perdu jauh di sana,","Pohon selasih tumbuh melata,
+Tumbuh perdu jauh di sana,
+Kemarau hutan di tengah waktunya,
+Hening suara yang tak pernah berhenti.","Pohon selasih tumbuh melata,
+Tumbuh perdu jauh di sana,
+Cintamu memang sangat luka,
+Dalam hati tak kan sembuh lama.",,,2,3,"FT maksudnya patah hati, diksi janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-006,sampiran,"Jalan jalan ke kota makassar, / Singgah sebentar di panakkukang,","Jalan jalan ke kota makassar,
+Singgah sebentar di panakkukang,
+Berbelanja hingga mata lelah,
+Bawa pulang oleh-oh di rumah.","Jalan jalan ke kota makassar,
+Singgah sebentar di panakkukang,
+Sebelumnya ucapkan maafan,
+Semoga disayang Tuhan yang maha pengasah.",,,3,2,FT memuat 'maafan' dan 'maha pengasah'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-007,sampiran,"Memasang foto tempatnya di dinding, / Membawa mobil untuk dilelang,","Memasang foto tempatnya di dinding,
+Membawa mobil untuk dilelang,
+Jika tak ada harganya yang cukup,
+Berkembanglah menjadi kenangan.","Memasang foto tempatnya di dinding,
+Membawa mobil untuk dilelang,
+Dengan cepat belajar membaca,
+Supaya pintar dan tak penat membaca.",,,2,4,"FT ajakan belajar membaca, kata 'membaca' berulang.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-008,sampiran,"Tiap pagi pergi ke sawah, / Mencari rezeki untuk keluarga,","Tiap pagi pergi ke sawah,
+Mencari rezeki untuk keluarga,
+Menari menari di bawah sinar
+Hidup sederhana dengan damai","Tiap pagi pergi ke sawah,
+Mencari rezeki untuk keluarga,
+Berbukalah dengan baik sahab,
+Kami sekeluarga memohon doa.",,,3,3,"FT ucapan berbuka, memuat 'sahab'.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-009,sampiran,"Merdu nyanyian alam semesta, / Hujan jatuh padamkan api,","Merdu nyanyian alam semesta,
+Hujan jatuh padamkan api,
+Jantung merdu, jiwa berdamai,
+Tentraman menyisir hati.","Merdu nyanyian alam semesta,
+Hujan jatuh padamkan api,
+Selamat ulang tahun untukmu cinta,
+Semoga puasa ramadhanku berjumpa.",,,1,2,FT mencampur ulang tahun dan puasa.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-010,sampiran,"Menjual jamu di tepi jalan, / Jamu dibeli cucilah piring,","Menjual jamu di tepi jalan,
+Jamu dibeli cucilah piring,
+Siapa tahu ada obat baik,
+Bisa membuat bayi nyenyak.","Menjual jamu di tepi jalan,
+Jamu dibeli cucilah piring,
+Dengan teman jangan bermain,
+Pulang kamulah yang bermain.",,,3,1,FT kedua baris bertentangan.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-011,sampiran,"Berlayar ke pulau bekal, / Bawa siraut dua tiga,","Berlayar ke pulau bekal,
+Bawa siraut dua tiga,
+Laut angin membawakan,
+Bermuara ke pantai terbuka.","Berlayar ke pulau bekal,
+Bawa siraut dua tiga,
+Cintamu sungguh sangatlah besar,
+Tetapi sayang tidak balas cinta.",,,2,4,"FT cinta bertepuk sebelah tangan, cukup jelas.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-012,sampiran,"Bunga sekuntum boleh di ikat, / Bunga dahlia hanya sebatang,","Bunga sekuntum boleh di ikat,
+Bunga dahlia hanya sebatang,
+Hanya cantiknya yang dijual,
+Hanya dahlia dengan wajah manis.","Bunga sekuntum boleh di ikat,
+Bunga dahlia hanya sebatang,
+Teman lama tetap di hati,
+Teman baru kira masih di hati.",,,2,3,"FT teman lama dan baru, baris akhir janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-013,sampiran,"Jikalau ada kasur yang basah, / Jemurlah ia di tanah datar,","Jikalau ada kasur yang basah,
+Jemurlah ia di tanah datar,
+Dengan wajah yang penuh dengan air,
+Kasur yang basah itu kering.","Jikalau ada kasur yang basah,
+Jemurlah ia di tanah datar,
+Jikalau ada kata yang salah,
+Jemurah ia dengan pedas hati.",,,1,2,FT memuat 'jemurah'; 'pedas hati' janggal.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-014,sampiran,"Makan bakso tambah cuka, / Tumpah airnya jadi basah,","Makan bakso tambah cuka,
+Tumpah airnya jadi basah,
+Tanganmu kering seperti jeram,
+Kemudian basa rasa manisnya.","Makan bakso tambah cuka,
+Tumpah airnya jadi basah,
+Bermain sendiri banyak rasa,
+Bermain bersama pun juga jauh.",,,1,2,FT hubungan antarbaris lemah.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-015,sampiran,"Banyak hutan di kalimantan, / Pulau Jawa banyak sungainya,","Banyak hutan di kalimantan,
+Pulau Jawa banyak sungainya,
+Tapi Jawa hanya satu,
+Bumi Indonesia berbukitan.","Banyak hutan di kalimantan,
+Pulau Jawa banyak sungainya,
+Dengan baiklah kita berlaksana,
+Karena suami beneran pria.",,,3,1,FT tidak dapat dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-016,sampiran,"Induk ayam masuk ke kandang, / Senja datang menuju malam,","Induk ayam masuk ke kandang,
+Senja datang menuju malam,
+Bayang-bayang lewatkan siang,
+Bumi berlutut menunggu pagi.","Induk ayam masuk ke kandang,
+Senja datang menuju malam,
+Berilah salam kepada orang,
+Orang tua haram tidak menyalam.",,,3,2,FT 'haram tidak menyalam' janggal.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-017,sampiran,"Dari mana datangnya kereta, / Kalau bukan dari stasiun balapan,","Dari mana datangnya kereta,
+Kalau bukan dari stasiun balapan,
+Bumi bermatahari, hati terasa,
+Lalu menuju tempat yang tidak terduga.","Dari mana datangnya kereta,
+Kalau bukan dari stasiun balapan,
+Malam-malam terasa gelapnya,
+Ketika malam bulan purnama.",,,2,2,FT malam gelap saat purnama bertentangan.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-018,sampiran,"Jalan ke desa memang rata, / Lantai tanah setiap rumah,","Jalan ke desa memang rata,
+Lantai tanah setiap rumah,
+Sangatlah indah di pagi a,
+Pemandangan alam yang berlalu.","Jalan ke desa memang rata,
+Lantai tanah setiap rumah,
+Selamat datang hari Senin ini,
+Mari kita belajar bersama.",,,3,5,FT ajakan belajar bersama jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-019,sampiran,"Ambillah bambu buat sembilu, / Terbanglah debu dari cerutu,","Ambillah bambu buat sembilu,
+Terbanglah debu dari cerutu,
+Hari hampir berlalu dengan malam
+Senja merah membasahi bumi","Ambillah bambu buat sembilu,
+Terbanglah debu dari cerutu,
+Tetap semangat jangan menyerah,
+Sebagai insan bangsa yang baru.",,,4,5,FT ajakan pantang menyerah jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-020,sampiran,"Kalau mau menanam tebu, / Tanamlah di dekat pohon jambu,","Kalau mau menanam tebu,
+Tanamlah di dekat pohon jambu,
+Jika tiba-tiba hujan turun,
+Airnya tetap manis dan segar.","Kalau mau menanam tebu,
+Tanamlah di dekat pohon jambu,
+Kalau kamu punya ilmu,
+Jangan lupa bagikan kepada guru.",,,3,3,"FT rapi, tetapi maknanya kurang: terkesan menggurui guru (alasan dari Taura).",draf AI; dinyatakan sudah dibaca dan disetujui Taura; skor makna FT diubah Taura 4 -> 3,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-021,sampiran,"Beli bambu di pasar minggu, / Dibelah golok menjadi dua,","Beli bambu di pasar minggu,
+Dibelah golok menjadi dua,
+Kemudian dibuat tali dengan tangan,
+Kembaran keindahan yang baru.","Beli bambu di pasar minggu,
+Dibelah golok menjadi dua,
+Tidak kenal hati di dalam dada,
+Apapun nikmat dimaafkan pula.",,,2,1,FT tidak dapat dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-022,sampiran,"Siapapun nanti presidennya, / Kita tetap Indonesia,","Siapapun nanti presidennya,
+Kita tetap Indonesia,
+Di bawah bendera merah putih,
+Jawabku akan selalu Indonesia.","Siapapun nanti presidennya,
+Kita tetap Indonesia,
+Jangan ada perang di Indonesia,
+Karena kita adik dan budinya.",,,4,3,"FT pesan damai jelas, 'adik dan budinya' janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-023,sampiran,"Di kamar tidur teronggok cermin, / Cermin dipakai untuk berdandan,","Di kamar tidur teronggok cermin,
+Cermin dipakai untuk berdandan,
+Bersilu menghadirkan wajah terkuak a
+Hingga kecantikan terdapat di bawah handan","Di kamar tidur teronggok cermin,
+Cermin dipakai untuk berdandan,
+Sebelum tidur perut lapar meruncing,
+Minum makan makanlah segera.",,,1,3,"FT ajakan makan, 'lapar meruncing' janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-024,sampiran,"Paku sebiji di atas papan, / Burung nuri di atas ilalang,","Paku sebiji di atas papan,
+Burung nuri di atas ilalang,
+Uang tunai dengan rahasia,
+Hati penuh dengan bahagia.","Paku sebiji di atas papan,
+Burung nuri di atas ilalang,
+Rajinlah engkau beramal khidmatan,
+Di akhirat mendapat syurga abadi.",,,2,4,"FT nasihat beramal jelas, 'khidmatan' janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-025,sampiran,"Beli buku keren sampulnya, / Buku pelajaran menjahit,","Beli buku keren sampulnya,
+Buku pelajaran menjahit,
+Pesan hati yang tak terbaca,
+Menghiasi bantal tidur.","Beli buku keren sampulnya,
+Buku pelajaran menjahit,
+Belajar giat dan tekunnya,",,,3,2,FT hanya satu baris isi.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-026,sampiran,"Kalau anda lagi di pantai, / Tidak lupa menggelar tikar,","Kalau anda lagi di pantai,
+Tidak lupa menggelar tikar,
+Tapi kemarin sudah lelah,
+Kau berjalan di kejauhan.","Kalau anda lagi di pantai,
+Tidak lupa menggelar tikar,
+Jika ingin menjadi pandai,
+Belajarlah dengan tekun dan harar.",,,2,4,"FT nasihat belajar jelas, kata terakhir 'harar' tidak bermakna.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-027,sampiran,"Jalan ke sungai berbatu-batu, / Untuk itu pakailah sepatu,","Jalan ke sungai berbatu-batu,
+Untuk itu pakailah sepatu,
+Hematkan pakaianmu dengan hati,
+Banyaklah cerita di setiap langkah.","Jalan ke sungai berbatu-batu,
+Untuk itu pakailah sepatu,
+Dengan cinta aku mengucapkan buatmu,
+Selamat hari raya idul fitri buatmu.",,,2,4,"FT ucapan Idulfitri jelas, 'buatmu' berulang.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-028,sampiran,"Angin bertiup lilin padam, / Segeralah untuk dinyalakan,","Angin bertiup lilin padam,
+Segeralah untuk dinyalakan,
+Tapi yang bertebar di bumi terjaga,
+Dan memberikan kehidupan baru.","Angin bertiup lilin padam,
+Segeralah untuk dinyalakan,
+Berilah salam kepada tamam,
+Banyak nikmat yang dimampukan.",,,2,2,FT memuat 'tamam' dan 'dimampukan'.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-029,sampiran,"Cari rumput untuk makan sapi, / Dicari ke ladang seberang,","Cari rumput untuk makan sapi,
+Dicari ke ladang seberang,
+Jika dijumpai, jangan terburu,
+Nanti sapinya siap dimakan.","Cari rumput untuk makan sapi,
+Dicari ke ladang seberang,
+Dengan rajin belajarlah lagi,
+Jangan lupa untuk merancang.",,,3,4,"FT ajakan belajar, 'merancang' tanpa objek.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-030,sampiran,"Daun talas wadah kecambah, / Bawa sekarung ke tengah pasar,","Daun talas wadah kecambah,
+Bawa sekarung ke tengah pasar,
+Rasa buah segar tak terbawa,
+Kembali ke tangan, sayang sekali.","Daun talas wadah kecambah,
+Bawa sekarung ke tengah pasar,
+Berilah salam kepada yang tamah,
+Jangan kau sembunyikan rasa syukur.",,,2,3,FT memuat 'tamah'; dua nasihat kurang terkait.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-031,sampiran,"Pergi ke pasar membeli sayuran, / Tidak lupa membeli gula,","Pergi ke pasar membeli sayuran,
+Tidak lupa membeli gula,
+Tepat waktu makan siang,
+Hari ini kurang bercita rasa.","Pergi ke pasar membeli sayuran,
+Tidak lupa membeli gula,
+Cinta ini takkan pernah habis di hati,
+Kala waktunya kita berpisah ulang tahun.",,,3,3,FT 'berpisah ulang tahun' janggal.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-032,sampiran,"Kain besurek kain bertulis, / Pakaian raja bugis makassar,","Kain besurek kain bertulis,
+Pakaian raja bugis makassar,
+Matahari menghampiri pagi,
+Bumi biru warna kejayaan","Kain besurek kain bertulis,
+Pakaian raja bugis makassar,
+Berbuat baik janganlah berisik,
+Karena cinta budi salingkan pahalanya.",,,3,2,FT 'salingkan pahalanya' tidak jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-033,sampiran,"Nobita dapat kenang-kenangan, / Di beri bunga salju anayugi,","Nobita dapat kenang-kenangan,
+Di beri bunga salju anayugi,
+Di bawah pokok kejutan,
+Pesan cinta yang tak pernah sayangi.","Nobita dapat kenang-kenangan,
+Di beri bunga salju anayugi,
+Sebelum malam tiba kembali,
+Biar kita belajar berdua.",,,1,5,FT ajakan belajar berdua jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-034,sampiran,"Nasi goreng dicampur telur, / Telur ceplok enak rasanya,","Nasi goreng dicampur telur,
+Telur ceplok enak rasanya,
+Makan bersama sayur hijau,
+Sayur yang lezat melawan nasi.","Nasi goreng dicampur telur,
+Telur ceplok enak rasanya,
+Rajinlah belajar di rumah,
+Agar tidak menyesal kemudian masa.",,,3,4,"FT nasihat belajar jelas, urutan 'kemudian masa' terbalik.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-035,sampiran,"Ada burung tersangkut kawat, / Ingin terbang ke tempat jauh,","Ada burung tersangkut kawat,
+Ingin terbang ke tempat jauh,
+Berantai pohon tinggi ajaib,
+Hampir lupa makan nasi.","Ada burung tersangkut kawat,
+Ingin terbang ke tempat jauh,
+Dengan rajin belajarlah datang senang,
+Ibu gurilah yang paling sayang.",,,1,2,FT 'ibu gurilah' janggal.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-036,sampiran,"Jika petang langitnya merah, / Cahaya surya merah merona,","Jika petang langitnya merah,
+Cahaya surya merah merona,
+Mengenang cinta yang pernah dulu,
+Berseri tulus di hati merah","Jika petang langitnya merah,
+Cahaya surya merah merona,
+Ketika kecil rajin belajar,
+Ketika besar sangat bahagia.",,,3,5,FT nasihat rajin sejak kecil jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-037,sampiran,"Kalau ketam pergi ke rawa, / Lintah turun ke dalam kali,","Kalau ketam pergi ke rawa,
+Lintah turun ke dalam kali,
+Kembar berhamburan di bumi,
+Ragam berhamburan di langit.","Kalau ketam pergi ke rawa,
+Lintah turun ke dalam kali,
+Jika kau cinta padaku,
+Berikan katakata seberat ini.",,,2,3,FT 'kata seberat ini' kurang jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-038,sampiran,"Rakit biasa ternyata karam, / Batal berlabuh hilang ke mana,","Rakit biasa ternyata karam,
+Batal berlabuh hilang ke mana,
+Dalam lembah yang sunyi dan teduh,
+Semangka mati tanpa ganti wajah.","Rakit biasa ternyata karam,
+Batal berlabuh hilang ke mana,
+Rindu terasa tak bisa hilang,
+Karena kita masih ada jua.",,,1,4,FT rindu yang tidak hilang cukup jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-039,sampiran,"Pagi-pagi minumnya jamu, / Di depan rumah ada bakul tahu,","Pagi-pagi minumnya jamu,
+Di depan rumah ada bakul tahu,
+Berangan-angan kawan lewat jalan,
+Tibalah nafas waduh makan kue.","Pagi-pagi minumnya jamu,
+Di depan rumah ada bakul tahu,
+Sebelum kamu pergi berlalu,
+Terima kasih sudah saling bicaralah aku.",,,1,3,"FT ucapan pamit, akhir kalimat rusak.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-040,sampiran,"Sungguh licin si daun talas, / Bentuknya fisiknya lunak,","Sungguh licin si daun talas,
+Bentuknya fisiknya lunak,
+Rasa manisnya tak pernah berubah,
+Sudah sering dimakan dengan gembira","Sungguh licin si daun talas,
+Bentuknya fisiknya lunak,
+Tidak kenal malas di akal,
+Bekerja keras hiduplah nyaman.",,,4,4,Base koheren tetapi melanjutkan sampiran. FT nasihat kerja keras.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-041,sampiran,"Kepala ayah pusing sebelah, / Aku disuruh membeli obat,","Kepala ayah pusing sebelah,
+Aku disuruh membeli obat,
+Tiba di apotek, aku berjalan,
+Pilih dari resep yang diberi.","Kepala ayah pusing sebelah,
+Aku disuruh membeli obat,
+Cintamu takkan pernah habis,
+Aku masih rindu dan sayang padamu.",,,4,5,Base koheren tetapi melanjutkan sampiran. FT ungkapan cinta jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-042,sampiran,"Anak bebek mandi di kali, / Anak angsa makannya roti,","Anak bebek mandi di kali,
+Anak angsa makannya roti,
+Sayangnya, anak bebek jatuh,
+Sayangnya, anak angsa gugup,","Anak bebek mandi di kali,
+Anak angsa makannya roti,
+Siapa yang malas belajar,
+Nanti bisa jadi orang gaggi.",,,3,3,"FT nasihat belajar, 'orang gaggi' tidak bermakna.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-043,sampiran,"Pariaman punya pantau gondariah, / Sebelahnya ada pantai kata,","Pariaman punya pantau gondariah,
+Sebelahnya ada pantai kata,
+Hari-harinya bermain di pasir putih
+Satu-satunya keindahan alam di sini","Pariaman punya pantau gondariah,
+Sebelahnya ada pantai kata,
+Cintamu sungguh tak terukur kata,
+Jika tuan berani menjawab kata.",,,3,3,FT 'menjawab kata' kurang jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-044,sampiran,"Tanaman di gunung amat subur, / Ada bayam dan juga jeruk,","Tanaman di gunung amat subur,
+Ada bayam dan juga jeruk,
+Hidupnya begitu kaya dan indah,
+Dan di jalan kebun itu kita berbual.","Tanaman di gunung amat subur,
+Ada bayam dan juga jeruk,
+Mari kita ke hutan belantara,
+Berburu seekor elang jantan.",,,3,4,FT ajakan berburu dapat dipahami.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-045,sampiran,"Rambut hitam anggun rupanya, / Sehalus bulu burung merpati,","Rambut hitam anggun rupanya,
+Sehalus bulu burung merpati,
+Dengan senyum manis menghiasi wajah,
+Menggambarkan keindahan yang tidak terbentuk","Rambut hitam anggun rupanya,
+Sehalus bulu burung merpati,
+Berbuat baik kepada sesama,
+Agar hidup dihormati rezeki.",,,4,4,"FT nasihat berbuat baik, 'dihormati rezeki' janggal.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-046,sampiran,"Apa guna memakai baju batik, / Kalau tidak serta sucinya,","Apa guna memakai baju batik,
+Kalau tidak serta sucinya,
+Sudah tidak berguna lagi,
+Kau hanya menyayangi ayah.","Apa guna memakai baju batik,
+Kalau tidak serta sucinya,
+Apa guna hidup di dunia,
+Kalau tidak mencari ilmunya.",,,1,5,FT pesan mencari ilmu jelas dan sejajar dengan sampiran.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-047,sampiran,"Jalan-jalan lewat cianjur, / Di tengah jalan bertemu sekar,","Jalan-jalan lewat cianjur,
+Di tengah jalan bertemu sekar,
+Hari-harinya indah sekali
+Jalan-jalan yang dipilih dengan hati","Jalan-jalan lewat cianjur,
+Di tengah jalan bertemu sekar,
+Meski berbeda agama dan budaya,
+Kita tetap saudara sejati.",,,3,5,FT pesan persaudaraan jelas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-048,sampiran,"Tukang pikul memakai batik, / Kalau berjalan amat wibawa,","Tukang pikul memakai batik,
+Kalau berjalan amat wibawa,
+Dia menggendong padi dengan lelah,
+Bersih dan cantik hingga ke wajah.","Tukang pikul memakai batik,
+Kalau berjalan amat wibawa,
+Dengan rajin kita belajar,
+Ilmu didapat semakin membawa.",,,3,3,FT 'semakin membawa' tidak tuntas.,draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22
+uji-smp-049,sampiran,"Bunga disiram tak akan layu, / Selalu berbunga tanpa jemu,","Bunga disiram tak akan layu,
+Selalu berbunga tanpa jemu,
+Wangi di udara tak akan pernah kaku,
+Di hati kita semakin dekat denganmu.","Bunga disiram tak akan layu,
+Selalu berbunga tanpa jemu,
+Apa yang disiapkan guru,
+Belajar tak akan susahlah kamu.",,,3,3,"FT hubungan guru dan belajar terbaca, kalimat rusak.",draf AI; dinyatakan sudah dibaca dan disetujui Taura,ya,Taura Muhammad Sanubari,2026-12-22

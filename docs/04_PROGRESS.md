@@ -97,6 +97,7 @@ Hambatan lingkungan QA bukan bukti model gagal. Model dasar/ft terbukti berjalan
 - [x] Keputusan irisan sampiran lintas split (#25) — Anggota 1 — 2026-12-17 — `docs/03_DECISIONS.md`
 - [x] Analisis awal output gagal dari 28 output demo (#41) — Anggota 1 — 2026-12-17 — `reports/metrics/analisis_gagal_data.md`
 - [x] Ulangi analisis output gagal pada output resmi 100 prompt (#41) — Anggota 1 — 2026-12-22 — `python -m pantun.data.analisis_gagal`; 50 prompt tema hanya menghasilkan 13 pantun unik, rinciannya di `reports/metrics/analisis_gagal_data.md`
+- [x] Penilaian manual bagian Taura (#37) — Anggota 1 — 2026-12-22 — draf AI yang ditinjau dan disetujui Taura; `reports/eval/draft_penilaian_ai_taura.csv`. Penilaian anggota lain dan rata-ratanya tetap menunggu.
 
 ## Minggu 4 — Finalisasi
 - [ ] Bab Troubleshooting (kumpulkan error dari semua anggota) — Anggota 4
