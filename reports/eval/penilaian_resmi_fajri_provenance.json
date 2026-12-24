@@ -1,0 +1,19 @@
+{
+  "status": "draf_ai_belum_disetujui_fajri",
+  "jumlah_pasangan": 100,
+  "jumlah_pasangan_unik": 63,
+  "tema_na_pada_sampiran": true,
+  "tanggal_draf": "2026-12-24",
+  "persetujuan_pengguna": null,
+  "sumber": {
+    "reports/metrics/eval_base.json": {
+      "sha256_lf": "96c454490ce723e22aa3de6c307ed19459e0ada0240fde6021a4713ad671a6ad"
+    },
+    "reports/metrics/eval_ft.json": {
+      "sha256_lf": "89dc91fd986d27bc433864fee90d13efff8917ec9f41685ad64a23c48b5a9677"
+    },
+    "data/eval/prompts_uji.jsonl": {
+      "sha256_lf": "58d93d7ac44a64fd2187a82e9b724a86b38ff9500a234b61bb96fd5148eb13f1"
+    }
+  }
+}
