@@ -3,6 +3,20 @@
 Tambahkan entri baru **di atas**. Satu entri = satu keputusan atau satu eksperimen training.
 Log ini dipakai untuk bab "Proses Fine-Tuning" di tutorial dan menunjukkan bahwa hyperparameter dipilih dengan alasan.
 
+### [2026-12-24] Review Bab 6 dan draf penilaian resmi Fajri
+
+Fajri mengikuti Bab 6 Alif pada jalur metrik dan lembar manual menggunakan laporan
+evaluasi resmi pada main bc23d7ef. Tidak ada generasi ulang atau rekonstruksi raw;
+raw/CSV grup belum ada di checkout. Replay 200 pantun hasil parsing, ringkasan
+kedua model dan template 400 slot cocok. Status hasil Bab 6.3 yang usang dikoreksi.
+
+Draf Fajri memuat 100 pasangan dan menandai asal usulan skor sebagai AI. Persetujuan
+sepuluh sampel eksploratif 13 Desember tidak dipakai untuk batch resmi ini. Tema
+hanya dinilai pada 50 prompt tema; pada 50 sampiran tanpa tema eksplisit, dua skor
+tema kosong (N/A), makna menilai isi. Kosong tidak dianggap nol; agregasi final
+per aspek perlu menyebut jumlah penilaian yang berlaku. Penilaian Taura dan anggota
+lain tidak disalin/ditimpa. Status manusia #37 menunggu tinjauan Fajri atas draf baru.
+
 ### [2026-12-16] Review deployment dan koreksi parsing sampiran — oleh Fajri, Anggota 2
 
 Branch deployment terbaru saat fetch adalah `359b7190`, lebih baru daripada commit

@@ -1,0 +1,22 @@
+{
+  "base": {
+    "jumlah": 100,
+    "ringkasan_cocok": true,
+    "struktur_dan_orisinalitas_cocok": true,
+    "sha256_lf": "96c454490ce723e22aa3de6c307ed19459e0ada0240fde6021a4713ad671a6ad"
+  },
+  "ft": {
+    "jumlah": 100,
+    "ringkasan_cocok": true,
+    "struktur_dan_orisinalitas_cocok": true,
+    "sha256_lf": "89dc91fd986d27bc433864fee90d13efff8917ec9f41685ad64a23c48b5a9677"
+  },
+  "tanggal": "2026-12-24",
+  "bab_direview": "Bab 6 Alif: metrik dan lembar penilaian (tanpa generasi ulang)",
+  "commit_sumber": "bc23d7ef",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "template_slot_terverifikasi": 400,
+  "raw_output_tersedia": false,
+  "batasan": "Replay menggunakan pantun hasil parsing pada metrik resmi. Kepatuhan format dan latensi memakai rekaman sumber, tidak diukur ulang. CLI score dari raw tidak diklaim dijalankan karena file raw belum ada."
+}

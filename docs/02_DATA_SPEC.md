@@ -104,6 +104,14 @@ Jenis masalah: `nama_diri_huruf_kecil`, `kata_ulang_tanpa_hubung`, `kata_gaul`, 
 
 ## reports/eval/output_{base,ft}.jsonl dan manifest (output generate.py)
 
+`draft_penilaian_resmi_fajri.csv` memakai 11 kolom lembar manual ditambah
+`asal_penilaian`, `disetujui_fajri`, dan `tanggal_persetujuan`. Ini draf bantuan AI
+atas 100 pasangan pantun pada laporan metrik resmi; tidak dihitung sebagai penilai
+manusia selesai sebelum persetujuan Fajri tercatat. Tema pada mode sampiran kosong
+(N/A), bukan nol, karena prompt tidak menetapkan tema. Metadata sumber/hash LF dan
+status tinjauan ada di `penilaian_resmi_fajri_provenance.json`. Lembar draf ini
+terpisah dari CSV bersama supaya skor anggota lain tidak tertimpa.
+
 Setiap baris keluaran memuat prompt sumber (ID/mode/tema atau sampiran), `tag`,
 `model`, `output`, `latensi_detik`, dan objek `generasi` yang disalin dari
 `configs/eval.yaml`. Batch resmi wajib berisi 100 prompt (50 tema, 50 sampiran).

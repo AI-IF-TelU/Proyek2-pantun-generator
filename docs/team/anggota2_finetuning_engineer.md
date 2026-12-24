@@ -40,6 +40,8 @@ dan menghasilkan file GGUF untuk Anggota 3.
 - [x] Serahkan GGUF kepada Anggota 3: 64 file mendapat akses reader privat, checksum potongan/shard cocok, Gmail terkirim; deploy/HANDOFF_ANGGOTA3.md (#29).
 - [x] Tulis bab **3. Fine-Tuning** di tutorial (hasil WSL dan status Colab dibedakan)
 - [x] Review balik handoff Haikal (16 Desember): sinkronkan deployment terbaru, koreksi parsing sampiran bersama tanpa mengubah prompt training, uji regresi dan replay output demo. Lihat `reports/eval/REVIEW_HANDOFF_FAJRI.md`.
+- [x] Review silang tambahan Bab 6 Alif, selain Bab 2 (24 Desember): pemeriksaan ulang metrik 200 pantun, template 400 slot penilai dan koreksi status hasil tutorial; `reports/eval/REVIEW_BAB6_FAJRI.md`.
+- [ ] Penilaian resmi Fajri atas 100 pasangan: draf AI selesai, menunggu tinjauan/persetujuan manusia untuk #37; `reports/eval/draft_penilaian_resmi_fajri.md`.
 
 ## Panduan hyperparameter (titik awal)
 | Parameter | Nilai | Alasan |

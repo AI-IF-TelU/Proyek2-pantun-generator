@@ -1022,30 +1022,39 @@ koherensi, tata bahasa, atau keindahan pantun.
 
 ### 6.3 Status hasil dan contoh keluaran
 
-**Belum ada hasil evaluasi resmi untuk dilaporkan.** Pemeriksaan host QA pada
-17 Desember 2026 menemukan Python 3.10, tetapi tidak menemukan executable Ollama,
-layanan `localhost:11434`, `pytest` sebelum instalasi, maupun output evaluasi.
-Data committed berisi 100 prompt, tetapi tidak ada model/runtime yang dapat
-dijalankan di host ini. Karena itu perintah `generate` belum menghasilkan 100
-keluaran per tag, `score.py` belum dapat menghitung tabel, dan 20 output base belum
-bisa dibaca untuk analisis pola kesalahan.
+**Hasil resmi sudah tersedia sejak 17 Desember 2026.** Haikal menjalankan 100
+prompt per model pada `main` `88685d7`, Ollama 0.40.22, Python 3.12.10, seed 42.
+Manifest dan metrik diterbitkan pada commit `bc23d7ef`. Generasi dilakukan Haikal;
+Fajri memeriksa ulang ringkasan, struktur dan orisinalitas dari laporan metrik
+pada 24 Desember 2026, tanpa menjalankan generasi baru.
 
 | Metrik | Base | Fine-tuned |
 |---|---:|---:|
-| format_patuh (%) | menunggu output resmi | menunggu output resmi |
-| empat_baris (%) | menunggu output resmi | menunggu output resmi |
-| rima_abab (%) | menunggu output resmi | menunggu output resmi |
-| suku_kata_ok (%) | menunggu output resmi | menunggu output resmi |
-| valid (%) | menunggu output resmi | menunggu output resmi |
-| orisinal (%) | menunggu output resmi | menunggu output resmi |
-| latensi rata-rata (detik) | menunggu output resmi | menunggu output resmi |
+| format_patuh (%) | 93 | 95 |
+| empat_baris (%) | 100 | 95 |
+| rima_abab (%) | 6 | 25 |
+| suku_kata_ok (%) | 60 | 72 |
+| valid (%) | 5 | 23 |
+| orisinal (%) | 5 | 23 |
+| latensi rata-rata (detik) | 2,45 | 3,56 |
 
-Jangan mengisi tabel ini dari 28 kandidat demo, 5 kasus adapter, atau 6 kasus LM
-Studio. Itu sampel eksploratif dari jalur/runtime berbeda. Setelah raw output final
-tersedia, baca sekurangnya 20 base output dan pilih tiga contoh terbaik serta dua
-kegagalan dengan ID dan teks mentah untuk menafsirkan hasil aktual. Base Q4_K_M dan
-fine-tuned F16 juga berbeda ukuran/kuantisasi; waktu dari laptop yang berbeda bukan
-benchmark setara.
+Sumber: [perbandingan resmi](../reports/metrics/perbandingan.md),
+[base](../reports/metrics/eval_base.json), [fine-tuned](../reports/metrics/eval_ft.json),
+dan [bukti review Fajri](../reports/eval/REVIEW_BAB6_FAJRI.md).
+Valid per mode: tema 8% vs 22%; sampiran 2% vs 24% (base vs fine-tuned).
+Skor ini tidak berasal dari 28 kandidat demo, lima kasus adapter, atau LM Studio.
+
+Keluaran raw dan CSV awal dikirim Haikal ke grup dalam ZIP. File raw tidak terdapat
+dalam checkout yang diperiksa Fajri; karena itu pemeriksaan ulang ini memakai
+`detail/pantun` pada metrik resmi. Kepatuhan format dan latensi tetap memakai rekaman
+sumber, bukan pengukuran ulang. Untuk mengulang CLI `score` beserta validasi manifest,
+ambil ZIP asli dari tim dan cocokkan SHA-256; jangan merekonstruksi raw dari pantun
+hasil parsing atau mengubah manifest agar pemeriksaan lolos.
+
+Peningkatan valid otomatis 5% ke 23% tidak menjamin mutu makna/tema. Base Q4_K_M dan
+fine-tuned F16 berbeda kuantisasi. Analisis tiga contoh terbaik dan dua kegagalan
+serta penggabungan hasil manusia tetap ditangani Alif; jangan menyebutnya selesai
+hanya karena tabel otomatis tersedia.
 
 ### 6.4 Penilaian manusia
 
